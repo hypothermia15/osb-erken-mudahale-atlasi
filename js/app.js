@@ -1,4 +1,37 @@
+import {
+  buildModelVisualPreview,
+  buildPathwayFlowSvg,
+  buildDecisionTreeSvg,
+  renderVisualCardsStudio,
+} from "./visuals.js?v=3.1";
+
 const STORAGE_KEY = "osb_erken_mudahale_atlasi_v3";
+
+const SPECTRUM_VISUALS = {
+  behavioral: {
+    img: "assets/img/spectrum-behavioral.jpg",
+    alt: "Yapılandırılmış masa üstü ahşap bloklar ve görsel destek kartları illüstrasyonu",
+    tagline: "Masa başı yapı, görev analizi, görsel çizelge (TEACCH) ve PECS/ADİ",
+  },
+  ndbi: {
+    img: "assets/img/spectrum-ndbi.jpg",
+    alt: "Ebeveyn ve küçük çocuğun evde baloncuk oyunuyla ortak dikkat paylaştığı illüstrasyon",
+    tagline: "Doğal oyun, ortak dikkat ve günlük rutinler içinde öğrenme",
+  },
+  developmental: {
+    img: "assets/img/spectrum-developmental.jpg",
+    alt: "Ebeveynin çocukla göz hizasında resimli kitap okuduğu sıcak etkileşim illüstrasyonu",
+    tagline: "Duyarlı ebeveyn-çocuk etkileşimi, paylaşılan duygu ve ebeveyn koçluğu",
+  },
+};
+
+const STUDIO_STATE = {
+  firstId: "dis",
+  thenId: "oyun",
+  firstCustom: "",
+  thenCustom: "",
+  pecsStrip: ["su"],
+};
 const LEGACY_STORAGE_KEY = "osb_erken_mudahale_atlasi_v2";
 
 const TR_MAP = {
@@ -316,6 +349,7 @@ function initMapUI() {
       pills.querySelectorAll(".topic-pill").forEach((p) =>
         p.classList.toggle("active", p.dataset.spec === id)
       );
+      renderSpectrumShowcase();
       renderMapAndCards();
     });
     pills.appendChild(b);
@@ -333,6 +367,31 @@ function initMapUI() {
     opt.textContent = ab.label;
     ageSel.appendChild(opt);
   }
+  renderSpectrumShowcase();
+}
+
+function renderSpectrumShowcase() {
+  const wrap = $("spectrum-showcase");
+  if (!wrap) return;
+  wrap.innerHTML = DATA.spectrums
+    .map((s) => {
+      const vis = SPECTRUM_VISUALS[s.id];
+      const cnt = DATA.models.filter((m) => m.spectrum === s.id).length;
+      const active = MAP_FILTERS.spectrum === s.id;
+      return `
+        <button type="button" class="spec-card ${active ? "active" : ""}" data-showcase-spec="${esc(s.id)}" style="--sc:${s.color}">
+          <div class="spec-card-media">
+            <img src="${esc(vis.img)}" alt="${esc(vis.alt)}" loading="lazy" width="960" height="540" />
+            <span class="spec-card-count">${cnt} model</span>
+          </div>
+          <div class="spec-card-body">
+            <span class="badge badge-${esc(s.id)}">${esc(s.short)}</span>
+            <h3>${esc(s.label)}</h3>
+            <p>${esc(vis.tagline)}</p>
+          </div>
+        </button>`;
+    })
+    .join("");
 }
 
 function getFilteredModels() {
@@ -853,8 +912,17 @@ function openModelModal(modelId, initialTab = "clinician") {
       <h4>4. Bugün Evde Deneyebileceğiniz 1 Somut Örnek</h4>
       <p>${esc(m.parentPitch.homeExample)}</p>
     </div>
+    ${buildModelVisualPreview(m.id)}
     <button type="button" class="btn btn-primary btn-sm" id="btn-copy-pitch">Aile Açıklamasını + Ev Örneğini Kopyala</button>
   `;
+
+  $("modal-panel-parent").querySelectorAll("[data-jump-visuals]").forEach((btn) =>
+    btn.addEventListener("click", () => {
+      closeModelModal();
+      switchTab("pathway");
+      setPathwaySubtab("visuals");
+    })
+  );
 
   $("btn-copy-pitch").addEventListener("click", () =>
     copyText(pitchFullText, "Aile bilgilendirme metni ve ev örneği panoya kopyalandı.")
@@ -1116,6 +1184,28 @@ function renderCasesView() {
 /* ==================== TAB 5: RED FLAGS (17) + TARGET-SYMPTOM PHARMACOTHERAPY ==================== */
 
 function renderRedFlagsAndPharm() {
+  const treeSlot = $("decision-tree-slot");
+  if (treeSlot && !treeSlot.dataset.bound) {
+    treeSlot.innerHTML = buildDecisionTreeSvg();
+    treeSlot.dataset.bound = "1";
+    treeSlot.addEventListener("click", (e) => {
+      const node = e.target.closest("[data-tree-go]");
+      if (!node) return;
+      const dest = node.dataset.treeGo;
+      if (dest === "wizard") switchTab("wizard");
+      else if (dest === "harmful") {
+        RF_FILTERS.sev = "harmful";
+        $("rf-severity-pills").querySelectorAll(".topic-pill").forEach((p) =>
+          p.classList.toggle("active", p.dataset.sev === "harmful")
+        );
+        renderRedFlagsAndPharm();
+        $("redflags-grid")?.scrollIntoView({ behavior: "smooth" });
+      } else if (dest === "pharm") {
+        $("pharm-guide-section")?.scrollIntoView({ behavior: "smooth" });
+      }
+    });
+  }
+
   const q = norm(RF_FILTERS.q);
   const list = DATA.redFlags.filter((r) => {
     if (RF_FILTERS.sev !== "all" && r.severity !== RF_FILTERS.sev) return false;
@@ -1193,7 +1283,7 @@ function setPathwaySubtab(sub) {
   document.querySelectorAll("#pathway-subtabs .subtab-btn").forEach((b) =>
     b.classList.toggle("active", b.dataset.sub === sub)
   );
-  ["pathway", "medeval", "tools", "bib"].forEach((s) =>
+  ["pathway", "visuals", "medeval", "tools", "bib"].forEach((s) =>
     $(`subpanel-${s}`).classList.toggle("hidden", s !== sub)
   );
   renderPathwayHub();
@@ -1209,11 +1299,28 @@ function updateMedEvalCount() {
 function renderPathwayHub() {
   updateMedEvalCount();
 
+  // Visual 6-step clinical pathway flowchart
+  const flowSlot = $("pathway-flow-slot");
+  if (flowSlot && !flowSlot.dataset.bound) {
+    flowSlot.innerHTML = buildPathwayFlowSvg();
+    flowSlot.dataset.bound = "1";
+    flowSlot.addEventListener("click", (e) => {
+      const node = e.target.closest("[data-pathway-step]");
+      if (!node) return;
+      const card = $(`pathway-step-${node.dataset.pathwayStep}`);
+      if (card) {
+        card.scrollIntoView({ behavior: "smooth", block: "center" });
+        card.classList.add("flash-card");
+        setTimeout(() => card.classList.remove("flash-card"), 1600);
+      }
+    });
+  }
+
   // Subtab A: Pathway + First 90 Days + 7Q
   $("pathway-grid").innerHTML = DATA.pathway
     .map(
       (p) => `
-      <article class="pathway-card">
+      <article class="pathway-card" id="pathway-step-${p.step}">
         <div style="display:flex;align-items:center;gap:10px">
           <span class="step-num">${p.step}</span>
           <div>
@@ -1253,6 +1360,12 @@ function renderPathwayHub() {
       </div>`
     )
     .join("");
+
+  // Subtab A2: Interactive Printable Visual Cards Studio (TEACCH First-Then & PECS)
+  const studioRoot = $("visual-studio-root");
+  if (studioRoot && PATHWAY_SUBTAB === "visuals") {
+    renderVisualCardsStudio(studioRoot, STUDIO_STATE, () => renderPathwayHub(), toast);
+  }
 
   // Subtab B: Multidisciplinary Medical Evaluation Checklist (10 items)
   $("medeval-list").innerHTML = DATA.medicalEvalChecklist
@@ -1590,7 +1703,7 @@ function applyInitialHash() {
 async function init() {
   applyTheme(STATE.theme);
   try {
-    const resp = await fetch("data/atlas-data.json?v=3.0");
+    const resp = await fetch("data/atlas-data.json?v=3.1");
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     DATA = await resp.json();
   } catch (err) {
@@ -1625,9 +1738,28 @@ function bindEvents() {
     applyTheme(STATE.theme === "dark" ? "light" : "dark")
   );
   $("cmdk-open").addEventListener("click", openCmdk);
-  $("btn-hero-cmdk").addEventListener("click", openCmdk);
+  const heroVis = $("btn-hero-visuals");
+  if (heroVis) {
+    heroVis.addEventListener("click", () => {
+      switchTab("pathway");
+      setPathwaySubtab("visuals");
+    });
+  }
   $("btn-hero-wizard").addEventListener("click", () => switchTab("wizard"));
   $("btn-hero-cases").addEventListener("click", () => switchTab("cases"));
+
+  // Spectrum Showcase card filter clicks
+  $("spectrum-showcase").addEventListener("click", (e) => {
+    const card = e.target.closest("[data-showcase-spec]");
+    if (!card) return;
+    const specId = card.dataset.showcaseSpec;
+    MAP_FILTERS.spectrum = MAP_FILTERS.spectrum === specId ? "all" : specId;
+    $("spectrum-pills").querySelectorAll(".topic-pill").forEach((p) =>
+      p.classList.toggle("active", p.dataset.spec === MAP_FILTERS.spectrum)
+    );
+    renderSpectrumShowcase();
+    renderMapAndCards();
+  });
 
   // Map filters & sortable heatmap
   $("filter-age-band").addEventListener("change", (e) => {

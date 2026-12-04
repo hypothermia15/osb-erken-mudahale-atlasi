@@ -1,8 +1,10 @@
-# OSB Erken Müdahale Atlası (v3.0)
+# OSB Erken Müdahale Atlası (v3.1)
 
 **Canlı Uygulama:** https://hypothermia15.github.io/osb-erken-mudahale-atlasi/
 
-Otizm Spektrum Bozukluğunda (OSB) **13 erken çocukluk müdahale modelini** `0–8+ yaş` ekseninde, 3 kuramsal spektrumda (*Yapılandırılmış/Davranışsal ↔ NDBI ↔ İlişki ve Ebeveyn Aracılı*), **sıralanabilir 7 çıktılı kanıt ısı haritası**, **SVG 7 eksenli radar profilleri** ve **interaktif klinik eşleştirme + 12 haftalık BEP hedef sihirbazıyla** sunan açık kaynaklı ÇRS eğitim ve karar destek atlası.
+![OSB Erken Müdahale Atlası Önizleme](assets/og-image.png)
+
+Otizm Spektrum Bozukluğunda (OSB) **13 erken çocukluk müdahale modelini** `0–8+ yaş` ekseninde, 3 kuramsal spektrumda (*Yapılandırılmış/Davranışsal ↔ NDBI ↔ İlişki ve Ebeveyn Aracılı*), **sıralanabilir 7 çıktılı kanıt ısı haritası**, **SVG 7 eksenli radar profilleri**, **yazdırılabilir TEACCH/PECS görsel destek kart stüdyosu** ve **interaktif klinik eşleştirme + 12 haftalık BEP hedef sihirbazıyla** sunan açık kaynaklı ÇRS eğitim ve karar destek atlası.
 
 ---
 

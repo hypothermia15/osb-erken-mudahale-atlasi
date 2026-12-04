@@ -1464,3 +1464,294 @@ h2 { font-size: clamp(1.25rem, 2vw, 1.6rem); line-height: 1.25; }
   .wizard-layout, .handouts-grid, .compare-radar-card, .medeval-grid { grid-template-columns: 1fr !important; }
   .main-content { padding-top: 0 !important; }
 }
+
+
+/* ==================== v3.1 VISUAL PACKAGE STYLES ==================== */
+
+/* 3 Illustrated Spectrum Showcase Cards */
+.spectrum-showcase {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.spec-card {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 0;
+  border: 1.5px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.spec-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--sc, var(--primary));
+  box-shadow: var(--shadow-md);
+}
+.spec-card.active {
+  border-color: var(--sc, var(--primary));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sc, var(--primary)) 22%, transparent);
+}
+.spec-card-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--surface-subtle);
+  border-bottom: 1px solid var(--border);
+}
+.spec-card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.25s ease, filter 0.2s ease;
+}
+.spec-card:hover .spec-card-media img { transform: scale(1.03); }
+html[data-theme="dark"] .spec-card-media img { filter: brightness(0.9) contrast(1.03); }
+.spec-card-count {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: rgba(11, 17, 23, 0.78);
+  color: #f4f8fc;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  backdrop-filter: blur(4px);
+}
+.spec-card-body {
+  padding: 13px 15px 15px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+.spec-card-body h3 { font-size: 1.04rem; margin-top: 2px; }
+.spec-card-body p { margin: 0; font-size: 12.6px; color: var(--ink-secondary); line-height: 1.45; }
+
+/* Clinical SVG Flowcharts & Decision Trees */
+.diagram-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+}
+.diagram-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.diagram-scroll { overflow-x: auto; }
+.clinical-svg {
+  width: 100%;
+  min-width: 780px;
+  height: auto;
+  display: block;
+}
+.svg-flow-node rect { transition: stroke-width 0.14s, filter 0.14s; }
+.svg-flow-node:hover rect:first-of-type { stroke-width: 2.4; filter: drop-shadow(0 3px 8px rgba(0, 0, 0, 0.16)); }
+.pathway-card.flash-card {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+/* Modal TEACCH / PECS Mini Visual Preview */
+.modal-visual-preview {
+  background: var(--surface);
+  border: 1.5px dashed var(--border-strong);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+.mvp-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+.ft-mini-board {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.ft-mini-slot {
+  flex: 1 1 160px;
+  max-width: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--surface-subtle);
+  border: 1.5px solid var(--border-strong);
+  text-align: center;
+}
+.ft-mini-slot.ft-then { border-color: var(--primary); background: var(--primary-soft); }
+.ft-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.ft-arrow { font-size: 22px; font-weight: 700; color: var(--primary); }
+
+/* Visual Cards Studio (TEACCH First-Then + PECS Strip + Cutout Sheet) */
+.vstudio-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+.vstudio-pickers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.vstudio-pickers .text-input { margin-top: 6px; font-size: 13px; padding: 6px 10px; }
+.printable-ft-board {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 14px;
+  align-items: center;
+  padding: 20px;
+  border-radius: 14px;
+  background: var(--surface-subtle);
+  border: 2px solid var(--border-strong);
+}
+.pft-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 12px 18px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 2px solid var(--border-strong);
+  text-align: center;
+}
+.pft-slot.pft-then { border-color: var(--primary); }
+.pft-banner {
+  padding: 3px 12px;
+  border-radius: 99px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--surface-subtle);
+  color: var(--ink-secondary);
+}
+.pft-slot.pft-then .pft-banner { background: var(--primary); color: #fff; }
+html[data-theme="dark"] .pft-slot.pft-then .pft-banner { color: #061517; }
+.pft-lbl { font-family: var(--font-serif); font-size: 1.25rem; color: var(--ink); }
+.pft-arrow { font-size: 28px; color: var(--primary); font-weight: 700; text-align: center; }
+
+.pecs-strip-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 14px;
+  min-height: 112px;
+  border-radius: 12px;
+  background: var(--surface-subtle);
+  border: 2px dashed var(--primary);
+  margin-bottom: 14px;
+}
+.pecs-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 92px;
+  padding: 10px 10px 8px;
+  border-radius: 10px;
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+}
+.pecs-starter { border-color: var(--primary); background: var(--primary-soft); }
+.pecs-picked { cursor: pointer; transition: border-color 0.14s; }
+.pecs-picked:hover { border-color: var(--danger); }
+.pecs-palette {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  gap: 8px;
+}
+.pecs-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 6px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface-subtle);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 11.8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.14s;
+}
+.pecs-tile:hover { border-color: var(--primary); background: var(--surface); transform: translateY(-1px); }
+.pecs-tile.on { border-color: var(--primary); background: var(--primary-soft); }
+
+.cutout-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 12px;
+}
+.cutout-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 10px;
+  border-radius: 10px;
+  border: 2px dashed var(--border-strong);
+  background: var(--surface-subtle);
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink);
+}
+
+@media (max-width: 960px) {
+  .spectrum-showcase { grid-template-columns: 1fr; }
+  .vstudio-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .vstudio-pickers { grid-template-columns: 1fr; }
+  .printable-ft-board { grid-template-columns: 1fr; }
+  .pft-arrow { transform: rotate(90deg); }
+}
+
+@media print {
+  .vstudio-pickers, .pecs-palette, .diagram-head .muted { display: none !important; }
+  .vstudio-grid { grid-template-columns: 1fr !important; }
+  .cutout-grid { grid-template-columns: repeat(4, 1fr) !important; }
+  .cutout-card { break-inside: avoid; background: #ffffff !important; border: 2px dashed #555 !important; }
+  .printable-ft-board { break-inside: avoid; background: #ffffff !important; }
+}

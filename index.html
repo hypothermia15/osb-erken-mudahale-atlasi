@@ -4,17 +4,32 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OSB Erken Müdahale Atlası — Kanıta Dayalı Karşılaştırma ve Klinik Rehber</title>
-  <meta name="description" content="Otizm Spektrum Bozukluğunda 13 erken müdahale modelini yaş ekseni, sıralanabilir 7 boyutlu kanıt ısı haritası, SVG radar kıyaslaması, klinik eşleştirme ve BEP hedef sihirbazıyla sunan; 12 vaka, 17 kırmızı bayrak, 12 değerlendirme ölçeği, hedef-belirti farmakoterapi özeti ve Türkiye yol haritası içeren interaktif ÇRS atlası." />
+  <meta name="description" content="Otizm Spektrum Bozukluğunda 13 erken müdahale modelini yaş ekseni, sıralanabilir 7 boyutlu kanıt ısı haritası, SVG radar kıyaslaması, klinik eşleştirme ve BEP hedef sihirbazıyla sunan; 12 vaka, 17 kırmızı bayrak, yazdırılabilir TEACCH/PECS görsel destek kartları ve Türkiye yol haritası içeren interaktif ÇRS atlası." />
+  <link rel="canonical" href="https://hypothermia15.github.io/osb-erken-mudahale-atlasi/" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <meta property="og:title" content="OSB Erken Müdahale Atlası — 13 Model, Kanıt Matrisi &amp; Klinik Eşleştirme" />
+  <meta property="og:description" content="13 kanıta dayalı erken müdahale modeli, 7 boyutlu kanıt radarı, 12 haftalık BEP sihirbazı, 17 kırmızı bayrak ve yazdırılabilir TEACCH/PECS görsel destek kartları." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://hypothermia15.github.io/osb-erken-mudahale-atlasi/" />
+  <meta property="og:image" content="https://hypothermia15.github.io/osb-erken-mudahale-atlasi/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="tr_TR" />
+  <meta name="twitter:card" content="summary_large_image" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=3.0" />
+  <link rel="stylesheet" href="css/styles.css?v=3.1" />
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
       <a href="#map" class="brand" id="brand-home">
-        <span class="brand-mark" aria-hidden="true">OSB</span>
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="24" height="24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 20c0-3.8 2.8-6.6 6.2-6.6 3.1 0 4.9 2.2 6.8 6.6 1.9 4.4 3.7 6.6 6.8 6.6 3.4 0 6.2-2.8 6.2-6.6s-2.8-6.6-6.2-6.6c-3.1 0-4.9 2.2-6.8 6.6-1.9 4.4-3.7 6.6-6.8 6.6C11.8 26.6 9 23.8 9 20z" transform="translate(-2 0)"/>
+          </svg>
+        </span>
         <span class="brand-text">
           <strong>OSB Erken Müdahale Atlası</strong>
           <small>13 Model · Radar &amp; Kanıt · Klinik Karar</small>
@@ -68,7 +83,7 @@
     <section class="tab-view hidden" id="view-map">
       <div class="hero-strip">
         <div class="hero-copy">
-          <p class="eyebrow">Çocuk ve Ergen Ruh Sağlığı ve Hastalıkları · İnteraktif Klinik Atlas v3.0</p>
+          <p class="eyebrow">Çocuk ve Ergen Ruh Sağlığı ve Hastalıkları · İnteraktif Klinik Atlas v3.1</p>
           <h1>Tek bir mucize yöntem yok; çocuğa, yaşa ve aileye doğru eşleştirme var.</h1>
           <p class="hero-sub">
             <strong>13 erken müdahale modelini</strong> 0–8 yaş ekseninde, <em>Davranışsal ↔ NDBI ↔ İlişki/Ebeveyn Aracılı</em> spektrumunda, 7 çıktılı sıralanabilir kanıt ısı haritası ve SVG radar profilleriyle inceleyin. Her modelde <strong>hekim/asistan derinliği</strong>, <strong>"Aileye 30 saniyede anlatım"</strong> ve <strong>somut ev örneği</strong> yer alır.
@@ -76,11 +91,14 @@
           <div class="hero-cta-row">
             <button class="btn btn-primary" id="btn-hero-wizard">Hangi Model Uygun? Sihirbazı Aç →</button>
             <button class="btn btn-secondary" id="btn-hero-cases">12 Poliklinik Vakasıyla Pratik Yap</button>
-            <button class="btn btn-ghost" id="btn-hero-cmdk">⌕ Hızlı Ara (Ctrl+K)</button>
+            <button class="btn btn-secondary" id="btn-hero-visuals">Görsel Kart Stüdyosu (TEACCH/PECS)</button>
           </div>
         </div>
         <div class="spectrum-key-card" id="spectrum-key-card"></div>
       </div>
+
+      <!-- 3 Illustrated Spectrum Visual Cards -->
+      <div class="spectrum-showcase" id="spectrum-showcase" aria-label="3 Müdahale Spektrumu Görsel Rehberi"></div>
 
       <!-- Filter controls -->
       <div class="filter-bar">
@@ -322,6 +340,8 @@
         OSB'nin çekirdek belirtilerini (sosyal iletişim ve kısıtlı/yineleyici örüntüler) iyileştiren onaylı bir ilaç, özel diyet, vitamin protokolü veya kök hücre tedavisi yoktur. Farmakoterapi yalnızca psikososyal müdahalenin yetersiz kaldığı <strong>eşlik eden hedef belirtilerde</strong> (ağır irritabilite/SIB, dirençli uyku bozukluğu, DEHB, ağır anksiyete) değerlendirilir.
       </div>
 
+      <div id="decision-tree-slot"></div>
+
       <div class="filter-bar">
         <div class="filter-group" id="rf-severity-pills">
           <button class="topic-pill active" data-sev="all">Tümü <span class="badge-mono">17</span></button>
@@ -363,6 +383,7 @@
 
       <div class="subtab-bar" id="pathway-subtabs" role="tablist">
         <button type="button" class="subtab-btn active" data-sub="pathway" role="tab">Sevk Yolu &amp; İlk 90 Gün</button>
+        <button type="button" class="subtab-btn" data-sub="visuals" role="tab">Görsel Kartlar (TEACCH / PECS)</button>
         <button type="button" class="subtab-btn" data-sub="medeval" role="tab">Tıbbi Değerlendirme <span class="badge-mono" id="med-eval-pill">0/10</span></button>
         <button type="button" class="subtab-btn" data-sub="tools" role="tab">Ölçekler (12) &amp; Prognoz</button>
         <button type="button" class="subtab-btn" data-sub="bib" role="tab">Doğrulanmış Kaynakça <span class="badge-mono">32</span></button>
@@ -370,6 +391,7 @@
 
       <!-- Subtab A: Türkiye Sevk Yolu & İlk 90 Gün -->
       <div class="subtab-panel" id="subpanel-pathway">
+        <div id="pathway-flow-slot"></div>
         <div class="pathway-grid" id="pathway-grid"></div>
 
         <div class="handouts-grid">
@@ -395,6 +417,11 @@
             <div class="quality-list" id="quality-list"></div>
           </div>
         </div>
+      </div>
+
+      <!-- Subtab A2: Interactive Printable Visual Support Cards (TEACCH First-Then & PECS) -->
+      <div class="subtab-panel hidden" id="subpanel-visuals">
+        <div id="visual-studio-root"></div>
       </div>
 
       <!-- Subtab B: Multidisciplinary Medical Evaluation Checklist (osb-10) -->
@@ -509,14 +536,14 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <strong>OSB Erken Müdahale Atlası v3.0</strong> — Doç. Dr. Miraç Barış Usta (<a href="https://github.com/hypothermia15" target="_blank" rel="noopener noreferrer">hypothermia15</a>)
+        <strong>OSB Erken Müdahale Atlası v3.1</strong> — Doç. Dr. Miraç Barış Usta (<a href="https://github.com/hypothermia15" target="_blank" rel="noopener noreferrer">hypothermia15</a>)
       </div>
       <p class="disclaimer">
-        Bu etkileşimli atlas çocuk ve ergen psikiyatrisi asistanları, hekimler ve sağlık profesyonelleri için <strong>eğitim ve klinik karar destek referansı</strong> olarak hazırlanmıştır; bireysel klinik değerlendirmenin yerine geçmez. Kanıt düzeyleri Project AIM (Sandbank ve ark., 2023 BMJ), NICE CG128/CG170, ESCAP (2021), BAP (2018) ve AAP (2020) kılavuzları temel alınarak özetlenmiştir.
+        Bu etkileşimli atlas çocuk ve ergen psikiyatrisi asistanları, hekimler ve sağlık profesyonelleri için <strong>eğitim ve klinik karar destek referansı</strong> olarak hazırlanmıştır; bireysel klinik değerlendirmenin yerine geçmez. Kanıt düzeyleri Project AIM (Sandbank ve ark., 2023 BMJ), NICE CG128/CG170, ESCAP (2021), BAP (2018) ve AAP (2020) kılavuzları temel alınarak özetlenmiştir. Tüm illüstrasyonlar, akış şemaları ve görsel destek piktogramları telifsiz/özgün olarak üretilmiştir.
       </p>
     </div>
   </footer>
 
-  <script type="module" src="js/app.js?v=3.0"></script>
+  <script type="module" src="js/app.js?v=3.1"></script>
 </body>
 </html>
