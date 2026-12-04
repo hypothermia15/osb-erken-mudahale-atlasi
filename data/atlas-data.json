@@ -1,11 +1,11 @@
 {
   "meta": {
     "title": "OSB Erken Müdahale Atlası",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "updated": "2026-12-04",
-    "modelCount": 12,
+    "modelCount": 13,
     "redFlagCount": 17,
-    "caseCount": 8
+    "caseCount": 10
   },
   "spectrums": [
     {
@@ -31,10 +31,30 @@
     }
   ],
   "ageBands": [
-    { "id": "0-18", "label": "0–18 ay", "min": 0, "max": 18 },
-    { "id": "18-36", "label": "18–36 ay", "min": 18, "max": 36 },
-    { "id": "36-60", "label": "3–5 yaş", "min": 36, "max": 60 },
-    { "id": "60-96", "label": "5–8+ yaş", "min": 60, "max": 96 }
+    {
+      "id": "0-18",
+      "label": "0–18 ay",
+      "min": 0,
+      "max": 18
+    },
+    {
+      "id": "18-36",
+      "label": "18–36 ay",
+      "min": 18,
+      "max": 36
+    },
+    {
+      "id": "36-60",
+      "label": "3–5 yaş",
+      "min": 36,
+      "max": 60
+    },
+    {
+      "id": "60-96",
+      "label": "5–8+ yaş",
+      "min": 60,
+      "max": 96
+    }
   ],
   "models": [
     {
@@ -46,9 +66,16 @@
       "ageMinMonths": 18,
       "ageMaxMonths": 72,
       "ageLabel": "18 ay – 6 yaş (en yoğun 2–4 yaş)",
-      "ageBands": ["18-36", "36-60", "60-96"],
+      "ageBands": [
+        "18-36",
+        "36-60",
+        "60-96"
+      ],
       "intensity": "Yüksek (klasik protokol: haftada 20–40 saat birebir; 2+ yıl)",
-      "delivery": ["Terapist yoğun", "Ebeveyn destekli"],
+      "delivery": [
+        "Terapist yoğun",
+        "Ebeveyn destekli"
+      ],
       "setting": "Ev, klinik veya yapılandırılmış özel eğitim odası",
       "evidenceLevel": "Güçlü (tarihsel temel); ancak yüksek kaliteli RKÇ sayısı kısıtlı",
       "evidenceTag": "strong-caveat",
@@ -59,17 +86,61 @@
         "Haftada asgari ~20 saatlik yoğun, bireyselleştirilmiş ve veri takipli uygulama",
         "Kazanılan becerilerin terapist ortamından ev ve sosyal çevreye genellenmesi"
       ],
-      "targetOutcomes": ["Alıcı/ifade edici dil", "Bilişsel beceriler (IQ)", "Uyumsal davranış", "Taklit ve temel öğrenme becerileri"],
+      "targetOutcomes": [
+        "Alıcı/ifade edici dil",
+        "Bilişsel beceriler (IQ)",
+        "Uyumsal davranış",
+        "Taklit ve temel öğrenme becerileri"
+      ],
       "evidenceNote": "Kontrollü olmayan ve yarı-deneysel çalışmalarda dil, uyumsal davranış ve bilişsel skorlarda anlamlı artışlar gösterilmiştir (Warren ve ark., 2011; AACAP 2014). Ancak Project AIM (Sandbank ve ark., 2020; 2023 BMJ) analizleri, klasik davranışsal çalışmaların büyük bölümünde maskelenmemiş değerlendirme riski bulunduğunu ve 12–48 ay grubunda yüksek kaliteli RKÇ replikasyonunun sınırlı olduğunu vurgular.",
       "limitations": "Yüksek maliyet ve terapist iş gücü gerektirir; katı uygulandığında ipucuna bağımlılık ve doğal sosyal ortama genelleme güçlüğü görülebilir; aşırı yapılandırılmış yaklaşımlar bazı çocuklarda motivasyon düşüklüğüne yol açabilir.",
-      "assessments": ["Mullen / Bayley", "Vineland Uyumsal Davranış Ölçeği", "ADOS", "Dil değerlendirme bataryaları"],
+      "assessments": [
+        "Mullen / Bayley",
+        "Vineland Uyumsal Davranış Ölçeği",
+        "ADOS",
+        "Dil değerlendirme bataryaları"
+      ],
       "turkeyContext": "Türkiye'de özel eğitim ve rehabilitasyon merkezlerinde en sık bilinen etikettir; ancak haftalık devlet destekli seans sayısı klasik 20–40 saatlik EIBI yoğunluğunun çok altındadır. Bu nedenle aile katılımı ve doğal rutinlere yayma kritik önem taşır.",
       "parentPitch": {
         "what": "Çocuğunuzun zorlandığı becerileri küçük, anlaşılır parçalara bölerek ve her başarılı adımı ödüllendirerek sistematik biçimde öğreten yapılandırılmış bir eğitim yaklaşımıdır.",
         "homeRole": "Eğitim yalnızca masa başında kalmaz; uzmanın çalıştığı göz teması, istek bildirme veya komut alma gibi becerileri gün içinde evde oyun ve rutinlere taşımanız gerekir.",
         "expectation": "Düzenli takip ve veri kaydıyla birkaç ay içinde temel taklit, yönerge alma ve iletişim becerilerinde adım adım ilerleme beklenir; önemli olan yalnızca saat sayısı değil, uygulamanın kalitesi ve çocuğun mutluluğudur."
       },
-      "refIds": ["volkmar2014", "warren2011", "sandbank2023", "ozerk2017"]
+      "refIds": [
+        "volkmar2014",
+        "warren2011",
+        "sandbank2023",
+        "ozerk2017"
+      ],
+      "outcomesMatrix": {
+        "jointAttention": 1,
+        "language": 3,
+        "socialPlay": 2,
+        "adaptive": 3,
+        "cognition": 3,
+        "parentSync": 1,
+        "rctRigor": 2
+      },
+      "bestFor": "Yapılandırılmış ortamda hızlı temel taklit, yönerge alma, dil ve öz-bakım kazanımı gerektiren; yoğun ekip erişimi olan 2–5 yaş çocuklar.",
+      "combineWith": "Genelleme ve doğal motivasyon için PRT/ESDM ilkeleri; geçiş kolaylığı için TEACCH görsel destekleri.",
+      "wizard": {
+        "goals": [
+          "language",
+          "adaptive",
+          "behavior"
+        ],
+        "verbal": [
+          "preverbal",
+          "words",
+          "sentences"
+        ],
+        "access": [
+          "high"
+        ],
+        "flags": [
+          "tantrums"
+        ]
+      }
     },
     {
       "id": "star",
@@ -80,9 +151,16 @@
       "ageMinMonths": 24,
       "ageMaxMonths": 96,
       "ageLabel": "2 – 8 yaş (3 gelişimsel düzey)",
-      "ageBands": ["18-36", "36-60", "60-96"],
+      "ageBands": [
+        "18-36",
+        "36-60",
+        "60-96"
+      ],
       "intensity": "Orta–Yüksek (sınıf/okul programı içine gömülü günlük oturumlar)",
-      "delivery": ["Öğretmen / Sınıf", "Terapist"],
+      "delivery": [
+        "Öğretmen / Sınıf",
+        "Terapist"
+      ],
       "setting": "Okul öncesi ve ilkokul özel eğitim sınıfları, toplum temelli kurumlar",
       "evidenceLevel": "Orta (uygulayıcı sadakatine / fidelity'ye duyarlı)",
       "evidenceTag": "moderate",
@@ -93,17 +171,59 @@
         "8 yaşına kadar 3 farklı gelişimsel düzey için hazır ders planları ve izlem formları",
         "Sınıf içi öğretmen koçluğu ve uygulama sadakati (fidelity) takibi"
       ],
-      "targetOutcomes": ["Spontan ve fonksiyonel dil", "Günlük yaşam/sınıf rutinleri", "Akademik öncesi kavramlar", "Oyun ve sosyal etkileşim"],
+      "targetOutcomes": [
+        "Spontan ve fonksiyonel dil",
+        "Günlük yaşam/sınıf rutinleri",
+        "Akademik öncesi kavramlar",
+        "Oyun ve sosyal etkileşim"
+      ],
       "evidenceNote": "Toplum temelli randomize saha çalışmalarında (Mandell ve ark., 2013; Pellecchia ve ark., 2015) farklı ihtiyaçları olan çocuklarda fayda sağladığı, ancak kazanımın temel belirleyicisinin öğretmenin programa sadakati (fidelity) ve özellikle PRT bileşeninin doğru uygulanması olduğu gösterilmiştir.",
       "limitations": "Uygulama sadakati düştüğünde (yetersiz süpervizyon veya kalabalık sınıf) etki belirgin azalır; Türkçe uyarlanmış standart müfredat seti yaygın değildir.",
-      "assessments": ["STAR Değerlendirme Profili", "DAS / Mullen", "Vineland", "Uygulama Sadakati Kontrol Listesi"],
+      "assessments": [
+        "STAR Değerlendirme Profili",
+        "DAS / Mullen",
+        "Vineland",
+        "Uygulama Sadakati Kontrol Listesi"
+      ],
       "turkeyContext": "Özel eğitim sınıfları ve rehabilitasyon kurumlarında BEP (Bireyselleştirilmiş Eğitim Programı) kurgularken DTT + PRT + fonksiyonel rutin karması için güçlü bir kavramsal çerçeve sunar.",
       "parentPitch": {
         "what": "Masa başı öğretim, oyun içinde doğal öğretim ve giyinme/yemek gibi günlük rutinleri aynı müfredatta birleştiren yapılandırılmış bir okul programıdır.",
         "homeRole": "Okulda çalışılan günlük yaşam ve iletişim hedeflerini evde aynı ipuçlarıyla desteklemek öğrenmeyi hızlandırır.",
         "expectation": "Programın başarısı öğretmenin ve ekibin yöntemi tutarlı biçimde uygulamasına bağlıdır; okul-aile iletişimi ne kadar sıkıysa kazanım o kadar belirgin olur."
       },
-      "refIds": ["mandell2013", "pellecchia2015", "odom2010"]
+      "refIds": [
+        "mandell2013",
+        "pellecchia2015",
+        "odom2010"
+      ],
+      "outcomesMatrix": {
+        "jointAttention": 2,
+        "language": 2,
+        "socialPlay": 2,
+        "adaptive": 2,
+        "cognition": 2,
+        "parentSync": 1,
+        "rctRigor": 2
+      },
+      "bestFor": "Özel eğitim sınıflarında veya rehabilitasyon merkezlerinde DTT + PRT + günlük rutinleri tek müfredatta yürütmek isteyen eğitim ekipleri.",
+      "combineWith": "Aile katılımını güçlendirmek için ETEÇOM veya PACT; sınıf içi akran desteği için LEAP ilkeleri.",
+      "wizard": {
+        "goals": [
+          "language",
+          "adaptive",
+          "peer"
+        ],
+        "verbal": [
+          "preverbal",
+          "words",
+          "sentences"
+        ],
+        "access": [
+          "medium",
+          "high"
+        ],
+        "flags": []
+      }
     },
     {
       "id": "teacch",
@@ -114,9 +234,16 @@
       "ageMinMonths": 24,
       "ageMaxMonths": 96,
       "ageLabel": "2 yaş – yaşam boyu (erken çocukluktan erişkinliğe)",
-      "ageBands": ["18-36", "36-60", "60-96"],
+      "ageBands": [
+        "18-36",
+        "36-60",
+        "60-96"
+      ],
       "intensity": "Esnek (sınıf/ev çevresine sürekli gömülü yapılandırma)",
-      "delivery": ["Öğretmen / Sınıf", "Ebeveyn ortaklığı"],
+      "delivery": [
+        "Öğretmen / Sınıf",
+        "Ebeveyn ortaklığı"
+      ],
       "setting": "Ev, okul öncesi/ilkokul sınıfları, gündüzlü rehabilitasyon merkezleri",
       "evidenceLevel": "Orta–Güçlü (uyumsal beceri ve bağımsızlıkta yerleşik; ESCAP/NICE görsel destek önerili)",
       "evidenceTag": "moderate-strong",
@@ -128,17 +255,65 @@
         "Çocuğu normatif kalıba zorlamak yerine çevreyi çocuğun bilişsel ve görsel güçlü yönlerine uyarlama",
         "Üç kademeli hedefleme: uzun vadeli, kısa vadeli ve özel hedefler"
       ],
-      "targetOutcomes": ["Bağımsız çalışma ve geçiş becerileri", "Uyumsal davranış", "Kaygı ve davranış krizlerinin azalması", "Günlük yaşam organizasyonu"],
+      "targetOutcomes": [
+        "Bağımsız çalışma ve geçiş becerileri",
+        "Uyumsal davranış",
+        "Kaygı ve davranış krizlerinin azalması",
+        "Günlük yaşam organizasyonu"
+      ],
       "evidenceNote": "Çok merkezli karşılaştırmalı çalışmalarda (Boyd ve ark., 2014) TEACCH, LEAP ve yüksek kaliteli genel özel eğitim sınıflarının tümünde benzer düzeyde gelişim kazanımları saptanmıştır. ESCAP (2021) ve NICE CG170 (2021) görsel destekler ve çevresel yapılandırmayı temel klinik bileşen olarak önerir.",
       "limitations": "Yalnızca yapılandırılmış öğretim uygulandığında spontan sosyal iletişim ve akran etkileşimi kazanımları sınırlı kalabilir; NDBI veya sosyal-iletişim müdahaleleriyle birlikte kullanılması önerilir.",
-      "assessments": ["PEP-3 (Psychoeducational Profile)", "Mullen", "ADOS", "CARS", "Vineland", "PSI-SF"],
+      "assessments": [
+        "PEP-3 (Psychoeducational Profile)",
+        "Mullen",
+        "ADOS",
+        "CARS",
+        "Vineland",
+        "PSI-SF"
+      ],
       "turkeyContext": "Görsel çizelgeler, rutin kartları ve çalışma istasyonları düşük maliyetle her evde, okul öncesi sınıfta ve rehabilitasyon merkezinde hemen uygulanabilir.",
       "parentPitch": {
         "what": "Otizmli çocukların güçlü olduğu görsel algıyı kullanarak evi ve günü resimli çizelgelerle öngörülebilir hale getiren, böylece çocuğun kaygısını azaltıp bağımsızlığını artıran bir yöntemdir.",
         "homeRole": "Evde basit bir sabah/akşam görsel akış panosu ve 'önce–sonra' kartları kullanmak geçiş krizlerini şaşırtıcı derecede azaltabilir.",
         "expectation": "İlk haftalardan itibaren geçişlerdeki direnç ve huzursuzluk azalabilir; iletişim ve oyun için diğer etkileşim temelli çalışmalarla birlikte yürütülmesi en iyi sonucu verir."
       },
-      "refIds": ["fuentes2021", "nice2021", "boyd2014", "schopler1987"]
+      "refIds": [
+        "fuentes2021",
+        "nice2021",
+        "boyd2014",
+        "schopler1987"
+      ],
+      "outcomesMatrix": {
+        "jointAttention": 1,
+        "language": 1,
+        "socialPlay": 1,
+        "adaptive": 3,
+        "cognition": 2,
+        "parentSync": 2,
+        "rctRigor": 2
+      },
+      "bestFor": "Geçişlerde yoğun kaygı/öfke yaşayan, görsel ipuçlarına güçlü yanıt veren, bağımsız çalışma ve rutin organizasyonu gerektiren her yaştan çocuk.",
+      "combineWith": "Spontan sosyal iletişim ve oyun için ESDM, JASPER veya LEAP ile birlikte kullanıldığında en dengeli sonucu verir.",
+      "wizard": {
+        "goals": [
+          "behavior",
+          "adaptive"
+        ],
+        "verbal": [
+          "preverbal",
+          "words",
+          "sentences"
+        ],
+        "access": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "flags": [
+          "sensory",
+          "tantrums"
+        ]
+      }
     },
     {
       "id": "pecs",
@@ -149,9 +324,16 @@
       "ageMinMonths": 18,
       "ageMaxMonths": 96,
       "ageLabel": "18 ay – 8+ yaş (söz öncesi veya minimal sözel bireyler)",
-      "ageBands": ["18-36", "36-60", "60-96"],
+      "ageBands": [
+        "18-36",
+        "36-60",
+        "60-96"
+      ],
       "intensity": "Günlük tüm doğal istek ve iletişim fırsatlarına gömülü",
-      "delivery": ["Dil-Konuşma Terapisti", "Ebeveyn & Öğretmen"],
+      "delivery": [
+        "Dil-Konuşma Terapisti",
+        "Ebeveyn & Öğretmen"
+      ],
       "setting": "Ev, klinik, okul, toplumsal ortamlar",
       "evidenceLevel": "Güçlü (işlevsel iletişim başlatmada; ESCAP 2021 & AAP 2020)",
       "evidenceTag": "strong",
@@ -162,17 +344,59 @@
         "Sözel konuşmayı engellemez; aksine iletişim stresini azaltarak pek çok çocukta konuşmayı destekler",
         "Gerektiğinde yüksek teknolojili ADİ / konuşma üreten cihazlara (SGD) geçiş"
       ],
-      "targetOutcomes": ["İşlevsel iletişim başlatma", "İletişim kaynaklı öfke/problem davranışların azalması", "Sembolik iletişim ve cümle kurma"],
+      "targetOutcomes": [
+        "İşlevsel iletişim başlatma",
+        "İletişim kaynaklı öfke/problem davranışların azalması",
+        "Sembolik iletişim ve cümle kurma"
+      ],
       "evidenceNote": "ESCAP (2021) ve AAP (Hyman ve ark., 2020) kılavuzları, minimal sözel çocuklarda PECS ve ADİ/AAC sistemlerinin erken dönemde başlanmasını güçlü biçimde önerir; en sağlam kanıt iletişim başlatma ve istek bildirme alanındadır.",
       "limitations": "İleri aşamalara (yorum yapma, sosyal sohbet) geçilmezse yalnızca 'istek bildirme' düzeyinde kalabilir; tüm iletişim ortaklarının (aile + öğretmen) kartları/cihazı tutarlı kullanması gerekir.",
-      "assessments": ["İletişim Matrisi", "Vineland İletişim Alt Alanı", "MacArthur-Bates CDI", "Dil-Konuşma Değerlendirmesi"],
+      "assessments": [
+        "İletişim Matrisi",
+        "Vineland İletişim Alt Alanı",
+        "MacArthur-Bates CDI",
+        "Dil-Konuşma Değerlendirmesi"
+      ],
       "turkeyContext": "Ailelerde sık görülen 'kart kullanırsa hiç konuşmaz' kaygısını poliklinikte kanıtla gidermek çok önemlidir. Dil ve konuşma terapistleri ile özel eğitimciler tarafından kolayca uygulanabilir.",
       "parentPitch": {
         "what": "Henüz kelimelerle kendini ifade edemeyen çocuğa, resim kartları veya tablet aracılığıyla istek ve duygularını karşı tarafa iletme yolu kazandıran bir iletişim köprüsüdür.",
         "homeRole": "En önemli kural: Kartlar konuşmayı engellemez, tam tersine iletişim kurmanın tadını alan çocukta konuşma motivasyonunu artırır. Kartları evde ulaşılabilir tutmanız yeterlidir.",
         "expectation": "Çoğu çocuk ilk haftalarda temel isteklerini kartla göstermeyi öğrenir; bu da kendini anlatamamaktan kaynaklanan ağlama ve öfke nöbetlerini hızla hafifletir."
       },
-      "refIds": ["fuentes2021", "hyman2020", "nice2021"]
+      "refIds": [
+        "fuentes2021",
+        "hyman2020",
+        "nice2021"
+      ],
+      "outcomesMatrix": {
+        "jointAttention": 2,
+        "language": 3,
+        "socialPlay": 1,
+        "adaptive": 2,
+        "cognition": 1,
+        "parentSync": 2,
+        "rctRigor": 3
+      },
+      "bestFor": "Söz öncesi veya minimal sözel (0–10 kelime) olan, anlaşılamadığı için ağlama/öfke krizleri yaşayan çocuklar.",
+      "combineWith": "Ortak dikkat ve spontan iletişimi genişletmek için JASPER veya PRT ile birleştirilmesi idealdir.",
+      "wizard": {
+        "goals": [
+          "language",
+          "behavior"
+        ],
+        "verbal": [
+          "preverbal",
+          "words"
+        ],
+        "access": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "flags": [
+          "tantrums"
+        ]
+      }
     },
     {
       "id": "esdm",
@@ -183,9 +407,16 @@
       "ageMinMonths": 12,
       "ageMaxMonths": 60,
       "ageLabel": "12 – 60 ay (en güçlü kanıt 12–48 ay)",
-      "ageBands": ["0-18", "18-36", "36-60"],
+      "ageBands": [
+        "0-18",
+        "18-36",
+        "36-60"
+      ],
       "intensity": "Esnek–Yüksek (kapsamlı: 15–20 saat/hafta; P-ESDM ebeveyn modeli: haftada 1 saat koçluk + günlük rutinler)",
-      "delivery": ["Terapist + Ebeveyn", "Grup (G-ESDM)"],
+      "delivery": [
+        "Terapist + Ebeveyn",
+        "Grup (G-ESDM)"
+      ],
       "setting": "Ev, klinik, okul öncesi grup ortamı",
       "evidenceLevel": "Güçlü (en çok RKÇ yapılan NDBI; Sandbank 2023 BMJ & Dawson 2010 / Rogers 2019)",
       "evidenceTag": "strong",
@@ -196,17 +427,62 @@
         "Pozitif duygulanım, karşılıklı sıra alma, taklit ve ortak dikkati ödülün kendisi haline getirme",
         "Ebeveyn koçluğu (P-ESDM) ile günlük etkileşimlerin tamamını terapötik alana dönüştürme"
       ],
-      "targetOutcomes": ["Alıcı ve ifade edici dil", "Bilişsel gelişim", "Sosyal iletişim ve ortak dikkat", "Uyumsal beceriler"],
+      "targetOutcomes": [
+        "Alıcı ve ifade edici dil",
+        "Bilişsel gelişim",
+        "Sosyal iletişim ve ortak dikkat",
+        "Uyumsal beceriler"
+      ],
       "evidenceNote": "Dawson ve ark. (2010) ilk RKÇ'de IQ ve uyumsal becerilerde belirgin artış göstermiştir. Daha büyük çok merkezli replikasyon çalışmasında (Rogers ve ark., 2019) dil kazanımları doğrulanırken, genel bilişsel fark merkezler arasında değişkenlik göstermiştir. Sandbank ve ark. (2023 BMJ) NDBI grubunu özellikle sosyal iletişim ve dilde en tutarlı kanıt profiline sahip kategori olarak raporlar.",
       "limitations": "Sertifikalı ESDM terapisti sayısı sınırlıdır ve tam yoğunluklu uygulama maliyetlidir; ancak ebeveyn koçluğu (P-ESDM) ve grup formatı erişilebilirliği artırır.",
-      "assessments": ["ESDM Müfredat Kontrol Listesi", "Mullen Erken Öğrenme Ölçeği", "ADOS", "ABC / CARS", "Vineland", "PSI-SF"],
+      "assessments": [
+        "ESDM Müfredat Kontrol Listesi",
+        "Mullen Erken Öğrenme Ölçeği",
+        "ADOS",
+        "ABC / CARS",
+        "Vineland",
+        "PSI-SF"
+      ],
       "turkeyContext": "Türkiye'de sertifikalı ESDM uygulayıcıları giderek artmaktadır; tam erişim olmadığında bile ESDM ilkeleri (ortak oyun rutini, çocuğun liderliğini izleme + net hedef veri takibi) ebeveyn eğitimine entegre edilebilir.",
       "parentPitch": {
         "what": "1–5 yaş arası çocuklar için geliştirilmiş, masa başı ezber yerine çocuğun sevdiği oyunlar ve günlük ev rutinleri içinde konuşma, taklit ve etkileşimi öğreten bilimsel bir modeldir.",
         "homeRole": "Giyinme, banyo veya oyuncakla oynama gibi sıradan anlarda çocuğun ilgisine katılıp küçük iletişim fırsatları yaratmak temel parçadır.",
         "expectation": "Her 12 haftada bir hedefler güncellenir; özellikle göz teması, taklit, jestler ve dil gelişiminde kademeli ve doğal bir ilerleme amaçlanır."
       },
-      "refIds": ["sandbank2023", "dawson2010", "rogers2019"]
+      "refIds": [
+        "sandbank2023",
+        "dawson2010",
+        "rogers2019"
+      ],
+      "outcomesMatrix": {
+        "jointAttention": 3,
+        "language": 3,
+        "socialPlay": 3,
+        "adaptive": 3,
+        "cognition": 2,
+        "parentSync": 3,
+        "rctRigor": 3
+      },
+      "bestFor": "12–48 ay arası yeni tanı veya yüksek şüpheli bebek/küçük çocuklarda tüm gelişim alanlarını doğal oyunla eşzamanlı desteklemek.",
+      "combineWith": "Minimal sözel kalırsa PECS/ADİ; anaokuluna geçişte LEAP akran desteği eklenebilir.",
+      "wizard": {
+        "goals": [
+          "joint",
+          "language",
+          "adaptive",
+          "parent"
+        ],
+        "verbal": [
+          "preverbal",
+          "words",
+          "sentences"
+        ],
+        "access": [
+          "medium",
+          "high"
+        ],
+        "flags": []
+      }
     },
     {
       "id": "jasper",
@@ -217,9 +493,18 @@
       "ageMinMonths": 12,
       "ageMaxMonths": 84,
       "ageLabel": "12 ay – 7 yaş (özellikle 1–5 yaş ve minimal sözel çocuklar)",
-      "ageBands": ["0-18", "18-36", "36-60", "60-96"],
+      "ageBands": [
+        "0-18",
+        "18-36",
+        "36-60",
+        "60-96"
+      ],
       "intensity": "Düşük–Orta (hedefli modüler: haftada 2–5 saat veya 8–12 haftalık ebeveyn/öğretmen koçluğu)",
-      "delivery": ["Terapist", "Ebeveyn aracılı", "Öğretmen / Sınıf"],
+      "delivery": [
+        "Terapist",
+        "Ebeveyn aracılı",
+        "Öğretmen / Sınıf"
+      ],
       "setting": "Ev, klinik, okul öncesi sınıfları",
       "evidenceLevel": "Güçlü (çok sayıda bağımsız ve maskelenmiş değerlendirmeli RKÇ; Sandbank 2023 BMJ)",
       "evidenceTag": "strong",
@@ -230,17 +515,59 @@
         "Ortak katılım (joint engagement) süresini uzatma ve duygusal düzenlemeyi koruma",
         "Minimal sözel çocuklarda konuşma üreten cihaz (SGD/ADİ) ile entegre edilebilme"
       ],
-      "targetOutcomes": ["Ortak dikkat başlatma ve yanıt verme", "Sembolik oyun çeşitliliği", "Ortak katılım süresi", "Spontan dil gelişimi"],
+      "targetOutcomes": [
+        "Ortak dikkat başlatma ve yanıt verme",
+        "Sembolik oyun çeşitliliği",
+        "Ortak katılım süresi",
+        "Spontan dil gelişimi"
+      ],
       "evidenceNote": "Sandbank ve ark. (2023 BMJ) analizinde NDBI'lar içinde maskelenmiş (kör) değerlendiricilerle bile ortak dikkat ve oyun çıktılarında tutarlı etki gösteren en güçlü modüler müdahalelerden biridir; minimal sözel çocuklarda ADİ ile birleştiğinde spontan sözcük üretimini artırdığı RKÇ'lerde gösterilmiştir.",
       "limitations": "Kapsamlı bir tüm-gün müfredatı değil, hedefli bir sosyal-iletişim ve oyun modülüdür; öz-bakım veya akademik beceriler için diğer yaklaşımlarla birleştirilmelidir.",
-      "assessments": ["ESCS (Early Social Communication Scales)", "SPA (Structured Play Assessment)", "Ortak Katılım Kodlaması", "Mullen / Reynell"],
+      "assessments": [
+        "ESCS (Early Social Communication Scales)",
+        "SPA (Structured Play Assessment)",
+        "Ortak Katılım Kodlaması",
+        "Mullen / Reynell"
+      ],
       "turkeyContext": "Haftada 2–3 saatlik düşük yoğunluklu modüler yapısı ve ebeveyn koçluğuna uygunluğu nedeniyle Türkiye'deki özel eğitim/poliklinik koşullarına yüksek uyum potansiyeline sahiptir.",
       "parentPitch": {
         "what": "Konuşmanın en temel yapı taşı olan 'birlikte aynı şeye bakıp keyif alma' (ortak dikkat) ve oyun kurma becerisini doğrudan geliştiren, oyun odaklı ve kısa süreli bir yaklaşımdır.",
         "homeRole": "Oyuncakları çocuğun elinden almak ya da sürekli soru sormak yerine, çocuğun seçtiği oyuncakla sırayla oynayıp oyunu bir küçük adım genişletmeye odaklanırsınız.",
         "expectation": "2–3 ay gibi görece kısa bir sürede çocuğun sizinle ortak oyunda kalma süresinde, işaret etmesinde ve iletişim girişimlerinde gözle görülür artış hedeflenir."
       },
-      "refIds": ["sandbank2023", "hyman2020", "kasari_jasper"]
+      "refIds": [
+        "sandbank2023",
+        "hyman2020",
+        "kasari_jasper"
+      ],
+      "outcomesMatrix": {
+        "jointAttention": 3,
+        "language": 3,
+        "socialPlay": 3,
+        "adaptive": 1,
+        "cognition": 1,
+        "parentSync": 3,
+        "rctRigor": 3
+      },
+      "bestFor": "Ortak dikkat, işaret etme, taklit ve sembolik oyun eksikliği baskın olan 1–5 yaş çocuklar (minimal sözel çocuklar dahil).",
+      "combineWith": "Öz-bakım/günlük yaşam rutinleri için TEACCH veya özel eğitim; konuşma yoksa PECS/ADİ.",
+      "wizard": {
+        "goals": [
+          "joint",
+          "language",
+          "parent"
+        ],
+        "verbal": [
+          "preverbal",
+          "words"
+        ],
+        "access": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "flags": []
+      }
     },
     {
       "id": "prt",
@@ -251,9 +578,17 @@
       "ageMinMonths": 24,
       "ageMaxMonths": 96,
       "ageLabel": "2 – 8+ yaş (okul öncesi ve okul çağı)",
-      "ageBands": ["18-36", "36-60", "60-96"],
+      "ageBands": [
+        "18-36",
+        "36-60",
+        "60-96"
+      ],
       "intensity": "Orta (haftada 5–15 saat veya ebeveyn grup/bireysel koçluğu)",
-      "delivery": ["Ebeveyn aracılı", "Terapist", "Akran destekli"],
+      "delivery": [
+        "Ebeveyn aracılı",
+        "Terapist",
+        "Akran destekli"
+      ],
       "setting": "Ev, oyun parkı, okul, klinik",
       "evidenceLevel": "Güçlü (iletişim ve motivasyon alanında çoklu RKÇ; Sandbank 2023 BMJ)",
       "evidenceTag": "strong",
@@ -264,17 +599,61 @@
         "Doğal ve doğrudan pekiştireç (araba isteyen çocuğun 'araba' demesiyle doğrudan arabayı alması)",
         "Yalnızca mükemmel yanıtı değil, samimi iletişim çabalarını da pekiştirme"
       ],
-      "targetOutcomes": ["Spontan ifade edici dil", "İletişim başlatma", "Sosyal motivasyon", "Genelleme hızı"],
+      "targetOutcomes": [
+        "Spontan ifade edici dil",
+        "İletişim başlatma",
+        "Sosyal motivasyon",
+        "Genelleme hızı"
+      ],
       "evidenceNote": "Sandbank ve ark. (2023 BMJ) ve çoklu RKÇ'lerde özellikle erken sözel iletişim ve ebeveyn aracılı dil kazanımlarında olumlu etki göstermiştir; ayrıca STAR ve ESDM gibi kapsamlı programların da çekirdek motorudur.",
       "limitations": "Çocuğun belirgin motivasyonel ilgilerinin az olduğu veya ağır davranışsal düzensizliğin baskın olduğu durumlarda ek yapılandırma gerekir.",
-      "assessments": ["Mullen / PLS-5", "CDI", "Doğal Dil Örneklemi (MLU)", "Vineland", "Ebeveyn Sadakat Kodlaması"],
+      "assessments": [
+        "Mullen / PLS-5",
+        "CDI",
+        "Doğal Dil Örneklemi (MLU)",
+        "Vineland",
+        "Ebeveyn Sadakat Kodlaması"
+      ],
       "turkeyContext": "Ebeveynlere grup eğitimi şeklinde öğretilebilmesi, düşük maliyetli ve doğal ev ortamında sürdürülebilir olması açısından Türkiye için çok pratik bir NDBI seçeneğidir.",
       "parentPitch": {
         "what": "Çocuğun sevdiği oyuncak ve etkinlikleri fırsat bilerek 'istek bildirme, soru sorma ve sohbet başlatma' gibi kilidi açan temel becerilere odaklanan doğal bir öğretim tekniğidir.",
         "homeRole": "Çocuk bir şey istediğinde hemen vermek yerine 3–5 saniye bekleyip jest, ses veya kelime denemesini doğal olarak ödüllendirmek (örneğin 'aç' deyince kutuyu açmak) ana tekniktir.",
         "expectation": "Çocuğun iletişim için çaba gösterme isteği genellikle erken haftalarda artar; öğrenilen beceriler günlük hayata çok daha hızlı taşınır."
       },
-      "refIds": ["sandbank2023", "hyman2020", "pellecchia2015"]
+      "refIds": [
+        "sandbank2023",
+        "hyman2020",
+        "pellecchia2015"
+      ],
+      "outcomesMatrix": {
+        "jointAttention": 2,
+        "language": 3,
+        "socialPlay": 2,
+        "adaptive": 2,
+        "cognition": 2,
+        "parentSync": 3,
+        "rctRigor": 3
+      },
+      "bestFor": "İletişim motivasyonu ve spontan konuşma başlatma becerisini günlük doğal fırsatlarla artırmak isteyen 2–8 yaş çocuklar ve ebeveynleri.",
+      "combineWith": "Ağır davranış/geçiş zorluğunda TEACCH veya İşlevsel Davranış Analizi (FBA).",
+      "wizard": {
+        "goals": [
+          "language",
+          "peer",
+          "parent"
+        ],
+        "verbal": [
+          "preverbal",
+          "words",
+          "sentences"
+        ],
+        "access": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "flags": []
+      }
     },
     {
       "id": "leap",
@@ -285,9 +664,16 @@
       "ageMinMonths": 36,
       "ageMaxMonths": 72,
       "ageLabel": "3 – 6 yaş (okul öncesi kaynaştırma)",
-      "ageBands": ["36-60", "60-96"],
+      "ageBands": [
+        "36-60",
+        "60-96"
+      ],
       "intensity": "Yüksek (okul öncesi tam/yarım gün kaynaştırma sınıfı + ebeveyn eğitimi)",
-      "delivery": ["Akran / Sınıf", "Öğretmen", "Ebeveyn eğitimi"],
+      "delivery": [
+        "Akran / Sınıf",
+        "Öğretmen",
+        "Ebeveyn eğitimi"
+      ],
       "setting": "Tipik gelişen akranların bulunduğu kaynaştırma anaokulu sınıfları",
       "evidenceLevel": "Güçlü (2 yüksek kaliteli RKÇ / karşılaştırmalı çalışma; Strain 2011, Boyd 2014)",
       "evidenceTag": "strong",
@@ -298,17 +684,59 @@
         "Fonksiyonel beceriler, bağımsız oyun, dil, sosyal etkileşim ve akademik hazırlık müfredatı",
         "Sınıf programına paralel yapılandırılmış ebeveyn beceri eğitimi"
       ],
-      "targetOutcomes": ["Akran etkileşimi ve sosyal iletişim", "Bağımsız oyun", "Dil ve bilişsel beceriler", "Okula uyum ve uyumsal davranış"],
+      "targetOutcomes": [
+        "Akran etkileşimi ve sosyal iletişim",
+        "Bağımsız oyun",
+        "Dil ve bilişsel beceriler",
+        "Okula uyum ve uyumsal davranış"
+      ],
       "evidenceNote": "Strain & Bovey (2011) randomize kontrollü çalışmasında tam sadakatli LEAP sınıflarındaki çocuklarda sosyal beceri, dil ve bilişsel alanlarda anlamlı üstünlük gösterilmiştir. Boyd ve ark. (2014) karşılaştırmalı çalışmasında yüksek kaliteli LEAP ve TEACCH sınıflarının her ikisinde de güçlü ilerleme kaydedilmiştir. NICE CG170 (2021) akran aracılı müdahaleleri okul çağında/okul öncesinde açıkça önerir.",
       "limitations": "İyi eğitilmiş kaynaştırma öğretmenleri, düşük sınıf mevcudu ve tipik akran oranı gerektirir; destek sunulmadan yapılan 'yalnızca sınıfa yerleştirme' LEAP anlamına gelmez.",
-      "assessments": ["Mullen", "PLS / Dil Ölçekleri", "CARS", "SSRS (Sosyal Beceri Derecelendirme)", "Akran Etkileşimi Gözlemi"],
+      "assessments": [
+        "Mullen",
+        "PLS / Dil Ölçekleri",
+        "CARS",
+        "SSRS (Sosyal Beceri Derecelendirme)",
+        "Akran Etkileşimi Gözlemi"
+      ],
       "turkeyContext": "Türkiye'de anaokullarında kaynaştırma yaygındır ancak çoğu zaman akran ve öğretmen eğitimi eksiktir. LEAP ilkeleri, BEP toplantılarında okul öncesi öğretmenine akran eşleştirme önerileri vermek için çok değerlidir.",
       "parentPitch": {
         "what": "Çocuğunuzun tipik gelişen yaşıtlarıyla aynı anaokulunda, ancak akranların ve öğretmenin sosyal oyun konusunda özel olarak desteklendiği sistemli bir kaynaştırma modelidir.",
         "homeRole": "Anaokulu öğretmeniyle ortak hedefler belirlemek ve park/oyun buluşmalarında 1–2 uyumlu akranla kısa, yapılandırılmış oyun ortamları kurmak bu yaklaşımı güçlendirir.",
         "expectation": "Desteksiz kalabalık bir sınıftan farklı olarak, akran desteğiyle çocuğun oyun kurma, sıra bekleme ve sosyal taklit becerilerinde belirgin ilerleme hedeflenir."
       },
-      "refIds": ["strain2011", "boyd2014", "nice2021"]
+      "refIds": [
+        "strain2011",
+        "boyd2014",
+        "nice2021"
+      ],
+      "outcomesMatrix": {
+        "jointAttention": 2,
+        "language": 2,
+        "socialPlay": 3,
+        "adaptive": 3,
+        "cognition": 2,
+        "parentSync": 2,
+        "rctRigor": 3
+      },
+      "bestFor": "3–6 yaş arası anaokuluna giden, özellikle tipik gelişen akranlarla oyun kurma ve sosyal etkileşim hedefi olan çocuklar.",
+      "combineWith": "Ev içi iletişim senkronizasyonu için PACT/PRT; sınıf içi geçişlerde TEACCH görsel çizelgeleri.",
+      "wizard": {
+        "goals": [
+          "peer",
+          "adaptive",
+          "language"
+        ],
+        "verbal": [
+          "words",
+          "sentences"
+        ],
+        "access": [
+          "medium",
+          "high"
+        ],
+        "flags": []
+      }
     },
     {
       "id": "cts",
@@ -319,9 +747,15 @@
       "ageMinMonths": 18,
       "ageMaxMonths": 36,
       "ageLabel": "18 – 36 ay (2–3 yaş erken çocukluk)",
-      "ageBands": ["18-36"],
+      "ageBands": [
+        "18-36"
+      ],
       "intensity": "Yüksek (haftada 21 saat merkez/uygulayıcı + 10 saat ev ödevi = 31 saat)",
-      "delivery": ["Çok disiplinli ekip", "Ebeveyn", "Akran / Sınıf"],
+      "delivery": [
+        "Çok disiplinli ekip",
+        "Ebeveyn",
+        "Akran / Sınıf"
+      ],
       "setting": "Erken çocukluk kaynaştırma kreşi + ev",
       "evidenceLevel": "Gelişmekte / Umut vadeden (izlem çalışmaları var; RKÇ replikasyonu gerekli)",
       "evidenceTag": "emerging",
@@ -332,17 +766,56 @@
         "Haftada 21 saat uygulayıcı desteği + haftada 10 saat ebeveyn ev uygulaması",
         "Eklektik bileşenlerin gelişigüzel değil, bireysel değerlendirmeye göre seçilmesi"
       ],
-      "targetOutcomes": ["İletişim ve uyumsal işlevsellik", "Okul öncesi örgün eğitime katılım", "Günlük rutinlere uyum"],
+      "targetOutcomes": [
+        "İletişim ve uyumsal işlevsellik",
+        "Okul öncesi örgün eğitime katılım",
+        "Günlük rutinlere uyum"
+      ],
       "evidenceNote": "Stahmer & Ingersoll (2004) ve uzun dönem izlem çalışmasında (Akshoomoff ve ark., 2010) çocukların önemli bir kısmının sonraki yıllarda örgün eğitime katıldığı, ancak çekirdek OSB belirtilerinin sürdüğü gözlenmiştir. Bağımsız randomize kontrollü çalışmalarla desteklenmesi gerekmektedir.",
       "limitations": "Yüksek personel-çocuk oranı gerektirdiği için birebir kurulumu zordur; çoklu bileşenli olduğu için hangi bileşenin ne kadar etki ettiğini ayrıştırmak güçtür.",
-      "assessments": ["Bayley / Mullen", "Vineland", "ADOS", "İletişim ve Oyun Gözlemi"],
+      "assessments": [
+        "Bayley / Mullen",
+        "Vineland",
+        "ADOS",
+        "İletişim ve Oyun Gözlemi"
+      ],
       "turkeyContext": "Tek bir 'mucize yöntem' yerine çocuğun ihtiyacına göre yapılandırma + doğal oyun + görsel destek karması kurma felsefesi, Türkiye'deki multidisipliner ÇRS izlemiyle örtüşür.",
       "parentPitch": {
         "what": "2–3 yaş grubunda tek bir kalıba bağlı kalmadan oyun, görsel kartlar, yapılandırılmış eğitim ve akran etkileşimini çocuğun ihtiyacına göre harmanlayan bütüncül bir erken kreş modelidir.",
         "homeRole": "Merkezdeki eğitimin yaklaşık üçte biri evde ebeveyn uygulamasıyla desteklenir.",
         "expectation": "Çekirdek otizm özelliklerini tamamen ortadan kaldırmayı değil, çocuğun iletişimini ve anaokuluna/örgün eğitime hazır oluşunu güçlendirmeyi hedefler."
       },
-      "refIds": ["stahmer2004", "akshoomoff2010", "odom2010"]
+      "refIds": [
+        "stahmer2004",
+        "akshoomoff2010",
+        "odom2010"
+      ],
+      "outcomesMatrix": {
+        "jointAttention": 2,
+        "language": 2,
+        "socialPlay": 2,
+        "adaptive": 2,
+        "cognition": 2,
+        "parentSync": 2,
+        "rctRigor": 1
+      },
+      "bestFor": "2–3 yaş döneminde çok bileşenli (oyun + görsel destek + akran + yapılandırma) bütüncül erken kreş modeli aranan profiller.",
+      "combineWith": "Tekil çekirdek hedeflerde daha güçlü RKÇ kanıtlı ESDM veya JASPER modülleriyle güncellenmesi önerilir.",
+      "wizard": {
+        "goals": [
+          "peer",
+          "adaptive",
+          "joint"
+        ],
+        "verbal": [
+          "preverbal",
+          "words"
+        ],
+        "access": [
+          "high"
+        ],
+        "flags": []
+      }
     },
     {
       "id": "floortime",
@@ -353,9 +826,16 @@
       "ageMinMonths": 12,
       "ageMaxMonths": 72,
       "ageLabel": "12 ay – 6 yaş (okul öncesi ağırlıklı)",
-      "ageBands": ["0-18", "18-36", "36-60"],
+      "ageBands": [
+        "0-18",
+        "18-36",
+        "36-60"
+      ],
       "intensity": "Orta–Yüksek (evde günde 6–10 adet 20–30 dk serbest etkileşimli oyun oturumu önerilir)",
-      "delivery": ["Ebeveyn aracılı", "Terapist"],
+      "delivery": [
+        "Ebeveyn aracılı",
+        "Terapist"
+      ],
       "setting": "Evde yerde oyun ortamı ve terapi odası",
       "evidenceLevel": "Orta (sosyal-duygusal etkileşimde olumlu RKÇ'ler; daha geniş bağımsız RKÇ'ler sürüyor)",
       "evidenceTag": "moderate",
@@ -366,17 +846,65 @@
         "Duyusal ve motor bireysel farklılıkları (I — Individual differences) gözetme",
         "Ebeveynin sıcak duygusal katılımını terapi motoru olarak kullanma"
       ],
-      "targetOutcomes": ["Duygusal işlevsellik ve düzenleme", "İletişim çemberi sıklığı ve karşılıklılık", "Sembolik oyun", "Ebeveyn-çocuk bağı ve ebeveyn becerileri"],
+      "targetOutcomes": [
+        "Duygusal işlevsellik ve düzenleme",
+        "İletişim çemberi sıklığı ve karşılıklılık",
+        "Sembolik oyun",
+        "Ebeveyn-çocuk bağı ve ebeveyn becerileri"
+      ],
       "evidenceNote": "Pajareya & Nopmaneejumruslers (2011/2012), Liao ve ark. (2014) ve uluslararası çalışmalarda duygusal işlevsellik, iletişim kalitesi ve ebeveyn etkileşiminde iyileşmeler raporlanmıştır. Project AIM (Sandbank 2023 BMJ) gelişimsel modellerin özellikle sosyal-duygusal etkileşimde olumlu ancak yapılandırılmış bilişsel/uyumsal becerilerde ek desteğe ihtiyaç duyabileceğini gösterir.",
       "limitations": "Ebeveynin günde çok sayıda oyun oturumu ayırmasını bekler (ebeveyn yükü/stresi göz önünde bulundurulmalıdır); bilişsel ve günlük yaşam becerilerinin sistematik öğretiminde tek başına yeterli olmayabilir.",
-      "assessments": ["FEAS (Functional Emotional Assessment Scale)", "FEDQ", "Sensory Profile", "CARS", "Vineland", "PEP-3", "PSI-SF"],
+      "assessments": [
+        "FEAS (Functional Emotional Assessment Scale)",
+        "FEDQ",
+        "Sensory Profile",
+        "CARS",
+        "Vineland",
+        "PEP-3",
+        "PSI-SF"
+      ],
       "turkeyContext": "Türkiye'de (özellikle İstanbul ve büyük şehirlerde) eğitimli uygulayıcı ağı ve aile farkındalığı yüksektir; evde ebeveyn-çocuk oyun kalitesini artırmak için çok değerlidir.",
       "parentPitch": {
         "what": "Çocuğu masaya oturtmak yerine onun yanına yere inerek, ilgilendiği oyun üzerinden karşılıklı bakışma, gülümseme, jest ve hayal gücü 'iletişim çemberleri' kurmayı öğreten ilişki temelli bir yöntemdir.",
         "homeRole": "Günde birkaç kez 20 dakikalık ekransız oyun dilimlerinde çocuğunuzun liderliğini izleyip oyununa nazikçe dahil olmanız ve etkileşimi sürdürmeniz hedeflenir.",
         "expectation": "İlk kazanımlar genellikle çocuğun size yönelmesi, oyun sırasında göz teması kurması ve duygusal paylaşımın artması şeklinde görülür."
       },
-      "refIds": ["sandbank2023", "pajareya2011", "greenspan1997"]
+      "refIds": [
+        "sandbank2023",
+        "pajareya2011",
+        "greenspan1997"
+      ],
+      "outcomesMatrix": {
+        "jointAttention": 2,
+        "language": 2,
+        "socialPlay": 3,
+        "adaptive": 1,
+        "cognition": 1,
+        "parentSync": 3,
+        "rctRigor": 2
+      },
+      "bestFor": "Belirgin duyusal hassasiyeti olan, duygusal düzenleme ve sıcak ebeveyn-çocuk oyun bağı zayıflamış okul öncesi çocuklar.",
+      "combineWith": "Sistematik dil/öz-bakım öğretimi için ESDM, PRT veya TEACCH ile dengelenmelidir.",
+      "wizard": {
+        "goals": [
+          "joint",
+          "parent",
+          "behavior"
+        ],
+        "verbal": [
+          "preverbal",
+          "words",
+          "sentences"
+        ],
+        "access": [
+          "medium",
+          "high"
+        ],
+        "flags": [
+          "sensory",
+          "burnout"
+        ]
+      }
     },
     {
       "id": "etecom",
@@ -387,9 +915,15 @@
       "ageMinMonths": 0,
       "ageMaxMonths": 72,
       "ageLabel": "0 – 6 yaş (Türkiye'de 0–6 yaş erken müdahale uyarlaması güçlü)",
-      "ageBands": ["0-18", "18-36", "36-60"],
+      "ageBands": [
+        "0-18",
+        "18-36",
+        "36-60"
+      ],
       "intensity": "Düşük–Orta (yaklaşık 6 ay; haftalık ebeveyn koçluğu + günlük doğal etkileşim)",
-      "delivery": ["Ebeveyn aracılı"],
+      "delivery": [
+        "Ebeveyn aracılı"
+      ],
       "setting": "Ev (günlük bakım, oyun ve rutinler)",
       "evidenceLevel": "Orta–Güçlü (Türkiye'de RKÇ/deneysel geçerlik çalışmaları yapılmış tek ilişki temelli programlardan)",
       "evidenceTag": "moderate-strong",
@@ -400,17 +934,63 @@
         "Kuramsal bütünlük: Piaget & Vygotsky (gelişim), Bruner (dil), Bowlby (bağlanma), Atkinson & Weiner (motivasyon)",
         "Yaklaşık 6 aylık yapılandırılmış ebeveyn koçluğu ve izlem formları"
       ],
-      "targetOutcomes": ["Ebeveyn etkileşimsel duyarlılığı", "Çocuğun ortak dikkat ve amaçlı iletişimi", "Sosyal-duygusal düzenleme", "Gelişim puanları"],
+      "targetOutcomes": [
+        "Ebeveyn etkileşimsel duyarlılığı",
+        "Çocuğun ortak dikkat ve amaçlı iletişimi",
+        "Sosyal-duygusal düzenleme",
+        "Gelişim puanları"
+      ],
       "evidenceNote": "Mahoney & Perales (2005), Mahoney ve ark. (2007) ve Türkiye'de Karaaslan, Diken & Mahoney (2013) çalışmalarında hem annelerin etkileşimsel duyarlılığında hem de çocukların iletişim ve gelişim puanlarında anlamlı artışlar gösterilmiştir.",
       "limitations": "Temel mekanizma ebeveyn duyarlılığı üzerinden işlediği için ebeveynin aktif katılımı ve koçluk sürecine düzenli devamı şarttır; ağır davranış problemlerinde davranışsal destekle kombine edilmelidir.",
-      "assessments": ["MBRS (Maternal Behavior Rating Scale)", "CBRS (Child Behavior Rating Scale)", "AGTE", "Denver II", "Vineland"],
+      "assessments": [
+        "MBRS (Maternal Behavior Rating Scale)",
+        "CBRS (Child Behavior Rating Scale)",
+        "AGTE",
+        "Denver II",
+        "Vineland"
+      ],
       "turkeyContext": "Türkiye için en büyük avantajı: Türkçe kılavuzları, oturum planları, sertifikalı Türk eğiticileri ve yerel geçerlik araştırmaları (ETEÇOM) mevcuttur. Özellikle 0–3 yaş erken şüphe döneminde hemen başlanabilir.",
       "parentPitch": {
         "what": "Çocuğu doğrudan terapist odasında eğitmek yerine, sizin çocuğunuzla her gün kurduğunuz oyun ve iletişim biçimini güçlendirerek gelişimi 7/24 destekleyen Türkçe uyarlamalı bir ebeveyn programıdır.",
         "homeRole": "Haftalık oturumlarda öğrendiğiniz 1–2 basit etkileşim stratejisini (örneğin çocuğun temposuna uymak, sırayla ses/hareket taklidi yapmak) evde gün içine yayarsınız.",
         "expectation": "Yaklaşık 6 aylık süreçte hem sizin çocuğunuzla iletişim kurma özgüveniniz hem de çocuğunuzun ortak dikkat, oyun ve iletişim girişimleri artar."
       },
-      "refIds": ["karaaslan2013", "mahoney2005", "nice2021"]
+      "refIds": [
+        "karaaslan2013",
+        "mahoney2005",
+        "nice2021"
+      ],
+      "outcomesMatrix": {
+        "jointAttention": 3,
+        "language": 2,
+        "socialPlay": 2,
+        "adaptive": 2,
+        "cognition": 2,
+        "parentSync": 3,
+        "rctRigor": 2
+      },
+      "bestFor": "Türkiye'de 0–6 yaş grubunda Türkçe kılavuzlu, ulaşılabilir, ebeveyn duyarlılığını ve çocuğun 16 temel davranışını güçlendiren program arayan aileler.",
+      "combineWith": "Devlet destekli RAM/özel eğitim seansları ve gerekirse dil-konuşma terapisi / PECS ile mükemmel tamamlayıcıdır.",
+      "wizard": {
+        "goals": [
+          "joint",
+          "parent",
+          "language"
+        ],
+        "verbal": [
+          "preverbal",
+          "words"
+        ],
+        "access": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "flags": [
+          "burnout",
+          "sensory"
+        ]
+      }
     },
     {
       "id": "pact",
@@ -421,9 +1001,14 @@
       "ageMinMonths": 24,
       "ageMaxMonths": 72,
       "ageLabel": "2 – 6 yaş (uzun dönem izlemi 10+ yaşa dek kanıtlı)",
-      "ageBands": ["18-36", "36-60"],
+      "ageBands": [
+        "18-36",
+        "36-60"
+      ],
       "intensity": "Düşük (12 ay boyunca 18 terapist-ebeveyn video geri bildirim seansı + günde 20–30 dk ev oyunu)",
-      "delivery": ["Ebeveyn aracılı"],
+      "delivery": [
+        "Ebeveyn aracılı"
+      ],
       "setting": "Klinik/tele-sağlık video analizi + ev",
       "evidenceLevel": "Güçlü (altın standart çift-kör değerlendirmeli RKÇ + 6 yıllık Lancet izlemi; ESCAP 2021)",
       "evidenceTag": "strong",
@@ -434,17 +1019,146 @@
         "Aşamalı 6 evre: ortak dikkat → senkronize yorumlama → iletişim dilini genişletme → karşılıklı konuşma",
         "Günde yalnızca 20–30 dakikalık sürdürülebilir ev pratiği ve düşük terapist maliyeti"
       ],
-      "targetOutcomes": ["Ebeveyn-çocuk iletişim senkronizasyonu", "Çocuğun iletişim başlatma sıklığı", "Uzun dönemde OSB çekirdek belirti şiddetinde azalma"],
+      "targetOutcomes": [
+        "Ebeveyn-çocuk iletişim senkronizasyonu",
+        "Çocuğun iletişim başlatma sıklığı",
+        "Uzun dönemde OSB çekirdek belirti şiddetinde azalma"
+      ],
       "evidenceNote": "Pickles ve ark. (2016, The Lancet) 6 yıllık kör değerlendirmeli takip çalışması, erken çocuklukta PACT alan grupta ADOS belirti şiddetindeki azalmanın yaklaşık 10,5 yaşta dahi sürdüğünü göstererek erken müdahale literatüründe dönüm noktası olmuştur. ESCAP (2021) ve NICE CG170 (2021) ebeveyn aracılı sosyal-iletişim müdahalelerini temel öneri olarak vurgular.",
       "limitations": "Çekirdek sosyal-iletişim belirtilerini iyileştirir ancak eşlik eden anksiyete, DEHB veya akademik beceriler üzerinde tek başına yeterli değildir; dil ve bilişsel gerilikte ek desteklerle birlikte düşünülmelidir.",
-      "assessments": ["ADOS-CSS (Kalibre Şiddet Skoru)", "DCMA (Dyadic Communication Measure for Autism)", "Mullen / PLS", "Vineland"],
+      "assessments": [
+        "ADOS-CSS (Kalibre Şiddet Skoru)",
+        "DCMA (Dyadic Communication Measure for Autism)",
+        "Mullen / PLS",
+        "Vineland"
+      ],
       "turkeyContext": "Tele-sağlık ve kısa video geri bildirimi formatı, Türkiye'de özellikle büyük merkezlere uzak illerdeki ailelere düşük maliyetle ulaşmak için son derece uygun bir modeldir.",
       "parentPitch": {
         "what": "Çocuğunuzla evde oynadığınız kısa bir videoyu uzmanla birlikte izleyip, çocuğunuzun fark etmesi zor küçük iletişim sinyallerini nasıl yakalayacağınızı öğrendiğiniz bilimsel bir ebeveyn koçluğudur.",
         "homeRole": "Günde 20–30 dakikalık sakin bir oyun saatinde öğrendiğiniz senkronize iletişim adımlarını uygularsınız; terapistin saatlerce çocuğa eşlik etmesine gerek kalmaz.",
         "expectation": "Uluslararası en uzun süreli takip çalışmalarında (Lancet) bu yaklaşımın çocuğun iletişim başlatma becerisinde yıllarca süren kalıcı fayda sağladığı gösterilmiştir."
       },
-      "refIds": ["pickles2016", "fuentes2021", "nice2021", "sandbank2023"]
+      "refIds": [
+        "pickles2016",
+        "fuentes2021",
+        "nice2021",
+        "sandbank2023"
+      ],
+      "outcomesMatrix": {
+        "jointAttention": 3,
+        "language": 2,
+        "socialPlay": 3,
+        "adaptive": 2,
+        "cognition": 1,
+        "parentSync": 3,
+        "rctRigor": 3
+      },
+      "bestFor": "Uzak ilçe/kısıtlı erişim koşullarında bile düşük seans sıklığıyla (video geri bildirim) uzun dönemli çekirdek iletişim kazanımı hedeflenen 2–6 yaş aileler.",
+      "combineWith": "Dil gelişimi için dil-konuşma terapisi/PECS; okul döneminde LEAP/TEACCH.",
+      "wizard": {
+        "goals": [
+          "joint",
+          "parent",
+          "language"
+        ],
+        "verbal": [
+          "preverbal",
+          "words",
+          "sentences"
+        ],
+        "access": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "flags": [
+          "burnout"
+        ]
+      }
+    },
+    {
+      "id": "hanen",
+      "name": "Hanen (More Than Words)",
+      "fullName": "Hanen — More Than Words (Sözcüklerden Fazlası Ebeveyn İletişim Programı)",
+      "spectrum": "developmental",
+      "origin": "Ayala Manolson & Fern Sussman (The Hanen Centre, Kanada; dil-konuşma temelli ebeveyn programı)",
+      "ageMinMonths": 12,
+      "ageMaxMonths": 60,
+      "ageLabel": "12 ay – 5 yaş (özellikle erken tanı / söz öncesi dönem)",
+      "ageBands": [
+        "0-18",
+        "18-36",
+        "36-60"
+      ],
+      "intensity": "Düşük (8 grup ebeveyn oturumu + 3 bireysel video geri bildirim seansı; ~12 hafta)",
+      "delivery": [
+        "Ebeveyn aracılı",
+        "Dil-Konuşma Terapisti"
+      ],
+      "setting": "Ebeveyn grubu + ev içi günlük rutinler",
+      "evidenceLevel": "Orta (düşük nesne ilgisi olan bebeklerde daha belirgin iletişim kazanımı; Carter 2011 RKÇ)",
+      "evidenceTag": "moderate",
+      "summary": "Ebeveynlere günlük rutinlerde çocuğun iletişim evresini tanımayı, bekle-izle-dinle (OWL) stratejisini ve karşılıklı sosyal iletişim rutinleri kurmayı öğreten grup + video geri bildirimli erken dil programı.",
+      "corePrinciples": [
+        "OWL tekniği: Gözlemle (Observe), Bekle (Wait), Dinle (Listen) — çocuğa iletişim başlatma alanı açma",
+        "4 iletişim evresine (Keşfeden, Talep Eden, Erken İletişimci, Partner) göre bireyselleştirilmiş hedefler",
+        "R.O.C.K. stratejisi: Rutini tekrarla, Fırsat sun, İpucu ver, Eğlenceli tut",
+        "8 küçük ebeveyn grup oturumu + 3 bireysel ev videosu geri bildirimi ile akran aile dayanışması"
+      ],
+      "targetOutcomes": [
+        "Ebeveyn yanıtlayıcılığı",
+        "İletişim başlatma ve sıra alma",
+        "Erken jest ve sözcük gelişimi",
+        "Aile özgüveni"
+      ],
+      "evidenceNote": "Carter ve ark. (2011, JCPP) randomize kontrollü çalışmasında ebeveyn yanıtlayıcılığında belirgin artış sağlanmış; çocuk iletişim kazanımları özellikle başlangıçta nesne ilgisi düşük olan çocuk alt grubunda anlamlı bulunmuştur. Yeni tanı alan aileler için grup desteği ve pratik iletişim çerçevesi açısından yüksek kabul görür.",
+      "limitations": "Kısa süreli (12 hafta) bir ebeveyn iletişim programıdır; kapsamlı bilişsel, motor veya ağır davranışsal ihtiyaçları tek başına karşılamaz. Resmi sertifikalı dil-konuşma terapisti gerektirir.",
+      "assessments": [
+        "ESCS",
+        "MacArthur-Bates CDI",
+        "Mullen",
+        "Ebeveyn Yanıtlayıcılık Video Kodlaması"
+      ],
+      "turkeyContext": "Türkiye'de Hanen sertifikalı dil ve konuşma terapistleri sınırlı olmakla birlikte, 'Sözcüklerden Fazlası' prensipleri (OWL, bekleme, rutin içinde iletişim fırsatı) poliklinik aile eğitimine doğrudan uyarlanabilir.",
+      "parentPitch": {
+        "what": "Yeni tanı almış küçük çocukların anne-babalarına, günlük yemek, banyo ve oyun rutinlerini çocuğun iletişim ve konuşma fırsatına dönüştürmeyi öğreten pratik bir grup programıdır.",
+        "homeRole": "Sürekli soru sormak ya da komut vermek yerine 'Gözlemle–Bekle–Dinle' kuralıyla çocuğun başlattığı küçük işaretleri yakalayıp karşılık verirsiniz.",
+        "expectation": "12 haftalık programda özellikle diğer ailelerle dayanışma güçlenir ve evde çocukla iletişim kurma stresi belirgin azalır; uzun dönem için diğer eğitsel desteklerle birleştirilir."
+      },
+      "refIds": [
+        "carter2011",
+        "nice2021",
+        "sandbank2023"
+      ],
+      "outcomesMatrix": {
+        "jointAttention": 2,
+        "language": 2,
+        "socialPlay": 2,
+        "adaptive": 1,
+        "cognition": 1,
+        "parentSync": 3,
+        "rctRigor": 2
+      },
+      "bestFor": "Yeni tanı almış, ne yapacağını bilemeyen ve diğer ebeveynlerle grup dayanışması içinde erken iletişim becerileri kazanmak isteyen aileler.",
+      "combineWith": "12 haftalık program sonrası ESDM/JASPER veya düzenli özel eğitimle sürdürülmelidir.",
+      "wizard": {
+        "goals": [
+          "parent",
+          "language",
+          "joint"
+        ],
+        "verbal": [
+          "preverbal",
+          "words"
+        ],
+        "access": [
+          "low",
+          "medium"
+        ],
+        "flags": [
+          "burnout"
+        ]
+      }
     }
   ],
   "redFlags": [
@@ -901,6 +1615,68 @@
       ],
       "rationale": "II. Ulusal Otizm Eylem Planı (2023–2030) ve güncel ÇRS klinik pratiği; tıbbi/etiyolojik tetkikler sürerken eğitimin tek bir gün bile geciktirilmemesini, ÇÖZGER → RAM → Özel Eğitim zincirinin kurulmasını ve Sosyal Hizmet Merkezleri (SHM) üzerinden aileye bütüncül hak/danışmanlık desteğinin sağlanmasını öngörür.",
       "parentScript": "Bugün önünüzde net bir yol haritası var: Bir yandan ÇÖZGER ve RAM üzerinden devlet destekli özel eğitimi başlatacağız, bir yandan Sosyal Hizmet Merkezi danışmanlığıyla haklarınızı öğreneceksiniz; ama en önemlisi, hiçbir raporu beklemeden bu akşamdan itibaren evde uygulayacağınız 3 basit iletişim adımıyla hemen başlıyoruz."
+    },
+    {
+      "id": "case-9",
+      "title": "Vaka 9 — 15 Aylık OSB'li Kardeşi Olan Yüksek Riskli Bebek",
+      "age": "15 ay",
+      "vignette": "15 aylık kız bebeğin 5 yaşındaki abisinde OSB tanısı var. Aile, bebeğin göz temasının son 2 aydır azaldığını, adına tutarlı dönmediğini ve sosyal gülümsemesinin seyreldiğini fark edip 'Kesin tanı konmadan bir şey yapabilir miyiz?' diye başvuruyor.",
+      "question": "Bu prodromal / erken yüksek risk penceresinde kanıta dayalı en doğru yaklaşım hangisidir?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Pre-emptif ebeveyn aracılı sosyal-iletişim müdahalesi (PACT/ETEÇOM/P-ESDM ilkeleriyle duyarlı etkileşim ve video geri bildirim) başlatıp 3 ayda bir yakın gelişimsel izlem yapmak",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "24 aylık olana kadar M-CHAT yapılmasını bekleyip o zamana kadar herhangi bir müdahale başlatmamak",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": "Bebeğe hemen haftada 30 saat masa başı ayrık deneme eğitimi (DTT) başlatmak",
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": "Koruyucu amaçlı B6+magnezyum ve eliminasyon diyeti başlamak",
+          "correct": false
+        }
+      ],
+      "rationale": "OSB'li kardeşlerde yineleme riski belirgin yüksektir (~%15–20). 12–18 ay döneminde tanı kesinleşmeden başlayan pre-emptif ebeveyn aracılı etkileşim destekleri (video geri bildirim, ETEÇOM/P-ESDM/Hanen ilkeleri) hem düşük yüklü hem güvenli hem de erken sosyal-iletişim yörüngesini iyileştirmede etkilidir.",
+      "parentScript": "Erken fark etmeniz çok büyük bir avantaj. Kesin bir tanı koymak için acele etmeyeceğiz ama beynin en esnek olduğu bu aylarda, sizin günlük oyun ve bakım anlarınızdaki etkileşimi güçlendirerek bebeğin sosyal ilgisini şimdiden destekleyeceğiz."
+    },
+    {
+      "id": "case-10",
+      "title": "Vaka 10 — 6 Yaşında İlkokula Başlayan Sözel OSB'li Çocukta Kaygı ve Sosyal İpucu Güçlüğü",
+      "age": "6 yaş",
+      "vignette": "6 yaşında akıcı konuşan, akademik olarak okuma-yazmaya hazır OSB'li çocuk ilkokul 1. sınıfa yeni başlamış. Teneffüs gürültüsünden çok geriliyor, oyun kurallarını yanlış anlayıp arkadaşlarıyla tartışıyor ve sabahları okula gitmek istemiyor.",
+      "question": "Bu yaş ve bilişsel profilde en bütüncül ve kanıta dayalı müdahale karması hangisidir?",
+      "options": [
+        {
+          "id": "a",
+          "text": "TEACCH görsel okul/teneffüs yapılandırması + Sosyal Öyküler & akran aracılı destek (LEAP/sosyal beceri grubu) + eşlik eden okul kaygısı için uyarlanmış BDT",
+          "correct": true
+        },
+        {
+          "id": "b",
+          "text": "Yalnızca birebir PECS resim kartlarıyla temel istek bildirme çalışmak",
+          "correct": false
+        },
+        {
+          "id": "c",
+          "text": "Çekirdek sosyal güçlük için doğrudan antipsikotik ilaç başlatmak",
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": "Okuldan tamamen alıp yalnızca evde serbest oyunla izlemek",
+          "correct": false
+        }
+      ],
+      "rationale": "Akıcı konuşan okul çağı çocuklarında ihtiyaç PECS veya bebeklik protokolleri değil; çevresel öngörülebilirlik (TEACCH görsel akış + gürültülü teneffüs için sakin köşe), sosyal ipucu/akran desteği (Sosyal Öyküler, akran aracılı müdahale — NICE CG170) ve eşlik eden kaygı için uyarlanmış BDT'dir (Hirota & King, 2023 JAMA).",
+      "parentScript": "Çocuğunuzun akademik gücü yüksek; zorlandığı yer belirsiz teneffüs kuralları ve kalabalık gürültüsü. Öğretmeniyle sınıfta net bir görsel akış, teneffüste 1–2 arkadaşla yapılandırılmış oyun ve kaygısı için uyarlanmış bilişsel becerilerle okula uyumunu hızla rahatlatabiliriz."
     }
   ],
   "pathway": [
@@ -1115,6 +1891,118 @@
       "idTag": "JDBP 2005 (Responsive Teaching)",
       "type": "Karşılaştırmalı Çalışma",
       "url": "https://pubmed.ncbi.nlm.nih.gov/?term=Mahoney+Perales+2005+Relationship-focused+early+intervention"
+    },
+    {
+      "id": "carter2011",
+      "citation": "Carter AS, Messinger DS, Stone WL, Celimli S, Nahmias AS, Yoder P. (2011). A randomized controlled trial of Hanen's 'More Than Words' in toddlers with early autism symptoms. Journal of Child Psychology and Psychiatry, 52(7):741–752.",
+      "idTag": "JCPP 2011 (Hanen MTW RKÇ)",
+      "type": "Randomize Kontrollü Çalışma",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/?term=Carter+2011+Hanen+More+Than+Words+toddlers+autism"
+    }
+  ],
+  "first90Days": [
+    {
+      "id": "d90-1",
+      "phase": "1. Hafta",
+      "title": "Evde ekransız 20–30 dk günlük ortak oyun rutinini başlat",
+      "detail": "Rapor veya kurum sırası beklemeden çocuğun ilgisini izleyerek günde 1–2 sakin etkileşim dilimi oluştur."
+    },
+    {
+      "id": "d90-2",
+      "phase": "1–2. Hafta",
+      "title": "İşitme testi ve temel tıbbi/gelişimsel değerlendirmeyi planla",
+      "detail": "Konuşma gecikmesinde odyolojik değerlendirme mutlaka tamamlanır; hekim önerisiyle genetik/tıbbi tetkikler paralel yürür."
+    },
+    {
+      "id": "d90-3",
+      "phase": "2–4. Hafta",
+      "title": "ÇÖZGER başvurusu yap",
+      "detail": "Yetkili hastane sağlık kurulundan Çocuklar İçin Özel Gereksinim Raporu alınır."
+    },
+    {
+      "id": "d90-4",
+      "phase": "4–6. Hafta",
+      "title": "RAM randevusu ve eğitsel değerlendirme",
+      "detail": "ÇÖZGER ile ikamet edilen ilçedeki Rehberlik ve Araştırma Merkezi'nden BEP/özel eğitim yönlendirmesi alınır."
+    },
+    {
+      "id": "d90-5",
+      "phase": "4–8. Hafta",
+      "title": "SHM Bireysel Sosyal Hizmet Danışmanlığına başvur",
+      "detail": "Dilekçe + ÇÖZGER ile Sosyal Hizmet Merkezi'ne başvurup haklar, sosyal destekler ve aile çalışma planı danışmanlığı al."
+    },
+    {
+      "id": "d90-6",
+      "phase": "6–12. Hafta",
+      "title": "Özel eğitim kurumunu 7 kalite ölçütüyle seç ve 3. ay ÇRS kontrolüne gel",
+      "detail": "Yazılı hedefler, veri takibi ve aile katılımı olan kurumu belirle; 3. ayda ilerlemeyi ÇRS hekimiyle gözden geçir."
+    }
+  ],
+  "qualityQuestions": [
+    {
+      "num": 1,
+      "q": "Çocuğum için 12 haftalık yazılı, ölçülebilir bireysel hedefler (BEP) paylaşacak mısınız?",
+      "why": "Hedefsiz ve ölçülmemiş seanslarda ilerleme takip edilemez."
+    },
+    {
+      "num": 2,
+      "q": "Her oturumda beceri verisi tutuluyor ve gelişim bana düzenli raporlanıyor mu?",
+      "why": "Kanıta dayalı tüm modeller (UDA, ESDM, JASPER, TEACCH) veri temelli hedef revizyonuna dayanır."
+    },
+    {
+      "num": 3,
+      "q": "Ebeveyn olarak seansları izleyebilir, evde uygulayacağım 1–2 somut strateji öğrenebilir miyim?",
+      "why": "Haftada 2 saatlik izole seans yetmez; asıl sıçrama ebeveynin günlük rutinlere taşımasıyla olur (NICE CG170)."
+    },
+    {
+      "num": 4,
+      "q": "Çocuğum minimal sözel ise PECS veya görsel/tablet tabanlı ADİ (AAC) desteği sunuyor musunuz?",
+      "why": "'Önce konuşsun sonra bakarız' yaklaşımı iletişim krizlerini uzatır; görsel destek konuşmayı teşvik eder."
+    },
+    {
+      "num": 5,
+      "q": "Ceza, zorlama veya çocuğun stresini artıran katı yöntemler yerine olumlu pekiştirme ve doğal motivasyon mu kullanıyorsunuz?",
+      "why": "Modern etik UDA ve NDBI standartları çocuğun duygusal güvenliğini ve iş birliğini esas alır."
+    },
+    {
+      "num": 6,
+      "q": "Öğrenilen becerilerin eve ve anaokuluna genellenmesi için öğretmen/ÇRS hekimiyle iş birliği yapıyor musunuz?",
+      "why": "Sadece terapi odasında yapılan ama evde kullanılmayan beceri işlevsel değildir."
+    },
+    {
+      "num": 7,
+      "q": "Kök hücre, şelasyon, diyet, nörofeedback gibi kanıtsız 'ek paketler' satılıyor mu?",
+      "why": "Kanıt dışı ve pahalı ek vaatler sunan yerlerden uzak durmak aileyi hem maddi hem tıbbi riskten korur."
+    }
+  ],
+  "outcomesMeta": [
+    {
+      "key": "jointAttention",
+      "label": "Ortak Dikkat"
+    },
+    {
+      "key": "language",
+      "label": "Dil & İletişim"
+    },
+    {
+      "key": "socialPlay",
+      "label": "Sosyal / Oyun"
+    },
+    {
+      "key": "adaptive",
+      "label": "Uyumsal Beceriler"
+    },
+    {
+      "key": "cognition",
+      "label": "Bilişsel (IQ)"
+    },
+    {
+      "key": "parentSync",
+      "label": "Ebeveyn Duyarlılığı"
+    },
+    {
+      "key": "rctRigor",
+      "label": "RKÇ / Kör Kanıt Gücü"
     }
   ]
 }

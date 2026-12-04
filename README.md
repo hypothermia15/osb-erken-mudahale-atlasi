@@ -1,30 +1,29 @@
-# OSB Erken Müdahale Atlası
+# OSB Erken Müdahale Atlası (v2.0)
 
-Otizm Spektrum Bozukluğunda (OSB) erken çocukluk müdahale modellerini **0–8 yaş ekseninde**, **3 kuramsal spektrumda** (*Yapılandırılmış/Davranışsal ↔ NDBI ↔ İlişki ve Ebeveyn Aracılı*) ve **güncel uluslararası kanıt düzeyleriyle** karşılaştıran interaktif ÇRS klinik eğitim ve karar destek atlası.
+Otizm Spektrum Bozukluğunda (OSB) **13 erken çocukluk müdahale modelini** `0–8+ yaş` ekseninde, 3 kuramsal spektrumda (*Yapılandırılmış/Davranışsal ↔ NDBI ↔ İlişki ve Ebeveyn Aracılı*), 7 çıktılı kanıt ısı haritasıyla ve **interaktif klinik eşleştirme sihirbazıyla** sunan ÇRS eğitim ve karar destek atlası.
 
 ---
 
-## Modüller ve İçerik
+## Modüller ve Özellikler
 
-1. **Yaş Ekseni & 12 Erken Müdahale Modeli:**
+1. **Yaş Ekseni, 7 Boyutlu Kanıt Isı Haritası & 13 Model:**
    * **Yapılandırılmış / Davranışsal (4):** Lovaas / EIBI (UDA), STAR, TEACCH, PECS & ADİ (AAC)
-   * **Doğal Gelişimsel Davranışsal — NDBI (5):** ESDM *(Erken Başlangıçlı Denver Modeli)*, JASPER, PRT *(Temel Tepki Öğretimi)*, LEAP, CTS *(Children's Toddler School)*
-   * **İlişki & Ebeveyn Aracılı (3):** DIR / Floortime, ETEÇOM *(Responsive Teaching)*, PACT
-   * Her modelde iki sekme: **Hekim / Asistan Görünümü** (kuram, yoğunluk, kanıt analizi, ölçme araçları, Türkiye bağlamı, doğrulanmış kaynaklar) ve **"Aileye 30 Saniyede Anlatım"** (kopyalanabilir poliklinik özeti).
-2. **Yan Yana Karşılaştırma Matrisi:** 2 veya 3 modeli 10 klinik boyutta anında yan yana kıyaslama (+ hazır poliklinik kombinasyonları).
-3. **Poliklinik Vaka Simülatörü (8 Vaka):** Gerçekçi ÇRS senaryolarında müdahale eşleştirme, kanıtlı gerekçe ve aileye kurulabilecek örnek cümleler.
-4. **"Aileler Ne Soruyor?" — 17 Kırmızı Bayrak:** NICE CG170, ESCAP (2021), AAP (2020) ve AACAP kılavuzlarına göre önerilmeyen veya zararlı 17 müdahaleye empatik ve kanıta dayalı yanıt kartları.
-5. **Türkiye Yönlendirme Yol Haritası & Kaynak Havuzu:** II. Ulusal Otizm Eylem Planı (2023–2030) doğrultusunda 6 adımlı ÇRS → ÇÖZGER → RAM/Özel Eğitim → SHM Bireysel Sosyal Hizmet Danışmanlığı akışı ve 24 doğrulanmış kaynak.
+   * **Doğal Gelişimsel Davranışsal — NDBI (5):** ESDM, JASPER, PRT, LEAP, CTS
+   * **İlişki & Ebeveyn Aracılı (4):** DIR / Floortime, ETEÇOM *(Responsive Teaching)*, PACT, Hanen *(More Than Words)*
+   * Her modelde: **Hekim / Asistan Görünümü** + kopyalanabilir **"Aileye 30 Saniyede Anlatım"** sekmesi.
+2. **İnteraktif Klinik Eşleştirme Sihirbazı:** Çocuğun yaşı, sözel düzeyi, klinik hedefleri, bölgesel erişimi ve ek hassasiyetlerine göre en uygun ilk 3 model kombinasyonunu hesaplar; kopyalanabilir ve **yazdırılabilir (PDF)** poliklinik öneri notu üretir.
+3. **Yan Yana Karşılaştırma Matrisi:** 2–3 modeli 12 klinik boyutta anında karşılaştırma (+ 4 hazır poliklinik kombinasyonu).
+4. **Poliklinik Vaka Simülatörü (10 Vaka):** 15 aylıktan 6 yaşa kadar gerçekçi ÇRS senaryoları, kanıtlı gerekçeler ve aileye kurulabilecek örnek cümleler.
+5. **"Aileler Ne Soruyor?" — 17 Kırmızı Bayrak:** NICE CG170, ESCAP (2021), AAP (2020) ve AACAP kılavuzlarına göre önerilmeyen/zararlı 17 müdahaleye empatik poliklinik yanıtları.
+6. **Türkiye Yönlendirme Yol Haritası, İlk 90 Gün Kontrol Listesi & 7 Altın Kalite Sorusu:** Yazdırılabilir aile rehberi + 25 doğrulanmış kaynak.
+7. **Açık / Karanlık Mod & Yazdırma Stili:** Üst menüde belirgin `Karanlık Mod / Açık Mod` anahtarı, sistem teması uyumu ve karanlık modda bile temiz beyaz kağıda çıktı veren `@media print` stili.
 
 ---
 
 ## Yerel Çalıştırma ve Doğrulama
 
 ```bash
-# Veri bütünlüğü doğrulaması
 python scripts/validate_data.py
-
-# Yerel statik sunucu
 python -m http.server 8081
 ```
 
@@ -35,12 +34,6 @@ python -m http.server 8081
 
 ---
 
-## Tıbbi Eğitim Sorumluluk Reddi
+## Tıbbi Eğitim Sorumluluk Reddi & Lisans
 
-Bu atlas çocuk ve ergen psikiyatrisi asistanları, hekimler ve sağlık profesyonelleri için **eğitim ve klinik referans** amacıyla hazırlanmıştır; bireysel klinik değerlendirme veya tanı/tedavi kararlarının yerine geçmez.
-
-## Lisans ve Atıf
-
-* **Yazılım kodu:** MIT Lisansı ([LICENSE](LICENSE)).
-* **Eğitim içeriği (`data/`):** CC BY-NC 4.0.
-* Akademik atıf için [CITATION.cff](CITATION.cff) dosyasını kullanabilirsiniz.
+Bu atlas eğitim ve klinik karar destek referansı olarak hazırlanmıştır; bireysel klinik değerlendirmenin yerine geçmez. Kodlar **MIT**, eğitim verileri **CC BY-NC 4.0** ile lisanslıdır ([LICENSE](LICENSE), [CITATION.cff](CITATION.cff)).
