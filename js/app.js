@@ -912,7 +912,7 @@ function renderPathwayAndBib() {
 async function init() {
   applyTheme(STATE.theme);
   try {
-    const resp = await fetch("data/atlas-data.json");
+    const resp = await fetch("data/atlas-data.json?v=2.1");
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     DATA = await resp.json();
   } catch (err) {
