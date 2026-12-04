@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "OSB Erken Müdahale Atlası: Otizm Spektrum Bozukluğunda Kanıta Dayalı Erken Müdahale Modelleri Karşılaştırma ve Klinik Rehberi"
+message: "Bu etkileşimli eğitim kaynağını akademik çalışmalarda veya asistan eğitiminde kullanırsanız lütfen aşağıdaki şekilde atıf yapın."
+type: software
+authors:
+  - family-names: "Usta"
+    given-names: "Miraç Barış"
+    affiliation: "Ondokuz Mayıs Üniversitesi Tıp Fakültesi, Çocuk ve Ergen Ruh Sağlığı ve Hastalıkları Anabilim Dalı"
+version: "1.0.0"
+date-released: "2026-12-04"
+repository-code: "https://github.com/hypothermia15/osb-erken-mudahale-atlasi"
+url: "https://miracbarisusta.com"
+license: "MIT"
+keywords:
+  - "autism spectrum disorder"
+  - "early intervention"
+  - "NDBI"
+  - "child and adolescent psychiatry"
+  - "medical education"
+  - "Turkish"

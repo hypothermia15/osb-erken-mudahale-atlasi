@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OSB Erken Müdahale Atlası — Kanıta Dayalı Karşılaştırma ve Klinik Rehber</title>
+  <meta name="description" content="Otizm Spektrum Bozukluğunda 12 erken müdahale modelini yaş ekseni, kuramsal spektrum ve 2020–2026 kanıt düzeyiyle karşılaştıran; 8 poliklinik vakası, 17 kanıt dışı uygulama kartı ve Türkiye yönlendirme yol haritası sunan interaktif ÇRS atlası." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#harita" class="brand" id="brand-home">
+        <span class="brand-mark" aria-hidden="true">OSB</span>
+        <span class="brand-text">
+          <strong>OSB Erken Müdahale Atlası</strong>
+          <small>Yaş Ekseni · Kanıt Karşılaştırması · Klinik Pratik</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Ana menü">
+        <button class="nav-btn active" data-tab="map">
+          <span>Yaş Ekseni &amp; Modeller</span>
+          <span class="nav-pill">12</span>
+        </button>
+        <button class="nav-btn" data-tab="compare">
+          <span>Karşılaştır</span>
+        </button>
+        <button class="nav-btn" data-tab="cases">
+          <span>Vakalar</span>
+          <span class="nav-pill" id="nav-cases-pill">0/8</span>
+        </button>
+        <button class="nav-btn" data-tab="redflags">
+          <span>Kırmızı Bayraklar</span>
+          <span class="nav-pill nav-pill-danger">17</span>
+        </button>
+        <button class="nav-btn" data-tab="pathway">
+          <span>Türkiye &amp; Kaynaklar</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="theme-toggle" title="Tema değiştir" aria-label="Tema değiştir">
+          <span id="theme-icon">☾</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <div class="loading-shell" id="loading-shell">
+      <div class="spinner"></div>
+      <p>OSB Erken Müdahale Atlası yükleniyor…</p>
+    </div>
+
+    <!-- TAB 1: AGE AXIS & 12 MODELS MAP -->
+    <section class="tab-view hidden" id="view-map">
+      <div class="hero-strip">
+        <div class="hero-copy">
+          <p class="eyebrow">Çocuk ve Ergen Ruh Sağlığı ve Hastalıkları · İnteraktif Klinik Atlas</p>
+          <h1>Tek bir mucize yöntem yok; çocuğa, yaşa ve aileye doğru eşleştirme var.</h1>
+          <p class="hero-sub">
+            12 erken müdahale modelini <strong>0–8 yaş ekseninde</strong> ve <em>Davranışsal ↔ NDBI ↔ İlişki/Ebeveyn Aracılı</em> spektrumunda karşılaştırın. Her modelde hem <strong>hekim/asistan kanıt derinliğini</strong> (Project AIM 2023, NICE CG170, ESCAP, AAP) hem de <strong>"Aileye 30 saniyede nasıl anlatılır?"</strong> poliklinik özetini inceleyin.
+          </p>
+        </div>
+        <div class="spectrum-key-card" id="spectrum-key-card"></div>
+      </div>
+
+      <!-- Filter controls -->
+      <div class="filter-bar">
+        <div class="filter-group" id="spectrum-pills" role="group" aria-label="Spektrum filtresi"></div>
+        <div class="filter-controls">
+          <select id="filter-age-band" class="select-input" aria-label="Yaş aralığı">
+            <option value="all">Tüm yaş aralıkları (0–8+ yaş)</option>
+          </select>
+          <select id="filter-evidence" class="select-input" aria-label="Kanıt düzeyi">
+            <option value="all">Tüm kanıt düzeyleri</option>
+            <option value="strong">Güçlü (çoklu RKÇ / meta-analiz)</option>
+            <option value="moderate">Orta / Sadakate duyarlı</option>
+            <option value="emerging">Gelişmekte / Umut vadeden</option>
+          </select>
+          <input type="search" id="filter-model-search" class="text-input" placeholder="Model, kuram, ölçek veya teknik ara… (ör. ortak dikkat, ETEÇOM, ADOS)" />
+        </div>
+      </div>
+
+      <!-- Interactive 0-8 Age Axis Timeline -->
+      <div class="timeline-card">
+        <div class="timeline-head">
+          <div>
+            <h2>Yaş Ekseni Üzerinde Müdahale Pencereleri</h2>
+            <p class="muted">Her çubuk modelin temel yaş odağını gösterir; detay, kanıt analizi ve aile anlatımı için herhangi bir satıra tıklayın.</p>
+          </div>
+          <span class="badge badge-mono" id="timeline-count-badge">12 / 12 model</span>
+        </div>
+        <div class="timeline-axis-labels">
+          <div class="tl-label-col">Model</div>
+          <div class="tl-scale-col">
+            <span>0 ay</span>
+            <span>18 ay</span>
+            <span>3 yaş</span>
+            <span>5 yaş</span>
+            <span>8+ yaş</span>
+          </div>
+        </div>
+        <div class="timeline-rows" id="timeline-rows"></div>
+      </div>
+
+      <!-- Cards Grid -->
+      <div class="section-subhead">
+        <h2>Model Kartları</h2>
+        <span class="muted">Karşılaştırmaya eklemek veya ayrıntılı incelemek için kartları kullanın</span>
+      </div>
+      <div class="models-grid" id="models-grid"></div>
+    </section>
+
+    <!-- TAB 2: SIDE-BY-SIDE COMPARATOR -->
+    <section class="tab-view hidden" id="view-compare">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Yan Yana Karşılaştırma Matrisi</p>
+          <h2>2 veya 3 Modeli 10 Klinik Boyutta Kıyaslayın</h2>
+          <p class="section-sub">
+            Poliklinik kararlarında veya asistan seminerlerinde sık karşılaştırılan modelleri yan yana inceleyin.
+          </p>
+        </div>
+        <div class="preset-row">
+          <button class="btn btn-secondary btn-sm" data-preset="esdm,lovaas,etecom">ESDM · Lovaas · ETEÇOM</button>
+          <button class="btn btn-secondary btn-sm" data-preset="pact,jasper,floortime">PACT · JASPER · Floortime</button>
+          <button class="btn btn-secondary btn-sm" data-preset="teacch,leap,star">TEACCH · LEAP · STAR</button>
+        </div>
+      </div>
+
+      <div class="compare-picker-bar">
+        <div class="picker-slot">
+          <label for="cmp-1">1. Model</label>
+          <select id="cmp-1" class="select-input"></select>
+        </div>
+        <div class="picker-slot">
+          <label for="cmp-2">2. Model</label>
+          <select id="cmp-2" class="select-input"></select>
+        </div>
+        <div class="picker-slot">
+          <label for="cmp-3">3. Model (İsteğe bağlı)</label>
+          <select id="cmp-3" class="select-input">
+            <option value="">— Seçilmedi —</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="compare-table-wrap" id="compare-table-wrap"></div>
+    </section>
+
+    <!-- TAB 3: CLINICAL CASE SIMULATOR -->
+    <section class="tab-view hidden" id="view-cases">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">Poliklinik Karar Eğitimi · 8 Vaka</p>
+          <h2>Klinik Eşleştirme ve Aile İletişimi Simülatörü</h2>
+          <p class="section-sub">
+            Gerçekçi ÇRS poliklinik senaryolarında çocuğun yaşı, iletişim düzeyi ve aile kaynaklarına göre en uygun erken müdahale stratejisini seçin.
+          </p>
+        </div>
+        <div class="cases-score-box">
+          <strong id="cases-score-text">0 / 8</strong>
+          <span>Doğru çözülen vaka</span>
+          <button class="btn btn-ghost btn-sm" id="btn-reset-cases">Sıfırla</button>
+        </div>
+      </div>
+
+      <div class="cases-layout">
+        <aside class="cases-sidebar" id="cases-sidebar"></aside>
+        <div class="case-stage" id="case-stage"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: RED FLAGS (17 NON-RECOMMENDED INTERVENTIONS) -->
+    <section class="tab-view hidden" id="view-redflags">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">NICE CG170 · ESCAP 2021 · AAP 2020 · AACAP</p>
+          <h2>"Aileler Ne Soruyor?" — Kanıt Dışı &amp; Önerilmeyen Uygulamalar</h2>
+          <p class="section-sub">
+            Poliklinikte ailelerin en sık sorduğu 17 müdahaleye yargılamadan, empatik ve bilimsel kanıta dayalı yanıt verebilmek için hızlı başvuru kartları.
+          </p>
+        </div>
+      </div>
+
+      <div class="filter-bar">
+        <div class="filter-group" id="rf-severity-pills">
+          <button class="topic-pill active" data-sev="all">Tümü <span class="badge-mono">17</span></button>
+          <button class="topic-pill" data-sev="harmful"><span class="dot" style="background:#b91c1c"></span>Zararlı / Kesinlikle Önerilmez <span class="badge-mono">6</span></button>
+          <button class="topic-pill" data-sev="ineffective"><span class="dot" style="background:#b45309"></span>Etkisiz / Kanıtı Yetersiz <span class="badge-mono">8</span></button>
+          <button class="topic-pill" data-sev="comorbidity-only"><span class="dot" style="background:#4338ca"></span>Yalnızca Eş Tanı / Hedef Belirtide <span class="badge-mono">3</span></button>
+        </div>
+        <div class="filter-controls">
+          <input type="search" id="rf-search" class="text-input" placeholder="Müdahale veya anahtar kelime ara… (ör. kök hücre, diyet, oksitosin, şelasyon)" />
+        </div>
+      </div>
+
+      <div class="redflags-grid" id="redflags-grid"></div>
+    </section>
+
+    <!-- TAB 5: TÜRKİYE REFERRAL PATHWAY & VERIFIED BIBLIOGRAPHY -->
+    <section class="tab-view hidden" id="view-pathway">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">II. Ulusal Otizm Eylem Planı (2023–2030) · Klinik Uygulama</p>
+          <h2>Türkiye Erken Müdahale ve Yönlendirme Yol Haritası</h2>
+          <p class="section-sub">
+            İlk şüpheden ÇÖZGER, RAM, Özel Eğitim ve Sosyal Hizmet Merkezi (SHM) Bireysel Danışmanlık koordinasyonuna kadar 6 adımlı klinik akış.
+          </p>
+        </div>
+      </div>
+
+      <div class="pathway-grid" id="pathway-grid"></div>
+
+      <div class="bib-section">
+        <div class="section-head" style="margin-top:36px">
+          <div>
+            <p class="eyebrow">Doğrulanmış Literatür Havuzu</p>
+            <h2>Kılavuzlar, Meta-Analizler ve Temel RKÇ'ler</h2>
+            <p class="section-sub">Atlas içeriğinde kullanılan tüm uluslararası kılavuzlar ve erken müdahale çalışmaları (PubMed / NICE bağlantılı).</p>
+          </div>
+          <input type="search" id="bib-search" class="text-input" style="min-width:260px" placeholder="Yazar, dergi veya model ara…" />
+        </div>
+        <div class="bib-list" id="bib-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODEL DETAIL MODAL (DUAL VIEW: CLINICIAN / 30-SEC PARENT PITCH) -->
+  <div class="modal-backdrop hidden" id="model-modal" role="dialog" aria-modal="true" aria-labelledby="modal-model-title">
+    <div class="modal-card modal-card-lg">
+      <div class="modal-header">
+        <div class="modal-badges" id="modal-model-badges"></div>
+        <button class="icon-btn" id="modal-close" aria-label="Kapat">✕</button>
+      </div>
+      <h3 class="modal-title" id="modal-model-title"></h3>
+      <p class="modal-subtitle" id="modal-model-full"></p>
+
+      <div class="modal-tabs" role="tablist">
+        <button class="modal-tab active" data-mtab="clinician" role="tab">Hekim / Asistan Görünümü</button>
+        <button class="modal-tab" data-mtab="parent" role="tab">Aileye 30 Saniyede Anlatım</button>
+      </div>
+
+      <div id="modal-panel-clinician" class="modal-panel"></div>
+      <div id="modal-panel-parent" class="modal-panel hidden"></div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary btn-sm" id="modal-send-compare">Karşılaştırmaya Gönder</button>
+        <button class="btn btn-primary btn-sm" id="modal-done-btn">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>OSB Erken Müdahale Atlası</strong> — Doç. Dr. Miraç Barış Usta (<a href="https://github.com/hypothermia15" target="_blank" rel="noopener noreferrer">hypothermia15</a>)
+      </div>
+      <p class="disclaimer">
+        Bu etkileşimli atlas çocuk ve ergen psikiyatrisi asistanları, hekimler ve sağlık profesyonelleri için <strong>eğitim ve klinik karar destek referansı</strong> olarak hazırlanmıştır; bireysel klinik değerlendirmenin yerine geçmez. Kanıt düzeyleri Project AIM (Sandbank ve ark., 2023 BMJ), NICE CG170, ESCAP (2021) ve AAP (2020) kılavuzları temel alınarak özetlenmiştir.
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
