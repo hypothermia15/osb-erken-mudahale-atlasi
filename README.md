@@ -1,22 +1,28 @@
-# OSB Erken Müdahale Atlası (v2.0)
+# OSB Erken Müdahale Atlası (v3.0)
 
-Otizm Spektrum Bozukluğunda (OSB) **13 erken çocukluk müdahale modelini** `0–8+ yaş` ekseninde, 3 kuramsal spektrumda (*Yapılandırılmış/Davranışsal ↔ NDBI ↔ İlişki ve Ebeveyn Aracılı*), 7 çıktılı kanıt ısı haritasıyla ve **interaktif klinik eşleştirme sihirbazıyla** sunan ÇRS eğitim ve karar destek atlası.
+**Canlı Uygulama:** https://hypothermia15.github.io/osb-erken-mudahale-atlasi/
+
+Otizm Spektrum Bozukluğunda (OSB) **13 erken çocukluk müdahale modelini** `0–8+ yaş` ekseninde, 3 kuramsal spektrumda (*Yapılandırılmış/Davranışsal ↔ NDBI ↔ İlişki ve Ebeveyn Aracılı*), **sıralanabilir 7 çıktılı kanıt ısı haritası**, **SVG 7 eksenli radar profilleri** ve **interaktif klinik eşleştirme + 12 haftalık BEP hedef sihirbazıyla** sunan açık kaynaklı ÇRS eğitim ve karar destek atlası.
 
 ---
 
-## Modüller ve Özellikler
+## Modüller ve v3.0 Özellikleri
 
-1. **Yaş Ekseni, 7 Boyutlu Kanıt Isı Haritası & 13 Model:**
+1. **Yaş Ekseni, Sıralanabilir 7 Boyutlu Kanıt Isı Haritası & 13 Model:**
    * **Yapılandırılmış / Davranışsal (4):** Lovaas / EIBI (UDA), STAR, TEACCH, PECS & ADİ (AAC)
    * **Doğal Gelişimsel Davranışsal — NDBI (5):** ESDM, JASPER, PRT, LEAP, CTS
    * **İlişki & Ebeveyn Aracılı (4):** DIR / Floortime, ETEÇOM *(Responsive Teaching)*, PACT, Hanen *(More Than Words)*
-   * Her modelde: **Hekim / Asistan Görünümü** + kopyalanabilir **"Aileye 30 Saniyede Anlatım"** sekmesi.
-2. **İnteraktif Klinik Eşleştirme Sihirbazı:** Çocuğun yaşı, sözel düzeyi, klinik hedefleri, bölgesel erişimi ve ek hassasiyetlerine göre en uygun ilk 3 model kombinasyonunu hesaplar; kopyalanabilir ve **yazdırılabilir (PDF)** poliklinik öneri notu üretir.
-3. **Yan Yana Karşılaştırma Matrisi:** 2–3 modeli 12 klinik boyutta anında karşılaştırma (+ 4 hazır poliklinik kombinasyonu).
-4. **Poliklinik Vaka Simülatörü (10 Vaka):** 15 aylıktan 6 yaşa kadar gerçekçi ÇRS senaryoları, kanıtlı gerekçeler ve aileye kurulabilecek örnek cümleler.
-5. **"Aileler Ne Soruyor?" — 17 Kırmızı Bayrak:** NICE CG170, ESCAP (2021), AAP (2020) ve AACAP kılavuzlarına göre önerilmeyen/zararlı 17 müdahaleye empatik poliklinik yanıtları.
-6. **Türkiye Yönlendirme Yol Haritası, İlk 90 Gün Kontrol Listesi & 7 Altın Kalite Sorusu:** Yazdırılabilir aile rehberi + 25 doğrulanmış kaynak.
-7. **Açık / Karanlık Mod & Yazdırma Stili:** Üst menüde belirgin `Karanlık Mod / Açık Mod` anahtarı, sistem teması uyumu ve karanlık modda bile temiz beyaz kağıda çıktı veren `@media print` stili.
+   * Her model kartında: **Hekim / Asistan Görünümü (7 eksenli SVG radar profili dahil)** + kopyalanabilir **"Aileye 30 Saniyede Anlatım" + "Bugün Evde Deneyebileceğiniz 1 Somut Örnek"**.
+2. **İnteraktif Klinik Eşleştirme & 12 Haftalık SMART BEP Sihirbazı:** Çocuğun yaşı, sözel düzeyi, klinik hedefleri, bölgesel erişimi ve eş tanı hassasiyetlerine (uyku, DEHB, duyusal hassasiyet, geçiş krizleri, ebeveyn tükenmişliği) göre en uygun ilk 3 model kombinasyonunu, **12 haftalık ölçülebilir BEP/ev hedeflerini**, **yaşa uygun ölçek bataryasını** ve paylaşılabilir/yazdırılabilir (PDF) poliklinik planını üretir.
+3. **Yan Yana Karşılaştırma + Çoklu SVG Radar Grafiği:** 2–3 modeli üst üste **7 eksenli SVG radar profili**, otomatik klinik farklılık özeti ve 12 boyutlu matriste kıyaslama (+ 4 hazır poliklinik kombinasyonu, paylaşım linki ve yazdırma).
+4. **Poliklinik Vaka Simülatörü (12 Vaka):** 15 aylıktan 6 yaşa kadar kategori filtreli gerçekçi ÇRS senaryoları (kız çocuklarda sosyal kamuflaj ve ağır uykusuzluk/agresyonda ilaç talebi dahil), kanıtlı gerekçeler ve kopyalanabilir aile iletişim cümleleri.
+5. **"Aileler Ne Soruyor?" — 17 Kırmızı Bayrak & Hedef Belirti Farmakoterapi Rehberi:** NICE CG170, ESCAP (2021), AAP (2020), BAP (2018) ve FDA kaynaklı 17 kanıt dışı müdahale kartı (tek tıkla kopyalanabilir aile yanıtları) + çekirdek belirti ile eş tanı farmakoterapisinin net ayrımı (6 alan).
+6. **Türkiye Klinik İş Akışı, Tıbbi Değerlendirme, Ölçekler & Doğrulanmış Literatür:**
+   * 6 adımlı ÇÖZGER / RAM / Özel Eğitim / SHM sevk yolu + interaktif **İlk 90 Gün Kontrol Listesi** + **7 Altın Kalite Sorusu**
+   * İnteraktif 10 maddelik **Multidisipliner Tıbbi Değerlendirme Kontrol Listesi** (AACAP / AAP / NICE CG128 — zorunlu vs klinik endikasyonlu tetkikler)
+   * Filtrelenebilir **12 Standart Tarama, Tanı ve İzlem Ölçeği** (M-CHAT-R/F, CSBS-DP, STAT, RITA-T, SCQ, ADOS-2, ADI-R, CARS-2, SRS-2, Vineland-3, BOSCC, ABC) & **8 Prognostik Etken**
+   * **32 Doğrulanmış Kaynak** (PubMed / PMID / DOI / NICE / FDA bağlantılı, tek tıkla kopyalanabilir)
+7. **Global Hızlı Arama (`Ctrl+K`), Derin Bağlantı & Karanlık Mod:** Tüm 13 model, 17 kırmızı bayrak, 12 vaka, 12 ölçek, 6 ilaç rehberi ve 32 kaynak içinde anlık Türkçe arama (`Ctrl+K`); paylaşılabilir URL hash bağlantıları; tek satır üst menüde Açık / Karanlık Mod ve beyaz kağıt yazdırma stili (`@media print`).
 
 ---
 
@@ -29,7 +35,7 @@ python -m http.server 8081
 
 ## Yayınlama (GitHub Pages / Netlify)
 
-* **GitHub Pages:** `.github/workflows/pages.yml` hazırdır (*Settings → Pages → GitHub Actions*).
+* **GitHub Pages:** `.github/workflows/pages.yml` (`main` push ile otomatik yayın).
 * **Netlify:** `netlify.toml` doğrudan statik kök yayını için yapılandırılmıştır.
 
 ---

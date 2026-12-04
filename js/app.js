@@ -1,4 +1,5 @@
-const STORAGE_KEY = "osb_erken_mudahale_atlasi_v2";
+const STORAGE_KEY = "osb_erken_mudahale_atlasi_v3";
+const LEGACY_STORAGE_KEY = "osb_erken_mudahale_atlasi_v2";
 
 const TR_MAP = {
   "İ": "i", "I": "i", "ı": "i", "Ğ": "g", "ğ": "g",
@@ -30,7 +31,25 @@ const FLAG_LABELS = {
   sensory: "Duyusal hassasiyet",
   tantrums: "Geçiş / öfke krizleri",
   burnout: "Ebeveyn tükenmişliği",
+  sleep: "Dirençli uyku sorunu",
+  adhd: "DEHB / aşırı hareketlilik",
 };
+
+const RADAR_SHORT_LABELS = {
+  jointAttention: "Ortak Dikkat",
+  language: "Dil / İletişim",
+  socialPlay: "Sosyal / Oyun",
+  adaptive: "Uyumsal",
+  cognition: "Bilişsel",
+  parentSync: "Ebeveyn",
+  rctRigor: "RKÇ Gücü",
+};
+
+const RADAR_SERIES_COLORS = [
+  "var(--spec-ndbi)",
+  "var(--spec-behavioral)",
+  "var(--spec-developmental)",
+];
 
 function norm(s) {
   let out = "";
@@ -69,14 +88,25 @@ function toast(msg) {
   }, 2400);
 }
 
-function detectInitialTheme() {
+async function copyText(text, successMsg) {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (raw) {
-      const p = JSON.parse(raw);
-      if (p.theme === "dark" || p.theme === "light") return p.theme;
-    }
-  } catch {}
+    await navigator.clipboard.writeText(text);
+    toast(successMsg);
+  } catch {
+    toast("Pano kopyalama bu ortamda engelli; metni elle seçebilirsiniz.");
+  }
+}
+
+function detectInitialTheme() {
+  for (const k of [STORAGE_KEY, LEGACY_STORAGE_KEY]) {
+    try {
+      const raw = localStorage.getItem(k);
+      if (raw) {
+        const p = JSON.parse(raw);
+        if (p.theme === "dark" || p.theme === "light") return p.theme;
+      }
+    } catch {}
+  }
   if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
     return "dark";
   }
@@ -85,16 +115,17 @@ function detectInitialTheme() {
 
 function loadState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return { theme: detectInitialTheme(), caseAnswers: {}, d90Done: {} };
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
+    if (!raw) return { theme: detectInitialTheme(), caseAnswers: {}, d90Done: {}, medEvalDone: {} };
     const p = JSON.parse(raw);
     return {
       theme: p.theme || detectInitialTheme(),
       caseAnswers: p.caseAnswers || {},
       d90Done: p.d90Done || {},
+      medEvalDone: p.medEvalDone || {},
     };
   } catch {
-    return { theme: detectInitialTheme(), caseAnswers: {}, d90Done: {} };
+    return { theme: detectInitialTheme(), caseAnswers: {}, d90Done: {}, medEvalDone: {} };
   }
 }
 
@@ -111,10 +142,17 @@ let REFS = new Map();
 let STATE = loadState();
 
 let MAP_FILTERS = { spectrum: "all", ageBand: "all", evidence: "all", q: "" };
+let HM_SORT = { key: null, dir: "desc" };
 let RF_FILTERS = { sev: "all", q: "" };
+let TOOLS_FILTERS = { role: "all", q: "" };
+let CASES_CAT = "all";
+let PATHWAY_SUBTAB = "pathway";
 let BIB_QUERY = "";
 let ACTIVE_CASE_ID = null;
 let MODAL_MODEL_ID = null;
+let CMDK_OPEN = false;
+let CMDK_INDEX = 0;
+let CMDK_HITS = [];
 
 let WIZARD = {
   age: "18-36",
@@ -132,18 +170,23 @@ function applyTheme(t) {
   saveState();
 }
 
-function switchTab(tab) {
+function switchTab(tab, updateHash = true) {
+  const valid = ["map", "wizard", "compare", "cases", "redflags", "pathway"];
+  if (!valid.includes(tab)) tab = "map";
   document.querySelectorAll(".nav-btn").forEach((b) =>
     b.classList.toggle("active", b.dataset.tab === tab)
   );
-  ["map", "wizard", "compare", "cases", "redflags", "pathway"].forEach((v) =>
-    $(`view-${v}`).classList.toggle("hidden", v !== tab)
-  );
+  valid.forEach((v) => $(`view-${v}`).classList.toggle("hidden", v !== tab));
   if (tab === "wizard") renderWizardResults();
-  if (tab === "compare") renderCompareTable();
+  if (tab === "compare") renderCompareView();
   if (tab === "cases") renderCasesView();
-  if (tab === "redflags") renderRedFlags();
-  if (tab === "pathway") renderPathwayAndBib();
+  if (tab === "redflags") renderRedFlagsAndPharm();
+  if (tab === "pathway") renderPathwayHub();
+  if (updateHash) {
+    try {
+      history.replaceState(null, "", `#${tab}`);
+    } catch {}
+  }
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -174,7 +217,75 @@ function hmGlyph(val) {
   return `<span class="hm-cell-pill hm-lvl-1" title="Sınırlı / gelişmekte / ikincil">●○○</span>`;
 }
 
-/* ==================== TAB 1: AGE AXIS, HEATMAP & 13 MODELS ==================== */
+/* ==================== PURE SVG 7-AXIS EVIDENCE RADAR CHART ==================== */
+
+function buildRadarSvg(modelsList, options = {}) {
+  const keys = DATA.outcomesMeta.map((o) => o.key);
+  const n = keys.length;
+  const cx = 155;
+  const cy = 142;
+  const maxR = options.radius || 84;
+  const labelR = maxR + 24;
+
+  const pt = (idx, scale) => {
+    const angle = -Math.PI / 2 + (idx * 2 * Math.PI) / n;
+    return [cx + Math.cos(angle) * maxR * scale, cy + Math.sin(angle) * maxR * scale];
+  };
+
+  const gridPolys = [1 / 3, 2 / 3, 1]
+    .map((lv) => {
+      const pts = keys.map((_, i) => pt(i, lv).map((v) => v.toFixed(1)).join(",")).join(" ");
+      return `<polygon class="radar-grid-poly" points="${pts}" />`;
+    })
+    .join("");
+
+  const axes = keys
+    .map((k, i) => {
+      const [x2, y2] = pt(i, 1);
+      const angle = -Math.PI / 2 + (i * 2 * Math.PI) / n;
+      const lx = cx + Math.cos(angle) * labelR;
+      const ly = cy + Math.sin(angle) * labelR;
+      const anchor = Math.abs(Math.cos(angle)) < 0.2 ? "middle" : Math.cos(angle) > 0 ? "start" : "end";
+      const dy = Math.sin(angle) > 0.65 ? "0.9em" : Math.sin(angle) < -0.65 ? "-0.2em" : "0.35em";
+      return `
+        <line class="radar-axis-line" x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" />
+        <text class="radar-axis-label" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anchor}" dy="${dy}">${esc(RADAR_SHORT_LABELS[k] || k)}</text>
+      `;
+    })
+    .join("");
+
+  const series = modelsList
+    .map((m, idx) => {
+      const color =
+        modelsList.length === 1
+          ? `var(--spec-${m.spectrum})`
+          : RADAR_SERIES_COLORS[idx % RADAR_SERIES_COLORS.length];
+      const coords = keys.map((k, i) => pt(i, (m.outcomesMatrix[k] || 1) / 3));
+      const pts = coords.map((c) => `${c[0].toFixed(1)},${c[1].toFixed(1)}`).join(" ");
+      const dots = coords
+        .map((c, i) => {
+          const val = m.outcomesMatrix[keys[i]] || 1;
+          const lbl = RADAR_SHORT_LABELS[keys[i]] || keys[i];
+          return `<circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="3.6" fill="${color}" stroke="var(--surface)" stroke-width="1.3"><title>${esc(m.name)} · ${esc(lbl)}: ${val}/3</title></circle>`;
+        })
+        .join("");
+      return `
+        <polygon points="${pts}" fill="${color}" fill-opacity="${modelsList.length === 1 ? "0.24" : "0.14"}" stroke="${color}" stroke-width="2.2" stroke-linejoin="round" />
+        ${dots}
+      `;
+    })
+    .join("");
+
+  return `
+    <svg class="radar-svg" viewBox="0 0 310 284" role="img" aria-label="7 boyutlu kanıt radar grafiği">
+      ${gridPolys}
+      ${axes}
+      ${series}
+    </svg>
+  `;
+}
+
+/* ==================== TAB 1: AGE AXIS, SORTABLE HEATMAP & 13 MODELS ==================== */
 
 function initMapUI() {
   $("spectrum-key-card").innerHTML = DATA.spectrums
@@ -240,6 +351,19 @@ function getFilteredModels() {
   });
 }
 
+function getSortedHeatmapModels(list) {
+  if (!HM_SORT.key) return list;
+  const k = HM_SORT.key;
+  const dir = HM_SORT.dir === "asc" ? 1 : -1;
+  const sumScore = (m) =>
+    DATA.outcomesMeta.reduce((acc, o) => acc + (m.outcomesMatrix[o.key] || 0), 0);
+  return [...list].sort((a, b) => {
+    const diff = (a.outcomesMatrix[k] || 0) - (b.outcomesMatrix[k] || 0);
+    if (diff !== 0) return diff * dir;
+    return (sumScore(b) - sumScore(a));
+  });
+}
+
 function renderMapAndCards() {
   const list = getFilteredModels();
   $("timeline-count-badge").textContent = `${list.length} / ${DATA.models.length} model`;
@@ -258,15 +382,16 @@ function renderMapAndCards() {
       const left = Math.max(0, Math.min(95, (m.ageMinMonths / 96) * 100));
       const right = Math.max(left + 8, Math.min(100, (m.ageMaxMonths / 96) * 100));
       const width = right - left;
+      const barText = width < 30 ? m.ageShort : m.ageLabel;
       return `
-        <div class="tl-row" data-open-model="${esc(m.id)}" role="button" tabindex="0">
+        <div class="tl-row" data-open-model="${esc(m.id)}" role="button" tabindex="0" title="${esc(m.name)}: ${esc(m.ageLabel)}">
           <div class="tl-name-wrap">
             <span class="tl-name">${esc(m.name)}</span>
             <span class="tl-meta">${esc(spec.short)} · ${esc(evidenceShortLabel(m.evidenceTag))}</span>
           </div>
           <div class="tl-track">
             <div class="tl-bar" style="left:${left}%;width:${width}%;background:${spec.color}">
-              ${esc(m.ageLabel)}
+              ${esc(barText)}
             </div>
           </div>
         </div>
@@ -274,17 +399,26 @@ function renderMapAndCards() {
     })
     .join("");
 
-  // Render 7-domain evidence heatmap
+  // Sortable 7-domain evidence heatmap
+  const hmList = getSortedHeatmapModels(list);
+  $("btn-hm-reset-sort").classList.toggle("hidden", !HM_SORT.key);
+
   $("heatmap-table-wrap").innerHTML = `
     <table class="hm-table">
       <thead>
         <tr>
           <th>Model</th>
-          ${DATA.outcomesMeta.map((o) => `<th>${esc(o.label)}</th>`).join("")}
+          ${DATA.outcomesMeta
+            .map((o) => {
+              const isSorted = HM_SORT.key === o.key;
+              const arrow = isSorted ? (HM_SORT.dir === "desc" ? "▼" : "▲") : "↕";
+              return `<th class="hm-sortable ${isSorted ? "sorted" : ""}" data-hm-sort="${esc(o.key)}" title="${esc(o.label)} sütununa göre sırala">${esc(o.label)}<span class="hm-sort-arrow">${arrow}</span></th>`;
+            })
+            .join("")}
         </tr>
       </thead>
       <tbody>
-        ${list
+        ${hmList
           .map((m) => {
             const spec = SPECTRUMS.get(m.spectrum);
             return `
@@ -332,7 +466,7 @@ function renderMapAndCards() {
     .join("");
 }
 
-/* ==================== TAB 2: CLINICAL MATCHING WIZARD ==================== */
+/* ==================== TAB 2: CLINICAL MATCHING WIZARD + SMART BEP ==================== */
 
 function scoreModelForWizard(m) {
   let score = 0;
@@ -347,7 +481,7 @@ function scoreModelForWizard(m) {
 
   if (m.wizard.verbal.includes(WIZARD.verbal)) {
     score += 18;
-    if (WIZARD.verbal === "preverbal" && (m.id === "pecs" || m.id === "jasper" || m.id === "esdm" || m.id === "hanen")) {
+    if (WIZARD.verbal === "preverbal" && ["pecs", "jasper", "esdm", "hanen"].includes(m.id)) {
       score += 8;
       reasons.push("Söz öncesi/minimal sözel dönemde yüksek etki");
     }
@@ -389,12 +523,82 @@ function scoreModelForWizard(m) {
   return { model: m, score: pct, reasons: reasons.slice(0, 4) };
 }
 
+function generateSmartGoals() {
+  const goals = [];
+  if (WIZARD.goals.has("joint")) {
+    goals.push("Ortak dikkat: Çocuk sevdiği 3 oyun rutininde ebeveynin işaretini izler ve 12 hafta içinde oturum başına en az 5 kez nesne-yüz arası bakış paylaşımı kurar.");
+  }
+  if (WIZARD.goals.has("language")) {
+    if (WIZARD.verbal === "preverbal") {
+      goals.push("İşlevsel iletişim (ADİ/PECS): Çocuk 12 hafta içinde en az 8–10 sevdiği nesneyi/aktiviteyi görsel kart, işaret veya tek kelimeyle öfke krizi olmadan talep eder.");
+    } else if (WIZARD.verbal === "words") {
+      goals.push("İfade edici dil: Çocuk doğal oyun ve yemek/giyinme rutinlerinde kendiliğinden 2 kelimelik işlevsel kalıpları ('su ver', 'top at') günde ≥10 kez kullanır.");
+    } else {
+      goals.push("Pragmatik iletişim: Çocuk akran veya yetişkinle sevdiği konu dışında en az 3 karşılıklı sohbet turu sürdürür ve basit duyguları/ipuçlarını adlandırır.");
+    }
+  }
+  if (WIZARD.goals.has("behavior") || WIZARD.flags.has("tantrums")) {
+    goals.push("Geçiş ve düzenleme: Ev ve kurumda 'Önce–Sonra' görsel çizelgesi + 2 dakikalık geçiş uyarısıyla etkinlik geçişlerindeki direnç/kriz sıklığı 12 haftada ≥%40 azalır.");
+  }
+  if (WIZARD.goals.has("peer")) {
+    goals.push("Akran katılımı: Yapılandırılmış 10 dakikalık küçük grup oyununda yetişkinin minimal desteğiyle 3 sıra alma döngüsünü tamamlar.");
+  }
+  if (WIZARD.goals.has("adaptive")) {
+    goals.push("Öz-bakım / günlük rutin: Giyinme, el yıkama veya yemek rutininden seçilen 2 beceriyi görsel basamak kartlarıyla fiziksel yardım olmadan %80 tutarlılıkla uygular.");
+  }
+  if (WIZARD.goals.has("parent") || WIZARD.flags.has("burnout")) {
+    goals.push("Ebeveyn etkileşimi: Ebeveyn haftada ≥5 gün, günde 15–20 dk ekransız çocuk liderlikli oyun rutininde bekleme (OWL) ve duyarlı yanıt stratejilerini uygular.");
+  }
+  if (goals.length < 3) {
+    goals.push("Genelleme ve veri takibi: Rehabilitasyon merkezinde çalışılan her beceri için haftalık ilerleme grafiği tutulur ve en az 1 ev ortamı etkinliğine taşınır.");
+  }
+  return goals.slice(0, 4);
+}
+
+function generateBattery() {
+  const byAge = {
+    "0-18": ["csbs", "ados2", "vineland"],
+    "18-36": ["mchat", "ritat", "ados2", "vineland", "boscc"],
+    "36-60": ["scq", "ados2", "cars2", "vineland", "boscc"],
+    "60-96": ["scq", "ados2", "srs2", "vineland"],
+  };
+  const ids = byAge[WIZARD.age] || ["ados2", "vineland"];
+  return ids.map((id) => DATA.assessmentTools.find((t) => t.id === id)).filter(Boolean);
+}
+
+function getWizardShareUrl() {
+  const params = new URLSearchParams({
+    age: WIZARD.age,
+    verbal: WIZARD.verbal,
+    goals: [...WIZARD.goals].join(","),
+    access: WIZARD.access,
+    flags: [...WIZARD.flags].join(","),
+  });
+  return `${window.location.origin}${window.location.pathname}#wizard?${params.toString()}`;
+}
+
 function renderWizardResults() {
   const ranked = DATA.models.map(scoreModelForWizard).sort((a, b) => b.score - a.score);
   const top3 = ranked.slice(0, 3);
   const ageLabel = DATA.ageBands.find((a) => a.id === WIZARD.age)?.label || WIZARD.age;
   const goalsText = [...WIZARD.goals].map((g) => GOAL_LABELS[g]).join(", ") || "Genel gelişim";
   const flagsText = [...WIZARD.flags].map((f) => FLAG_LABELS[f]).join(", ") || "Yok";
+  const smartGoals = generateSmartGoals();
+  const battery = generateBattery();
+
+  const comorbidAlerts = [];
+  if (WIZARD.flags.has("sleep")) {
+    comorbidAlerts.push("<strong>Uyku sorunu:</strong> İlk basamak davranışsal uyku hijyeni + tıbbi/demir taraması; dirençli olgularda BAP 2018 / ESCAP 2021 uyarınca melatonin değerlendirilir.");
+  }
+  if (WIZARD.flags.has("adhd")) {
+    comorbidAlerts.push("<strong>DEHB eş tanısı:</strong> Sınıf/ev yapılandırması + işlevsellik belirgin etkileniyorsa BAP 2018 ilkeleriyle ('düşük başla, yavaş çık') metilfenidat/atomoksetin/guanfasin değerlendirilebilir.");
+  }
+  if (WIZARD.flags.has("tantrums")) {
+    comorbidAlerts.push("<strong>Geçiş / öfke krizleri:</strong> Önce ağrı/kabızlık gibi tıbbi nedenler dışlanır, işlevsel davranış analizi (FBA) ve görsel iletişim/geçiş destekleri kurulur; ağır kendine zarar verme (SIB) dışında ilk basamak ilaç değildir (NICE CG170).");
+  }
+  if (WIZARD.flags.has("burnout")) {
+    comorbidAlerts.push("<strong>Ebeveyn tükenmişliği:</strong> Yüksek yoğunluklu katı ev ödevleri yerine düşük baskılı koçluk (PACT/ETEÇOM/Hanen) ve SHM psikososyal desteği önceliklendirilmelidir.");
+  }
 
   const extraSteps = [];
   if (WIZARD.verbal === "preverbal") {
@@ -403,23 +607,32 @@ function renderWizardResults() {
   if (WIZARD.age === "0-18" || WIZARD.age === "18-36") {
     extraSteps.push("• Kesin tanı etiketini beklemeden evde günde 20–30 dk ekransız ortak oyun ve etkileşim rutinlerini bugün başlatın.");
   }
-  if (WIZARD.flags.has("burnout")) {
-    extraSteps.push("• Ebeveyn tükenmişliği yüksek: düşük baskılı ebeveyn koçluğu ve SHM psikososyal destek yönlendirmesi önceliklendirilmelidir.");
+  if (WIZARD.flags.has("sleep")) {
+    extraSteps.push("• Uyku günlüğü + davranışsal uyku hijyeni başlatın; dirençli uykusuzlukta melatonin seçeneğini değerlendirin (BAP 2018).");
   }
-  extraSteps.push("• Türkiye akışı: ÇÖZGER → RAM eğitsel değerlendirme & Özel Eğitim → SHM Bireysel Sosyal Hizmet Danışmanlığı + 3 aylık ÇRS izlemi.");
+  if (WIZARD.flags.has("adhd")) {
+    extraSteps.push("• Eşlik eden DEHB belirtilerini okul/ev ölçekleriyle belgeleyin; davranışsal destek yetersizse düşük doz başlangıçlı farmakoterapiyi tartışın.");
+  }
+  extraSteps.push("• Türkiye akışı: Odyoloji/tıbbi tarama → ÇÖZGER → RAM eğitsel değerlendirme & Özel Eğitim → SHM Danışmanlığı + 3 aylık ÇRS izlemi.");
   extraSteps.push("• Kanıt dışı vaatler (kök hücre, HBOT, şelasyon, GFCF diyet vb.) konusunda aile önceden koruyucu biçimde bilgilendirilmelidir.");
 
   const clinicalNote =
-`OSB Erken Müdahale Klinik Eşleştirme Özeti (Eğitim / Karar Desteği)
+`OSB Erken Müdahale Klinik Eşleştirme & 12 Haftalık BEP Özeti
 ------------------------------------------------------------------
 Profil: ${ageLabel} | İletişim: ${VERBAL_LABELS[WIZARD.verbal]} | Erişim: ${ACCESS_LABELS[WIZARD.access]}
 Öncelikli Hedefler: ${goalsText}
-Ek Hassasiyetler: ${flagsText}
+Ek Hassasiyetler / Eş Tanılar: ${flagsText}
 
 Önerilen 1. Basamak Model Kombinasyonu:
-1) ${top3[0].model.name} — ${top3[0].model.bestFor}
-2) ${top3[1].model.name} — ${top3[1].model.bestFor}
-3) ${top3[2].model.name} — ${top3[2].model.bestFor}
+1) ${top3[0].model.name} (Uyum %${top3[0].score}) — ${top3[0].model.bestFor}
+2) ${top3[1].model.name} (Uyum %${top3[1].score}) — ${top3[1].model.bestFor}
+3) ${top3[2].model.name} (Uyum %${top3[2].score}) — ${top3[2].model.bestFor}
+
+12 Haftalık Ölçülebilir BEP / Ev Hedefleri:
+${smartGoals.map((g, i) => `${i + 1}. ${g}`).join("\n")}
+
+Önerilen Değerlendirme ve Değişim İzlem Bataryası:
+${battery.map((t) => `• ${t.name} (${t.roleLabel}, ${t.age})`).join("\n")}
 
 Klinik Uygulama ve İzlem Notları:
 ${extraSteps.join("\n")}`;
@@ -427,7 +640,7 @@ ${extraSteps.join("\n")}`;
   $("wizard-results").innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap">
       <h3 style="font-size:1.25rem">Bu Profil İçin En Uygun 3 Model</h3>
-      <button class="btn btn-secondary btn-sm" id="btn-wiz-compare-top3">İlk 3 Modeli Yan Yana Karşılaştır →</button>
+      <button class="btn btn-secondary btn-sm" id="btn-wiz-compare-top3">İlk 3 Modeli Radar + Matriste Karşılaştır →</button>
     </div>
 
     ${top3
@@ -453,7 +666,7 @@ ${extraSteps.join("\n")}`;
             </div>
             <p style="margin:6px 0 8px;font-size:13.5px;color:var(--ink-secondary)"><strong>Kombinasyon notu:</strong> ${esc(m.combineWith)}</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap">
-              <button class="btn btn-primary btn-sm" data-open-model="${esc(m.id)}">Klinik Detay</button>
+              <button class="btn btn-primary btn-sm" data-open-model="${esc(m.id)}">Klinik Detay &amp; Radar</button>
               <button class="btn btn-secondary btn-sm" data-open-parent="${esc(m.id)}">Aileye 30 sn Anlatım</button>
             </div>
           </article>
@@ -461,13 +674,41 @@ ${extraSteps.join("\n")}`;
       })
       .join("")}
 
+    ${
+      comorbidAlerts.length > 0
+        ? `
+          <div class="wiz-comorbid-alert">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px">
+              <strong>Eş Tanı &amp; Klinik Hassasiyet Notu (NICE CG170 · BAP 2018)</strong>
+              <button type="button" class="btn btn-secondary btn-xs" id="btn-wiz-to-pharm">Hedef Belirti İlaç Rehberi →</button>
+            </div>
+            <ul class="clean-list" style="margin:0">${comorbidAlerts.map((a) => `<li>${a}</li>`).join("")}</ul>
+          </div>`
+        : ""
+    }
+
+    <div class="wiz-bep-grid">
+      <div class="wiz-sub-card">
+        <span class="block-label">Otomatik 12 Haftalık SMART Hedefler</span>
+        <h4>BEP &amp; Ev Rutini Öneri Hedefleri</h4>
+        <ul class="clean-list" style="font-size:13px">${smartGoals.map((g) => `<li>${esc(g)}</li>`).join("")}</ul>
+      </div>
+      <div class="wiz-sub-card">
+        <span class="block-label">Yaşa Uygun Ölçek Bataryası</span>
+        <h4>Önerilen Değerlendirme &amp; İzlem Araçları</h4>
+        <ul class="clean-list" style="font-size:13px">
+          ${battery.map((t) => `<li><strong>${esc(t.name)}</strong> (${esc(t.roleLabel)}, ${esc(t.age)}): ${esc(t.clinicalUse)}</li>`).join("")}
+        </ul>
+      </div>
+    </div>
+
     <div class="wiz-note-card">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
         <div>
-          <span class="block-label" style="margin-bottom:2px">Hazır Poliklinik Öneri &amp; Eylem Planı</span>
+          <span class="block-label" style="margin-bottom:2px">Hazır Poliklinik Öneri &amp; 12 Haftalık Eylem Planı</span>
           <span class="muted">Aileyle paylaşmak veya eğitim notuna eklemek için kopyalayın / yazdırın</span>
         </div>
-        <button class="btn btn-primary btn-sm" id="btn-copy-wiz-note">Notu Kopyala</button>
+        <button class="btn btn-primary btn-sm" id="btn-copy-wiz-note">Planı Kopyala</button>
       </div>
       <pre class="wiz-note-pre">${esc(clinicalNote)}</pre>
     </div>
@@ -479,14 +720,16 @@ ${extraSteps.join("\n")}`;
     $("cmp-3").value = top3[2].model.id;
     switchTab("compare");
   });
-  $("btn-copy-wiz-note").addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(clinicalNote);
-      toast("Poliklinik eşleştirme planı panoya kopyalandı.");
-    } catch {
-      toast("Kopyalama desteklenmiyor.");
-    }
-  });
+  $("btn-copy-wiz-note").addEventListener("click", () =>
+    copyText(clinicalNote, "12 haftalık klinik eşleştirme ve BEP planı panoya kopyalandı.")
+  );
+  const pharmJump = $("btn-wiz-to-pharm");
+  if (pharmJump) {
+    pharmJump.addEventListener("click", () => {
+      switchTab("redflags");
+      setTimeout(() => $("pharm-guide-section")?.scrollIntoView({ behavior: "smooth" }), 80);
+    });
+  }
   $("wizard-results").querySelectorAll("[data-open-model]").forEach((b) =>
     b.addEventListener("click", () => openModelModal(b.dataset.openModel, "clinician"))
   );
@@ -495,7 +738,7 @@ ${extraSteps.join("\n")}`;
   );
 }
 
-/* ==================== MODEL MODAL (CLINICIAN + 30s PARENT) ==================== */
+/* ==================== MODEL MODAL (RADAR + CLINICIAN + 30s PARENT + HOME EXAMPLE) ==================== */
 
 function openModelModal(modelId, initialTab = "clinician") {
   const m = MODELS.get(modelId);
@@ -542,17 +785,26 @@ function openModelModal(modelId, initialTab = "clinician") {
     </div>
 
     <div class="modal-block">
-      <span class="block-label">Çekirdek İlkeler ve Teknikler</span>
-      <ul class="clean-list">${m.corePrinciples.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>
+      <span class="block-label">7 Boyutta Kanıt Radar Profili (Project AIM / Kılavuz Özeti)</span>
+      <div class="modal-radar-split">
+        <div class="radar-svg-wrap">${buildRadarSvg([m], { radius: 80 })}</div>
+        <div class="modal-domain-list">
+          ${DATA.outcomesMeta
+            .map(
+              (o) => `
+              <div class="modal-domain-row">
+                <span>${esc(o.label)}</span>
+                ${hmGlyph(m.outcomesMatrix[o.key] || 1)}
+              </div>`
+            )
+            .join("")}
+        </div>
+      </div>
     </div>
 
     <div class="modal-block">
-      <span class="block-label">7 Boyutta Kanıt Profili</span>
-      <div class="chip-row">
-        ${DATA.outcomesMeta
-          .map((o) => `<span class="chip">${esc(o.label)}: ${hmGlyph(m.outcomesMatrix[o.key] || 1)}</span>`)
-          .join("")}
-      </div>
+      <span class="block-label">Çekirdek İlkeler ve Teknikler</span>
+      <ul class="clean-list">${m.corePrinciples.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>
     </div>
 
     <div class="modal-block">
@@ -581,7 +833,7 @@ function openModelModal(modelId, initialTab = "clinician") {
     </div>
   `;
 
-  const pitchFullText = `${m.name} — Aile Bilgilendirme Özeti\n\nNe yapar?\n${m.parentPitch.what}\n\nEvde bizim rolümüz ne?\n${m.parentPitch.homeRole}\n\nNe beklemeliyiz?\n${m.parentPitch.expectation}`;
+  const pitchFullText = `${m.name} — Aile Bilgilendirme Özeti\n\n1. Bu yöntem ne yapar?\n${m.parentPitch.what}\n\n2. Evde ebeveynin rolü nedir?\n${m.parentPitch.homeRole}\n\n3. Ne zaman, nasıl bir ilerleme beklemeliyiz?\n${m.parentPitch.expectation}\n\n4. Bugün evde deneyebileceğiniz 1 somut örnek:\n${m.parentPitch.homeExample}`;
 
   $("modal-panel-parent").innerHTML = `
     <p class="muted" style="margin-bottom:14px">Poliklinikte aileye jargonsuz, sade ve gerçekçi beklentiyle 30 saniyede aktarabileceğiniz konuşma çerçevesi:</p>
@@ -597,17 +849,16 @@ function openModelModal(modelId, initialTab = "clinician") {
       <h4>3. Ne zaman, nasıl bir ilerleme beklemeliyiz?</h4>
       <p>${esc(m.parentPitch.expectation)}</p>
     </div>
-    <button type="button" class="btn btn-secondary btn-sm" id="btn-copy-pitch">Aile Açıklamasını Kopyala</button>
+    <div class="parent-example-block">
+      <h4>4. Bugün Evde Deneyebileceğiniz 1 Somut Örnek</h4>
+      <p>${esc(m.parentPitch.homeExample)}</p>
+    </div>
+    <button type="button" class="btn btn-primary btn-sm" id="btn-copy-pitch">Aile Açıklamasını + Ev Örneğini Kopyala</button>
   `;
 
-  $("btn-copy-pitch").addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(pitchFullText);
-      toast("Aile bilgilendirme metni panoya kopyalandı.");
-    } catch {
-      toast("Kopyalama desteklenmiyor; metni elle seçebilirsiniz.");
-    }
-  });
+  $("btn-copy-pitch").addEventListener("click", () =>
+    copyText(pitchFullText, "Aile bilgilendirme metni ve ev örneği panoya kopyalandı.")
+  );
 
   setModalTab(initialTab);
   $("model-modal").classList.remove("hidden");
@@ -626,7 +877,7 @@ function closeModelModal() {
   MODAL_MODEL_ID = null;
 }
 
-/* ==================== TAB 3: COMPARE MATRIX ==================== */
+/* ==================== TAB 3: COMPARE MATRIX + MULTI-MODEL SVG RADAR ==================== */
 
 function initComparePickers() {
   for (const id of ["cmp-1", "cmp-2", "cmp-3"]) {
@@ -643,14 +894,68 @@ function initComparePickers() {
   $("cmp-3").value = "etecom";
 }
 
-function renderCompareTable() {
+function renderCompareView() {
   const ids = [$("cmp-1").value, $("cmp-2").value, $("cmp-3").value].filter(Boolean);
   const unique = [...new Set(ids)].map((id) => MODELS.get(id)).filter(Boolean);
+  const radarCard = $("compare-radar-card");
   const wrap = $("compare-table-wrap");
+
   if (unique.length < 2) {
+    radarCard.classList.add("hidden");
     wrap.innerHTML = `<p class="muted" style="padding:24px">Karşılaştırma için en az 2 farklı model seçin.</p>`;
     return;
   }
+
+  radarCard.classList.remove("hidden");
+
+  // Compute clinical synthesis
+  const overlapMin = Math.max(...unique.map((m) => m.ageMinMonths));
+  const overlapMax = Math.min(...unique.map((m) => m.ageMaxMonths));
+  const overlapText =
+    overlapMin < overlapMax
+      ? `${overlapMin} – ${overlapMax} ay (${(overlapMin / 12).toFixed(1).replace(".0", "")}–${(overlapMax / 12).toFixed(1).replace(".0", "")} yaş) aralığında örtüşüyor`
+      : "Farklı yaş pencerelerine odaklanıyor — gelişimsel dönemler arası ardışık geçişe uygun";
+
+  const strengthCards = unique
+    .map((m, idx) => {
+      const topDomains = DATA.outcomesMeta
+        .filter((o) => (m.outcomesMatrix[o.key] || 0) >= 3)
+        .map((o) => o.label);
+      const color = RADAR_SERIES_COLORS[idx % RADAR_SERIES_COLORS.length];
+      return `
+        <div class="synth-box" style="border-left:3px solid ${color}">
+          <strong>${esc(m.name)}</strong>
+          <div><strong>Zirve kanıt alanları:</strong> ${esc(topDomains.join(", ") || "Dengeli / orta profil")}</div>
+          <div style="margin-top:4px"><strong>Birlikte kullanım:</strong> ${esc(m.combineWith)}</div>
+        </div>
+      `;
+    })
+    .join("");
+
+  radarCard.innerHTML = `
+    <div class="radar-svg-wrap">
+      ${buildRadarSvg(unique, { radius: 86 })}
+      <div class="radar-legend">
+        ${unique
+          .map(
+            (m, idx) => `
+            <span class="radar-leg-item">
+              <span class="radar-leg-swatch" style="background:${RADAR_SERIES_COLORS[idx % RADAR_SERIES_COLORS.length]}"></span>
+              ${esc(m.name)}
+            </span>`
+          )
+          .join("")}
+      </div>
+    </div>
+    <div class="compare-synth-col">
+      <div>
+        <span class="block-label">Otomatik Klinik Farklılık Özeti</span>
+        <h3 style="font-size:1.2rem">${unique.map((m) => esc(m.name)).join(" vs ")}</h3>
+        <p class="muted" style="margin-top:4px"><strong>Yaş örtüşmesi:</strong> ${esc(overlapText)}</p>
+      </div>
+      <div class="synth-pill-grid">${strengthCards}</div>
+    </div>
+  `;
 
   const rows = [
     { label: "Spektrum", fn: (m) => `<span class="badge badge-${esc(m.spectrum)}">${esc(SPECTRUMS.get(m.spectrum).label)}</span>` },
@@ -690,7 +995,7 @@ function renderCompareTable() {
   `;
 }
 
-/* ==================== TAB 4: CLINICAL CASES (10) ==================== */
+/* ==================== TAB 4: CLINICAL CASES (12 CASES + CATEGORY FILTER) ==================== */
 
 function updateCasePill() {
   let correct = 0;
@@ -699,15 +1004,25 @@ function updateCasePill() {
     const opt = c.options.find((o) => o.id === chosen);
     if (opt?.correct) correct++;
   }
-  $("nav-cases-pill").textContent = `${correct}/${DATA.cases.length}`;
-  $("cases-score-text").textContent = `${correct} / ${DATA.cases.length}`;
+  const total = DATA.cases.length;
+  $("nav-cases-pill").textContent = `${correct}/${total}`;
+  $("cases-score-text").textContent = `${correct} / ${total}`;
+  const fill = $("cases-progress-fill");
+  if (fill) fill.style.width = `${Math.round((correct / total) * 100)}%`;
 }
 
 function renderCasesView() {
   updateCasePill();
-  if (!ACTIVE_CASE_ID) ACTIVE_CASE_ID = DATA.cases[0].id;
+  const visibleCases =
+    CASES_CAT === "all"
+      ? DATA.cases
+      : DATA.cases.filter((c) => c.category === CASES_CAT);
 
-  $("cases-sidebar").innerHTML = DATA.cases
+  if (!ACTIVE_CASE_ID || !visibleCases.some((c) => c.id === ACTIVE_CASE_ID)) {
+    ACTIVE_CASE_ID = visibleCases[0]?.id || DATA.cases[0].id;
+  }
+
+  $("cases-sidebar").innerHTML = visibleCases
     .map((c) => {
       const chosen = STATE.caseAnswers[c.id];
       const opt = c.options.find((o) => o.id === chosen);
@@ -759,7 +1074,10 @@ function renderCasesView() {
             </strong>
             <p style="margin:0;font-size:13.8px">${esc(c.rationale)}</p>
             <div>
-              <span class="block-label" style="margin-top:4px">Poliklinikte Aileye Kurulabilecek Örnek Cümle</span>
+              <div class="rf-script-head">
+                <span class="block-label" style="margin:4px 0 0">Poliklinikte Aileye Kurulabilecek Örnek Cümle</span>
+                <button type="button" class="btn btn-secondary btn-xs" id="btn-copy-case-script">Cümleyi Kopyala</button>
+              </div>
               <div class="parent-script-box">“${esc(c.parentScript)}”</div>
             </div>
             <div style="display:flex;gap:8px;justify-content:flex-end">
@@ -778,19 +1096,26 @@ function renderCasesView() {
     });
   });
 
+  const copyScriptBtn = $("btn-copy-case-script");
+  if (copyScriptBtn) {
+    copyScriptBtn.addEventListener("click", () =>
+      copyText(c.parentScript, "Örnek aile iletişim cümlesi panoya kopyalandı.")
+    );
+  }
+
   const nextBtn = $("btn-next-case");
   if (nextBtn) {
     nextBtn.addEventListener("click", () => {
-      const idx = DATA.cases.findIndex((x) => x.id === ACTIVE_CASE_ID);
-      ACTIVE_CASE_ID = DATA.cases[(idx + 1) % DATA.cases.length].id;
+      const idx = visibleCases.findIndex((x) => x.id === ACTIVE_CASE_ID);
+      ACTIVE_CASE_ID = visibleCases[(idx + 1) % visibleCases.length].id;
       renderCasesView();
     });
   }
 }
 
-/* ==================== TAB 5: RED FLAGS (17) ==================== */
+/* ==================== TAB 5: RED FLAGS (17) + TARGET-SYMPTOM PHARMACOTHERAPY ==================== */
 
-function renderRedFlags() {
+function renderRedFlagsAndPharm() {
   const q = norm(RF_FILTERS.q);
   const list = DATA.redFlags.filter((r) => {
     if (RF_FILTERS.sev !== "all" && r.severity !== RF_FILTERS.sev) return false;
@@ -804,30 +1129,56 @@ function renderRedFlags() {
   const grid = $("redflags-grid");
   if (list.length === 0) {
     grid.innerHTML = `<p class="muted">Eşleşen uygulama bulunamadı.</p>`;
-    return;
+  } else {
+    grid.innerHTML = list
+      .map((r) => {
+        const ref = REFS.get(r.refId);
+        const url = ref ? safeUrl(ref.url) : "";
+        return `
+          <article class="rf-card sev-${esc(r.severity)}">
+            <div>
+              <span class="badge badge-${esc(r.severity)}">${esc(r.severityLabel)}</span>
+              <h3>${esc(r.name)}</h3>
+              <div class="rf-aliases">${esc(r.aliases)}</div>
+              <p class="rf-detail" style="margin-top:8px"><strong>Neden önerilmez?</strong> ${esc(r.whyNot)}</p>
+              <p class="rf-detail" style="margin-top:5px"><strong>Risk / Maliyet:</strong> ${esc(r.risk)}</p>
+            </div>
+            <div>
+              <div class="rf-script">
+                <div class="rf-script-head">
+                  <strong>Aileye poliklinik yanıtı:</strong>
+                  <button type="button" class="btn btn-ghost btn-xs" data-copy-rf="${esc(r.id)}">Kopyala</button>
+                </div>
+                “${esc(r.parentScript)}”
+              </div>
+              <div class="rf-foot" style="margin-top:10px">
+                <span>${esc(r.guideline)}</span>
+                ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="source-link">Kılavuzu Aç ↗</a>` : ""}
+              </div>
+            </div>
+          </article>
+        `;
+      })
+      .join("");
   }
 
-  grid.innerHTML = list
-    .map((r) => {
-      const ref = REFS.get(r.refId);
+  // Pharmacotherapy guide (6 cards)
+  $("pharm-grid").innerHTML = DATA.pharmacotherapyGuide
+    .map((p) => {
+      const ref = REFS.get(p.refId);
       const url = ref ? safeUrl(ref.url) : "";
       return `
-        <article class="rf-card sev-${esc(r.severity)}">
+        <article class="pharm-card sev-${esc(p.severity)}">
           <div>
-            <span class="badge badge-${esc(r.severity)}">${esc(r.severityLabel)}</span>
-            <h3>${esc(r.name)}</h3>
-            <div class="rf-aliases">${esc(r.aliases)}</div>
-            <p class="rf-detail" style="margin-top:8px"><strong>Neden önerilmez?</strong> ${esc(r.whyNot)}</p>
-            <p class="rf-detail" style="margin-top:5px"><strong>Risk / Maliyet:</strong> ${esc(r.risk)}</p>
+            <span class="badge badge-${esc(p.severity)}">${esc(p.badge)}</span>
+            <h3>${esc(p.domain)}</h3>
+            <div class="pharm-agents" style="margin-top:8px">${esc(p.agents)}</div>
+            <p class="rf-detail" style="margin-top:9px"><strong>Klinik ilke:</strong> ${esc(p.clinicalRule)}</p>
+            <p class="rf-detail" style="margin-top:6px"><strong>Güvenlik / İzlem:</strong> ${esc(p.monitoring)}</p>
           </div>
-          <div>
-            <div class="rf-script">
-              <strong>Aileye poliklinik yanıtı:</strong> “${esc(r.parentScript)}”
-            </div>
-            <div class="rf-foot" style="margin-top:10px">
-              <span>${esc(r.guideline)}</span>
-              ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="source-link">Kılavuzu Aç ↗</a>` : ""}
-            </div>
+          <div class="rf-foot" style="margin-top:10px">
+            <span>${esc(ref?.idTag || "")}</span>
+            ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="source-link">Kaynak ↗</a>` : ""}
           </div>
         </article>
       `;
@@ -835,9 +1186,30 @@ function renderRedFlags() {
     .join("");
 }
 
-/* ==================== TAB 6: PATHWAY, CHECKLISTS & BIB ==================== */
+/* ==================== TAB 6: TÜRKİYE PATHWAY, MED EVAL, TOOLS, PROGNOSIS & 32 REFS ==================== */
 
-function renderPathwayAndBib() {
+function setPathwaySubtab(sub) {
+  PATHWAY_SUBTAB = sub;
+  document.querySelectorAll("#pathway-subtabs .subtab-btn").forEach((b) =>
+    b.classList.toggle("active", b.dataset.sub === sub)
+  );
+  ["pathway", "medeval", "tools", "bib"].forEach((s) =>
+    $(`subpanel-${s}`).classList.toggle("hidden", s !== sub)
+  );
+  renderPathwayHub();
+}
+
+function updateMedEvalCount() {
+  const done = DATA.medicalEvalChecklist.filter((x) => STATE.medEvalDone[x.id]).length;
+  const total = DATA.medicalEvalChecklist.length;
+  $("med-eval-pill").textContent = `${done}/${total}`;
+  $("med-progress").textContent = `${done} / ${total}`;
+}
+
+function renderPathwayHub() {
+  updateMedEvalCount();
+
+  // Subtab A: Pathway + First 90 Days + 7Q
   $("pathway-grid").innerHTML = DATA.pathway
     .map(
       (p) => `
@@ -855,7 +1227,6 @@ function renderPathwayAndBib() {
     )
     .join("");
 
-  // First 90 Days checklist
   const doneCount = DATA.first90Days.filter((x) => STATE.d90Done[x.id]).length;
   $("d90-progress").textContent = `${doneCount} / ${DATA.first90Days.length}`;
   $("d90-list").innerHTML = DATA.first90Days
@@ -873,7 +1244,6 @@ function renderPathwayAndBib() {
     })
     .join("");
 
-  // 7 Quality questions
   $("quality-list").innerHTML = DATA.qualityQuestions
     .map(
       (q) => `
@@ -884,11 +1254,96 @@ function renderPathwayAndBib() {
     )
     .join("");
 
-  // Bibliography
-  const q = norm(BIB_QUERY);
+  // Subtab B: Multidisciplinary Medical Evaluation Checklist (10 items)
+  $("medeval-list").innerHTML = DATA.medicalEvalChecklist
+    .map((x) => {
+      const checked = Boolean(STATE.medEvalDone[x.id]);
+      const ref = REFS.get(x.refId);
+      const url = ref ? safeUrl(ref.url) : "";
+      return `
+        <label class="chk-item ${checked ? "done" : ""}">
+          <input type="checkbox" data-med-id="${esc(x.id)}" ${checked ? "checked" : ""} />
+          <div>
+            <span class="chk-phase">${esc(x.tier)}</span>
+            <span class="chk-title">${esc(x.title)}</span>
+            <span class="chk-detail">${esc(x.detail)} ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="source-link" onclick="event.stopPropagation()">[${esc(ref.idTag)} ↗]</a>` : ""}</span>
+          </div>
+        </label>`;
+    })
+    .join("");
+
+  // Subtab C: 12 Assessment Tools + 8 Prognostic Factors
+  const tq = norm(TOOLS_FILTERS.q);
+  const tools = DATA.assessmentTools.filter((t) => {
+    if (TOOLS_FILTERS.role !== "all" && t.role !== TOOLS_FILTERS.role) return false;
+    if (tq) {
+      const hay = norm(`${t.name} ${t.fullName} ${t.roleLabel} ${t.age} ${t.clinicalUse} ${t.turkeyNote}`);
+      if (!hay.includes(tq)) return false;
+    }
+    return true;
+  });
+
+  $("tools-grid").innerHTML =
+    tools.length === 0
+      ? `<p class="muted">Eşleşen değerlendirme aracı bulunamadı.</p>`
+      : tools
+          .map((t) => {
+            const ref = REFS.get(t.refId);
+            const url = ref ? safeUrl(ref.url) : "";
+            const badgeCls =
+              t.role === "screening"
+                ? "badge-ndbi"
+                : t.role === "diagnostic"
+                ? "badge-behavioral"
+                : "badge-developmental";
+            return `
+              <article class="tool-card">
+                <div>
+                  <span class="badge ${badgeCls}">${esc(t.roleLabel)}</span>
+                  <h3>${esc(t.name)}</h3>
+                  <div class="tool-full">${esc(t.fullName)}</div>
+                  <div class="tool-meta-row">
+                    <span class="chip"><strong>Yaş:</strong> ${esc(t.age)}</span>
+                    <span class="chip"><strong>Süre:</strong> ${esc(t.duration)}</span>
+                  </div>
+                  <p class="rf-detail" style="margin-top:9px">${esc(t.clinicalUse)}</p>
+                  <p class="rf-detail" style="margin-top:6px"><strong>Türkiye notu:</strong> ${esc(t.turkeyNote)}</p>
+                </div>
+                <div class="rf-foot" style="margin-top:8px">
+                  <span>${esc(ref?.idTag || "")}</span>
+                  ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="source-link">Kaynak ↗</a>` : ""}
+                </div>
+              </article>
+            `;
+          })
+          .join("");
+
+  $("prog-grid").innerHTML = DATA.prognosticFactors
+    .map((p) => {
+      const ref = REFS.get(p.refId);
+      const url = ref ? safeUrl(ref.url) : "";
+      return `
+        <article class="prog-card ${p.modifiable ? "mod-yes" : "mod-no"}">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap">
+            <span class="badge ${p.modifiable ? "badge-ev-strong" : "badge-ev-emerging"}">${p.modifiable ? "Değiştirilebilir / Müdahale Alanı" : "Yakın İzlem Belirleyicisi"}</span>
+            <span class="muted" style="font-size:11.5px">${esc(p.impact)}</span>
+          </div>
+          <h3>${esc(p.title)}</h3>
+          <p class="rf-detail">${esc(p.detail)}</p>
+          <div class="rf-foot" style="margin-top:auto">
+            <span>${esc(ref?.idTag || "")}</span>
+            ${url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer" class="source-link">Literatür ↗</a>` : ""}
+          </div>
+        </article>
+      `;
+    })
+    .join("");
+
+  // Subtab D: 32 Verified References
+  const bq = norm(BIB_QUERY);
   const refs = DATA.references.filter((r) => {
-    if (!q) return true;
-    return norm(`${r.citation} ${r.idTag} ${r.type}`).includes(q);
+    if (!bq) return true;
+    return norm(`${r.citation} ${r.idTag} ${r.type}`).includes(bq);
   });
 
   $("bib-list").innerHTML = refs
@@ -907,12 +1362,235 @@ function renderPathwayAndBib() {
     .join("");
 }
 
+/* ==================== GLOBAL QUICK SEARCH (CTRL+K) COMMAND PALETTE ==================== */
+
+function buildCmdkIndex(query) {
+  const q = norm(query);
+  const hits = [];
+
+  for (const m of DATA.models) {
+    const hay = norm(`${m.name} ${m.fullName} ${m.summary} ${m.bestFor} ${m.corePrinciples.join(" ")} ${m.assessments.join(" ")}`);
+    if (!q || hay.includes(q)) {
+      hits.push({
+        type: "Model",
+        badgeCls: `badge-${m.spectrum}`,
+        title: m.name,
+        sub: `${m.ageLabel} · ${m.bestFor}`,
+        action: () => openModelModal(m.id, "clinician"),
+      });
+    }
+  }
+
+  for (const rf of DATA.redFlags) {
+    const hay = norm(`${rf.name} ${rf.aliases} ${rf.whyNot} ${rf.guideline}`);
+    if (q && hay.includes(q)) {
+      hits.push({
+        type: "Kırmızı Bayrak",
+        badgeCls: `badge-${rf.severity}`,
+        title: rf.name,
+        sub: `${rf.severityLabel} · ${rf.guideline}`,
+        action: () => {
+          RF_FILTERS = { sev: "all", q: rf.name };
+          $("rf-search").value = rf.name;
+          $("rf-severity-pills").querySelectorAll(".topic-pill").forEach((p) =>
+            p.classList.toggle("active", p.dataset.sev === "all")
+          );
+          switchTab("redflags");
+        },
+      });
+    }
+  }
+
+  for (const ph of DATA.pharmacotherapyGuide) {
+    const hay = norm(`${ph.domain} ${ph.agents} ${ph.clinicalRule}`);
+    if (q && hay.includes(q)) {
+      hits.push({
+        type: "İlaç Rehberi",
+        badgeCls: `badge-${ph.severity}`,
+        title: ph.domain,
+        sub: ph.agents,
+        action: () => {
+          switchTab("redflags");
+          setTimeout(() => $("pharm-guide-section")?.scrollIntoView({ behavior: "smooth" }), 80);
+        },
+      });
+    }
+  }
+
+  for (const t of DATA.assessmentTools) {
+    const hay = norm(`${t.name} ${t.fullName} ${t.roleLabel} ${t.age} ${t.clinicalUse}`);
+    if (!q || hay.includes(q)) {
+      hits.push({
+        type: "Ölçek",
+        badgeCls: "badge-ndbi",
+        title: t.name,
+        sub: `${t.roleLabel} · ${t.age} · ${t.duration}`,
+        action: () => {
+          TOOLS_FILTERS = { role: "all", q: t.name };
+          $("tools-search").value = t.name;
+          switchTab("pathway");
+          setPathwaySubtab("tools");
+        },
+      });
+    }
+  }
+
+  for (const c of DATA.cases) {
+    const hay = norm(`${c.title} ${c.age} ${c.vignette} ${c.rationale}`);
+    if (q && hay.includes(q)) {
+      hits.push({
+        type: "Vaka",
+        badgeCls: "badge-ev-moderate",
+        title: c.title,
+        sub: `Yaş: ${c.age}`,
+        action: () => {
+          CASES_CAT = "all";
+          $("cases-cat-pills").querySelectorAll(".topic-pill").forEach((p) =>
+            p.classList.toggle("active", p.dataset.cat === "all")
+          );
+          ACTIVE_CASE_ID = c.id;
+          switchTab("cases");
+        },
+      });
+    }
+  }
+
+  for (const r of DATA.references) {
+    const hay = norm(`${r.citation} ${r.idTag} ${r.type}`);
+    if (q && hay.includes(q)) {
+      hits.push({
+        type: "Kaynak",
+        badgeCls: "",
+        title: r.idTag,
+        sub: r.citation,
+        action: () => {
+          BIB_QUERY = r.idTag;
+          $("bib-search").value = r.idTag;
+          switchTab("pathway");
+          setPathwaySubtab("bib");
+        },
+      });
+    }
+  }
+
+  return hits.slice(0, 18);
+}
+
+function renderCmdkResults() {
+  const q = $("cmdk-input").value;
+  CMDK_HITS = buildCmdkIndex(q);
+  if (CMDK_INDEX >= CMDK_HITS.length) CMDK_INDEX = 0;
+
+  if (CMDK_HITS.length === 0) {
+    $("cmdk-results").innerHTML = `<p class="muted" style="padding:18px;text-align:center">Eşleşen sonuç bulunamadı. Başka bir terim deneyin (ör. ESDM, PECS, melatonin, M-CHAT, kök hücre).</p>`;
+    return;
+  }
+
+  $("cmdk-results").innerHTML = CMDK_HITS.map(
+    (h, idx) => `
+      <button type="button" class="cmdk-item ${idx === CMDK_INDEX ? "active" : ""}" data-cmdk-idx="${idx}">
+        <div style="min-width:0;flex:1">
+          <span class="cmdk-item-title">${esc(h.title)}</span>
+          <span class="cmdk-item-sub">${esc(h.sub.slice(0, 110))}${h.sub.length > 110 ? "…" : ""}</span>
+        </div>
+        <span class="badge ${esc(h.badgeCls)}">${esc(h.type)}</span>
+      </button>
+    `
+  ).join("");
+}
+
+function openCmdk() {
+  CMDK_OPEN = true;
+  CMDK_INDEX = 0;
+  $("cmdk-modal").classList.remove("hidden");
+  $("cmdk-input").value = "";
+  renderCmdkResults();
+  setTimeout(() => $("cmdk-input").focus(), 20);
+}
+
+function closeCmdk() {
+  CMDK_OPEN = false;
+  $("cmdk-modal").classList.add("hidden");
+}
+
+function executeCmdkHit(idx) {
+  const hit = CMDK_HITS[idx];
+  if (!hit) return;
+  closeCmdk();
+  hit.action();
+}
+
+/* ==================== DEEP LINKING (URL HASH) ==================== */
+
+function syncWizardControlsUI() {
+  ["wiz-age", "wiz-verbal", "wiz-access"].forEach((gid) => {
+    const k = gid.replace("wiz-", "");
+    $(gid).querySelectorAll(".wiz-pill").forEach((p) =>
+      p.classList.toggle("active", p.dataset.val === WIZARD[k])
+    );
+  });
+  $("wiz-goals").querySelectorAll(".wiz-pill").forEach((p) =>
+    p.classList.toggle("active", WIZARD.goals.has(p.dataset.val))
+  );
+  $("wiz-flags").querySelectorAll(".wiz-pill").forEach((p) =>
+    p.classList.toggle("active", WIZARD.flags.has(p.dataset.val))
+  );
+}
+
+function applyInitialHash() {
+  const raw = (window.location.hash || "").replace(/^#/, "");
+  if (!raw) {
+    switchTab("map", false);
+    return;
+  }
+  const [route, queryStr] = raw.split("?");
+  const params = new URLSearchParams(queryStr || "");
+
+  if (route.startsWith("model=")) {
+    const mid = route.split("=")[1];
+    switchTab("map", false);
+    if (MODELS.has(mid)) openModelModal(mid, "clinician");
+    return;
+  }
+
+  if (route === "wizard") {
+    if (params.get("age")) WIZARD.age = params.get("age");
+    if (params.get("verbal")) WIZARD.verbal = params.get("verbal");
+    if (params.get("access")) WIZARD.access = params.get("access");
+    if (params.has("goals")) {
+      WIZARD.goals = new Set(params.get("goals").split(",").filter(Boolean));
+    }
+    if (params.has("flags")) {
+      WIZARD.flags = new Set(params.get("flags").split(",").filter(Boolean));
+    }
+    syncWizardControlsUI();
+    switchTab("wizard", false);
+    return;
+  }
+
+  if (route === "compare") {
+    const ms = (params.get("m") || "").split(",").filter((id) => MODELS.has(id));
+    if (ms[0]) $("cmp-1").value = ms[0];
+    if (ms[1]) $("cmp-2").value = ms[1];
+    $("cmp-3").value = ms[2] || "";
+    switchTab("compare", false);
+    return;
+  }
+
+  if (["map", "cases", "redflags", "pathway"].includes(route)) {
+    switchTab(route, false);
+    return;
+  }
+
+  switchTab("map", false);
+}
+
 /* ==================== BOOTSTRAP ==================== */
 
 async function init() {
   applyTheme(STATE.theme);
   try {
-    const resp = await fetch("data/atlas-data.json?v=2.1");
+    const resp = await fetch("data/atlas-data.json?v=3.0");
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     DATA = await resp.json();
   } catch (err) {
@@ -927,11 +1605,12 @@ async function init() {
   initMapUI();
   initComparePickers();
   updateCasePill();
+  updateMedEvalCount();
   bindEvents();
 
   $("loading-shell").classList.add("hidden");
   renderMapAndCards();
-  switchTab("map");
+  applyInitialHash();
 }
 
 function bindEvents() {
@@ -945,10 +1624,12 @@ function bindEvents() {
   $("theme-toggle").addEventListener("click", () =>
     applyTheme(STATE.theme === "dark" ? "light" : "dark")
   );
+  $("cmdk-open").addEventListener("click", openCmdk);
+  $("btn-hero-cmdk").addEventListener("click", openCmdk);
   $("btn-hero-wizard").addEventListener("click", () => switchTab("wizard"));
   $("btn-hero-cases").addEventListener("click", () => switchTab("cases"));
 
-  // Map filters
+  // Map filters & sortable heatmap
   $("filter-age-band").addEventListener("change", (e) => {
     MAP_FILTERS.ageBand = e.target.value;
     renderMapAndCards();
@@ -961,9 +1642,24 @@ function bindEvents() {
     MAP_FILTERS.q = e.target.value;
     renderMapAndCards();
   });
+  $("btn-hm-reset-sort").addEventListener("click", () => {
+    HM_SORT = { key: null, dir: "desc" };
+    renderMapAndCards();
+  });
 
-  // Delegated open modal & quick compare
+  // Delegated clicks on timeline, heatmap, and model cards
   const onModelClick = (e) => {
+    const sortTh = e.target.closest("[data-hm-sort]");
+    if (sortTh) {
+      const k = sortTh.dataset.hmSort;
+      if (HM_SORT.key === k) {
+        HM_SORT.dir = HM_SORT.dir === "desc" ? "asc" : "desc";
+      } else {
+        HM_SORT = { key: k, dir: "desc" };
+      }
+      renderMapAndCards();
+      return;
+    }
     const cmpBtn = e.target.closest("[data-quick-compare]");
     if (cmpBtn) {
       $("cmp-1").value = cmpBtn.dataset.quickCompare;
@@ -1007,21 +1703,25 @@ function bindEvents() {
   bindMultiGroup("wiz-flags", "flags");
 
   $("btn-wizard-reset").addEventListener("click", () => {
-    WIZARD = { age: "18-36", verbal: "preverbal", goals: new Set(["joint", "language"]), access: "medium", flags: new Set() };
-    ["wiz-age", "wiz-verbal", "wiz-access"].forEach((gid) => {
-      const k = gid.replace("wiz-", "");
-      $(gid).querySelectorAll(".wiz-pill").forEach((p) => p.classList.toggle("active", p.dataset.val === WIZARD[k]));
-    });
-    $("wiz-goals").querySelectorAll(".wiz-pill").forEach((p) => p.classList.toggle("active", WIZARD.goals.has(p.dataset.val)));
-    $("wiz-flags").querySelectorAll(".wiz-pill").forEach((p) => p.classList.remove("active"));
+    WIZARD = {
+      age: "18-36",
+      verbal: "preverbal",
+      goals: new Set(["joint", "language"]),
+      access: "medium",
+      flags: new Set(),
+    };
+    syncWizardControlsUI();
     renderWizardResults();
     toast("Sihirbaz seçimleri varsayılana sıfırlandı.");
   });
+  $("btn-wizard-share").addEventListener("click", () =>
+    copyText(getWizardShareUrl(), "Bu profil için paylaşılabilir plan linki kopyalandı.")
+  );
   $("btn-wizard-print").addEventListener("click", () => window.print());
 
-  // Compare pickers & presets
+  // Compare pickers, presets, share & print
   for (const id of ["cmp-1", "cmp-2", "cmp-3"]) {
-    $(id).addEventListener("change", renderCompareTable);
+    $(id).addEventListener("change", renderCompareView);
   }
   document.querySelectorAll("[data-preset]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -1029,11 +1729,26 @@ function bindEvents() {
       $("cmp-1").value = a || "";
       $("cmp-2").value = b || "";
       $("cmp-3").value = c || "";
-      renderCompareTable();
+      renderCompareView();
     });
   });
+  $("btn-compare-share").addEventListener("click", () => {
+    const ids = [$("cmp-1").value, $("cmp-2").value, $("cmp-3").value].filter(Boolean);
+    const url = `${window.location.origin}${window.location.pathname}#compare?m=${ids.join(",")}`;
+    copyText(url, "Karşılaştırma bağlantısı panoya kopyalandı.");
+  });
+  $("btn-compare-print").addEventListener("click", () => window.print());
 
-  // Cases sidebar & reset
+  // Cases sidebar, category filter & reset
+  $("cases-cat-pills").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-cat]");
+    if (!btn) return;
+    CASES_CAT = btn.dataset.cat;
+    $("cases-cat-pills").querySelectorAll(".topic-pill").forEach((p) =>
+      p.classList.toggle("active", p.dataset.cat === CASES_CAT)
+    );
+    renderCasesView();
+  });
   $("cases-sidebar").addEventListener("click", (e) => {
     const item = e.target.closest("[data-case-id]");
     if (item) {
@@ -1048,7 +1763,7 @@ function bindEvents() {
     toast("Vaka yanıtları sıfırlandı.");
   });
 
-  // Red flags filters
+  // Red flags filters, copy script & jump to pharmacotherapy
   $("rf-severity-pills").addEventListener("click", (e) => {
     const btn = e.target.closest("[data-sev]");
     if (!btn) return;
@@ -1056,38 +1771,91 @@ function bindEvents() {
     $("rf-severity-pills").querySelectorAll(".topic-pill").forEach((p) =>
       p.classList.toggle("active", p.dataset.sev === RF_FILTERS.sev)
     );
-    renderRedFlags();
+    renderRedFlagsAndPharm();
   });
   $("rf-search").addEventListener("input", (e) => {
     RF_FILTERS.q = e.target.value;
-    renderRedFlags();
+    renderRedFlagsAndPharm();
+  });
+  $("redflags-grid").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-copy-rf]");
+    if (!btn) return;
+    const rf = DATA.redFlags.find((x) => x.id === btn.dataset.copyRf);
+    if (rf) copyText(`${rf.name} — Aile Yanıtı:\n“${rf.parentScript}”`, "Poliklinik yanıtı panoya kopyalandı.");
+  });
+  $("btn-jump-pharm").addEventListener("click", () => {
+    $("pharm-guide-section")?.scrollIntoView({ behavior: "smooth" });
   });
 
-  // Pathway checklists & print
+  // Tab 6 Subtabs & interactive checklists
+  $("pathway-subtabs").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-sub]");
+    if (btn) setPathwaySubtab(btn.dataset.sub);
+  });
   $("d90-list").addEventListener("change", (e) => {
     const cb = e.target.closest("[data-d90-id]");
     if (!cb) return;
     STATE.d90Done[cb.dataset.d90Id] = cb.checked;
     saveState();
-    renderPathwayAndBib();
+    renderPathwayHub();
   });
-  $("btn-copy-7q").addEventListener("click", async () => {
-    const txt = "Özel Eğitim / Rehabilitasyon Merkezine Sorulacak 7 Altın Soru\n\n" +
+  $("medeval-list").addEventListener("change", (e) => {
+    const cb = e.target.closest("[data-med-id]");
+    if (!cb) return;
+    STATE.medEvalDone[cb.dataset.medId] = cb.checked;
+    saveState();
+    renderPathwayHub();
+  });
+  $("btn-reset-medeval").addEventListener("click", () => {
+    STATE.medEvalDone = {};
+    saveState();
+    renderPathwayHub();
+    toast("Tıbbi değerlendirme kontrol listesi sıfırlandı.");
+  });
+  $("btn-copy-medeval").addEventListener("click", () => {
+    const txt =
+      "OSB Multidisipliner Tıbbi ve Gelişimsel Değerlendirme Kontrol Listesi (AACAP/AAP/NICE)\n\n" +
+      DATA.medicalEvalChecklist
+        .map((x) => `${STATE.medEvalDone[x.id] ? "[x]" : "[ ]"} [${x.tier}] ${x.title}\n    ${x.detail}`)
+        .join("\n\n");
+    copyText(txt, "Tıbbi değerlendirme kontrol listesi panoya kopyalandı.");
+  });
+  $("btn-copy-7q").addEventListener("click", () => {
+    const txt =
+      "Özel Eğitim / Rehabilitasyon Merkezine Sorulacak 7 Altın Soru\n\n" +
       DATA.qualityQuestions.map((q) => `${q.num}. ${q.q}\n   (${q.why})`).join("\n\n");
-    try {
-      await navigator.clipboard.writeText(txt);
-      toast("7 altın kalite sorusu panoya kopyalandı.");
-    } catch {
-      toast("Kopyalama desteklenmiyor.");
-    }
+    copyText(txt, "7 altın kalite sorusu panoya kopyalandı.");
   });
   $("btn-print-handout").addEventListener("click", () => window.print());
-  $("bib-search").addEventListener("input", (e) => {
-    BIB_QUERY = e.target.value;
-    renderPathwayAndBib();
+
+  // Assessment Tools filter
+  $("tools-role-pills").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-role]");
+    if (!btn) return;
+    TOOLS_FILTERS.role = btn.dataset.role;
+    $("tools-role-pills").querySelectorAll(".topic-pill").forEach((p) =>
+      p.classList.toggle("active", p.dataset.role === TOOLS_FILTERS.role)
+    );
+    renderPathwayHub();
+  });
+  $("tools-search").addEventListener("input", (e) => {
+    TOOLS_FILTERS.q = e.target.value;
+    renderPathwayHub();
   });
 
-  // Modal controls
+  // Bibliography search & copy all
+  $("bib-search").addEventListener("input", (e) => {
+    BIB_QUERY = e.target.value;
+    renderPathwayHub();
+  });
+  $("btn-copy-bib").addEventListener("click", () => {
+    const txt = DATA.references
+      .map((r, i) => `${i + 1}. ${r.citation} [${r.idTag}] — ${r.url}`)
+      .join("\n");
+    copyText(txt, `${DATA.references.length} doğrulanmış kaynak panoya kopyalandı.`);
+  });
+
+  // Model modal controls
   document.querySelectorAll(".modal-tab").forEach((b) =>
     b.addEventListener("click", () => setModalTab(b.dataset.mtab))
   );
@@ -1101,8 +1869,59 @@ function bindEvents() {
     closeModelModal();
     switchTab("compare");
   });
+  $("modal-copy-link").addEventListener("click", () => {
+    if (!MODAL_MODEL_ID) return;
+    const url = `${window.location.origin}${window.location.pathname}#model=${MODAL_MODEL_ID}`;
+    copyText(url, "Model bağlantısı panoya kopyalandı.");
+  });
+
+  // Command palette (Ctrl+K) controls
+  $("cmdk-close").addEventListener("click", closeCmdk);
+  $("cmdk-modal").addEventListener("click", (e) => {
+    if (e.target === $("cmdk-modal")) closeCmdk();
+  });
+  $("cmdk-input").addEventListener("input", () => {
+    CMDK_INDEX = 0;
+    renderCmdkResults();
+  });
+  $("cmdk-results").addEventListener("click", (e) => {
+    const item = e.target.closest("[data-cmdk-idx]");
+    if (item) executeCmdkHit(Number(item.dataset.cmdkIdx));
+  });
+
+  // Global keyboard shortcuts
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && MODAL_MODEL_ID) closeModelModal();
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      if (CMDK_OPEN) closeCmdk();
+      else openCmdk();
+      return;
+    }
+    if (CMDK_OPEN) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeCmdk();
+      } else if (e.key === "ArrowDown") {
+        e.preventDefault();
+        if (CMDK_HITS.length) {
+          CMDK_INDEX = (CMDK_INDEX + 1) % CMDK_HITS.length;
+          renderCmdkResults();
+        }
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        if (CMDK_HITS.length) {
+          CMDK_INDEX = (CMDK_INDEX - 1 + CMDK_HITS.length) % CMDK_HITS.length;
+          renderCmdkResults();
+        }
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        executeCmdkHit(CMDK_INDEX);
+      }
+      return;
+    }
+    if (e.key === "Escape" && MODAL_MODEL_ID) {
+      closeModelModal();
+    }
   });
 }
 

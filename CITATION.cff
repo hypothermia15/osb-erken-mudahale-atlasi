@@ -6,10 +6,10 @@ authors:
   - family-names: "Usta"
     given-names: "Miraç Barış"
     affiliation: "Ondokuz Mayıs Üniversitesi Tıp Fakültesi, Çocuk ve Ergen Ruh Sağlığı ve Hastalıkları Anabilim Dalı"
-version: "1.0.0"
+version: "3.0.0"
 date-released: "2026-12-04"
 repository-code: "https://github.com/hypothermia15/osb-erken-mudahale-atlasi"
-url: "https://miracbarisusta.com"
+url: "https://hypothermia15.github.io/osb-erken-mudahale-atlasi/"
 license: "MIT"
 keywords:
   - "autism spectrum disorder"

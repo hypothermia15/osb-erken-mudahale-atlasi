@@ -1,11 +1,13 @@
 {
   "meta": {
     "title": "OSB Erken Müdahale Atlası",
-    "version": "2.0.0",
+    "version": "3.0.0",
     "updated": "2026-12-04",
     "modelCount": 13,
     "redFlagCount": 17,
-    "caseCount": 10
+    "caseCount": 12,
+    "toolCount": 12,
+    "refCount": 32
   },
   "spectrums": [
     {
@@ -104,7 +106,8 @@
       "parentPitch": {
         "what": "Çocuğunuzun zorlandığı becerileri küçük, anlaşılır parçalara bölerek ve her başarılı adımı ödüllendirerek sistematik biçimde öğreten yapılandırılmış bir eğitim yaklaşımıdır.",
         "homeRole": "Eğitim yalnızca masa başında kalmaz; uzmanın çalıştığı göz teması, istek bildirme veya komut alma gibi becerileri gün içinde evde oyun ve rutinlere taşımanız gerekir.",
-        "expectation": "Düzenli takip ve veri kaydıyla birkaç ay içinde temel taklit, yönerge alma ve iletişim becerilerinde adım adım ilerleme beklenir; önemli olan yalnızca saat sayısı değil, uygulamanın kalitesi ve çocuğun mutluluğudur."
+        "expectation": "Düzenli takip ve veri kaydıyla birkaç ay içinde temel taklit, yönerge alma ve iletişim becerilerinde adım adım ilerleme beklenir; önemli olan yalnızca saat sayısı değil, uygulamanın kalitesi ve çocuğun mutluluğudur.",
+        "homeExample": "Atıştırmalık saatinde sevdiği krakeri tek tek tutun; çocuğun göz teması kurmasını veya 'ver' / işaretleme tepkisini bekleyip anında coşkuyla ödüllendirin, her gün 5 denemeyle başlayın."
       },
       "refIds": [
         "volkmar2014",
@@ -140,7 +143,8 @@
         "flags": [
           "tantrums"
         ]
-      }
+      },
+      "ageShort": "18 ay–6 yaş"
     },
     {
       "id": "star",
@@ -189,7 +193,8 @@
       "parentPitch": {
         "what": "Masa başı öğretim, oyun içinde doğal öğretim ve giyinme/yemek gibi günlük rutinleri aynı müfredatta birleştiren yapılandırılmış bir okul programıdır.",
         "homeRole": "Okulda çalışılan günlük yaşam ve iletişim hedeflerini evde aynı ipuçlarıyla desteklemek öğrenmeyi hızlandırır.",
-        "expectation": "Programın başarısı öğretmenin ve ekibin yöntemi tutarlı biçimde uygulamasına bağlıdır; okul-aile iletişimi ne kadar sıkıysa kazanım o kadar belirgin olur."
+        "expectation": "Programın başarısı öğretmenin ve ekibin yöntemi tutarlı biçimde uygulamasına bağlıdır; okul-aile iletişimi ne kadar sıkıysa kazanım o kadar belirgin olur.",
+        "homeExample": "Sabah giyinme rutinini 4 küçük basamağa (çorap → pantolon → tişört → ayakkabı) bölün; her tamamlanan basamakta somut övgü verin ve ipucunu günler içinde yavaşça azaltın."
       },
       "refIds": [
         "mandell2013",
@@ -223,7 +228,8 @@
           "high"
         ],
         "flags": []
-      }
+      },
+      "ageShort": "2–8 yaş"
     },
     {
       "id": "teacch",
@@ -275,7 +281,8 @@
       "parentPitch": {
         "what": "Otizmli çocukların güçlü olduğu görsel algıyı kullanarak evi ve günü resimli çizelgelerle öngörülebilir hale getiren, böylece çocuğun kaygısını azaltıp bağımsızlığını artıran bir yöntemdir.",
         "homeRole": "Evde basit bir sabah/akşam görsel akış panosu ve 'önce–sonra' kartları kullanmak geçiş krizlerini şaşırtıcı derecede azaltabilir.",
-        "expectation": "İlk haftalardan itibaren geçişlerdeki direnç ve huzursuzluk azalabilir; iletişim ve oyun için diğer etkileşim temelli çalışmalarla birlikte yürütülmesi en iyi sonucu verir."
+        "expectation": "İlk haftalardan itibaren geçişlerdeki direnç ve huzursuzluk azalabilir; iletişim ve oyun için diğer etkileşim temelli çalışmalarla birlikte yürütülmesi en iyi sonucu verir.",
+        "homeExample": "Buzdolabına 3 kartlık basit bir 'Önce – Sonra' çizelgesi asın (ör. Önce diş fırçala → Sonra sevdiği hikâye/oyun); geçişten 2 dakika önce görsel zamanlayıcı gösterin."
       },
       "refIds": [
         "fuentes2021",
@@ -313,7 +320,8 @@
           "sensory",
           "tantrums"
         ]
-      }
+      },
+      "ageShort": "2 yaş–yaşam boyu"
     },
     {
       "id": "pecs",
@@ -361,7 +369,8 @@
       "parentPitch": {
         "what": "Henüz kelimelerle kendini ifade edemeyen çocuğa, resim kartları veya tablet aracılığıyla istek ve duygularını karşı tarafa iletme yolu kazandıran bir iletişim köprüsüdür.",
         "homeRole": "En önemli kural: Kartlar konuşmayı engellemez, tam tersine iletişim kurmanın tadını alan çocukta konuşma motivasyonunu artırır. Kartları evde ulaşılabilir tutmanız yeterlidir.",
-        "expectation": "Çoğu çocuk ilk haftalarda temel isteklerini kartla göstermeyi öğrenir; bu da kendini anlatamamaktan kaynaklanan ağlama ve öfke nöbetlerini hızla hafifletir."
+        "expectation": "Çoğu çocuk ilk haftalarda temel isteklerini kartla göstermeyi öğrenir; bu da kendini anlatamamaktan kaynaklanan ağlama ve öfke nöbetlerini hızla hafifletir.",
+        "homeExample": "En sevdiği 2 oyuncağın veya yiyeceğin fotoğrafını çıkarın; çocuk kartı elinize uzattığı anda nesneyi hemen verip adını netçe söyleyin ('Araba!'), konuşmasını zorlamayın."
       },
       "refIds": [
         "fuentes2021",
@@ -396,7 +405,8 @@
         "flags": [
           "tantrums"
         ]
-      }
+      },
+      "ageShort": "18 ay–8+ yaş"
     },
     {
       "id": "esdm",
@@ -447,7 +457,8 @@
       "parentPitch": {
         "what": "1–5 yaş arası çocuklar için geliştirilmiş, masa başı ezber yerine çocuğun sevdiği oyunlar ve günlük ev rutinleri içinde konuşma, taklit ve etkileşimi öğreten bilimsel bir modeldir.",
         "homeRole": "Giyinme, banyo veya oyuncakla oynama gibi sıradan anlarda çocuğun ilgisine katılıp küçük iletişim fırsatları yaratmak temel parçadır.",
-        "expectation": "Her 12 haftada bir hedefler güncellenir; özellikle göz teması, taklit, jestler ve dil gelişiminde kademeli ve doğal bir ilerleme amaçlanır."
+        "expectation": "Her 12 haftada bir hedefler güncellenir; özellikle göz teması, taklit, jestler ve dil gelişiminde kademeli ve doğal bir ilerleme amaçlanır.",
+        "homeExample": "Baloncuk üfleme oyununda 3 kez üfledikten sonra kapağı kapatıp 5 saniye gülümseyerek bekleyin; çocuk size baktığında veya ses çıkardığında anında 'Aç!' deyip tekrar üfleyin."
       },
       "refIds": [
         "sandbank2023",
@@ -482,7 +493,8 @@
           "high"
         ],
         "flags": []
-      }
+      },
+      "ageShort": "12–60 ay"
     },
     {
       "id": "jasper",
@@ -533,7 +545,8 @@
       "parentPitch": {
         "what": "Konuşmanın en temel yapı taşı olan 'birlikte aynı şeye bakıp keyif alma' (ortak dikkat) ve oyun kurma becerisini doğrudan geliştiren, oyun odaklı ve kısa süreli bir yaklaşımdır.",
         "homeRole": "Oyuncakları çocuğun elinden almak ya da sürekli soru sormak yerine, çocuğun seçtiği oyuncakla sırayla oynayıp oyunu bir küçük adım genişletmeye odaklanırsınız.",
-        "expectation": "2–3 ay gibi görece kısa bir sürede çocuğun sizinle ortak oyunda kalma süresinde, işaret etmesinde ve iletişim girişimlerinde gözle görülür artış hedeflenir."
+        "expectation": "2–3 ay gibi görece kısa bir sürede çocuğun sizinle ortak oyunda kalma süresinde, işaret etmesinde ve iletişim girişimlerinde gözle görülür artış hedeflenir.",
+        "homeExample": "Çocuğun sevdiği legolarla yere oturun, onun yaptığını aynalayın ve her 2–3 hamlede bir küçük yeni adım ekleyin (ör. arabayı garaja sürmek); birlikte güldüğünüz anları uzatın."
       },
       "refIds": [
         "sandbank2023",
@@ -567,7 +580,8 @@
           "high"
         ],
         "flags": []
-      }
+      },
+      "ageShort": "12 ay–7 yaş"
     },
     {
       "id": "prt",
@@ -618,7 +632,8 @@
       "parentPitch": {
         "what": "Çocuğun sevdiği oyuncak ve etkinlikleri fırsat bilerek 'istek bildirme, soru sorma ve sohbet başlatma' gibi kilidi açan temel becerilere odaklanan doğal bir öğretim tekniğidir.",
         "homeRole": "Çocuk bir şey istediğinde hemen vermek yerine 3–5 saniye bekleyip jest, ses veya kelime denemesini doğal olarak ödüllendirmek (örneğin 'aç' deyince kutuyu açmak) ana tekniktir.",
-        "expectation": "Çocuğun iletişim için çaba gösterme isteği genellikle erken haftalarda artar; öğrenilen beceriler günlük hayata çok daha hızlı taşınır."
+        "expectation": "Çocuğun iletişim için çaba gösterme isteği genellikle erken haftalarda artar; öğrenilen beceriler günlük hayata çok daha hızlı taşınır.",
+        "homeExample": "Salıncakta iterken 3. itişte durun ve çocuğun sevdiği aktiviteyi devam ettirmek için girişimde bulunmasını ('it', işaret, göz teması) doğal ödül olarak kullanın."
       },
       "refIds": [
         "sandbank2023",
@@ -653,7 +668,8 @@
           "high"
         ],
         "flags": []
-      }
+      },
+      "ageShort": "2–8+ yaş"
     },
     {
       "id": "leap",
@@ -703,7 +719,8 @@
       "parentPitch": {
         "what": "Çocuğunuzun tipik gelişen yaşıtlarıyla aynı anaokulunda, ancak akranların ve öğretmenin sosyal oyun konusunda özel olarak desteklendiği sistemli bir kaynaştırma modelidir.",
         "homeRole": "Anaokulu öğretmeniyle ortak hedefler belirlemek ve park/oyun buluşmalarında 1–2 uyumlu akranla kısa, yapılandırılmış oyun ortamları kurmak bu yaklaşımı güçlendirir.",
-        "expectation": "Desteksiz kalabalık bir sınıftan farklı olarak, akran desteğiyle çocuğun oyun kurma, sıra bekleme ve sosyal taklit becerilerinde belirgin ilerleme hedeflenir."
+        "expectation": "Desteksiz kalabalık bir sınıftan farklı olarak, akran desteğiyle çocuğun oyun kurma, sıra bekleme ve sosyal taklit becerilerinde belirgin ilerleme hedeflenir.",
+        "homeExample": "Parkta veya kuzenle oyunda ortak sıra alma gerektiren tek bir oyuncak (ör. kaydıraktan top yuvarlama) seçin; diğer çocuğa kısa model olarak 2–3 dakikalık ortak paylaşım kurun."
       },
       "refIds": [
         "strain2011",
@@ -736,7 +753,8 @@
           "high"
         ],
         "flags": []
-      }
+      },
+      "ageShort": "3–6 yaş"
     },
     {
       "id": "cts",
@@ -783,7 +801,8 @@
       "parentPitch": {
         "what": "2–3 yaş grubunda tek bir kalıba bağlı kalmadan oyun, görsel kartlar, yapılandırılmış eğitim ve akran etkileşimini çocuğun ihtiyacına göre harmanlayan bütüncül bir erken kreş modelidir.",
         "homeRole": "Merkezdeki eğitimin yaklaşık üçte biri evde ebeveyn uygulamasıyla desteklenir.",
-        "expectation": "Çekirdek otizm özelliklerini tamamen ortadan kaldırmayı değil, çocuğun iletişimini ve anaokuluna/örgün eğitime hazır oluşunu güçlendirmeyi hedefler."
+        "expectation": "Çekirdek otizm özelliklerini tamamen ortadan kaldırmayı değil, çocuğun iletişimini ve anaokuluna/örgün eğitime hazır oluşunu güçlendirmeyi hedefler.",
+        "homeExample": "Kısa bir şarkılı daire rutini ('Elleri çırp', 'Zıpla') kurun; çocuğun küçük grup veya kardeş eşliğinde 3–5 dakika taklit ve sıra alma pratiği yapmasını destekleyin."
       },
       "refIds": [
         "stahmer2004",
@@ -815,7 +834,8 @@
           "high"
         ],
         "flags": []
-      }
+      },
+      "ageShort": "18–36 ay"
     },
     {
       "id": "floortime",
@@ -867,7 +887,8 @@
       "parentPitch": {
         "what": "Çocuğu masaya oturtmak yerine onun yanına yere inerek, ilgilendiği oyun üzerinden karşılıklı bakışma, gülümseme, jest ve hayal gücü 'iletişim çemberleri' kurmayı öğreten ilişki temelli bir yöntemdir.",
         "homeRole": "Günde birkaç kez 20 dakikalık ekransız oyun dilimlerinde çocuğunuzun liderliğini izleyip oyununa nazikçe dahil olmanız ve etkileşimi sürdürmeniz hedeflenir.",
-        "expectation": "İlk kazanımlar genellikle çocuğun size yönelmesi, oyun sırasında göz teması kurması ve duygusal paylaşımın artması şeklinde görülür."
+        "expectation": "İlk kazanımlar genellikle çocuğun size yönelmesi, oyun sırasında göz teması kurması ve duygusal paylaşımın artması şeklinde görülür.",
+        "homeExample": "Günde 15 dakika telefonsuz yere inin; çocuğun dizdiği arabalardan birini oyunbaz biçimde önüne koyarak ('Bip bip, yol kapandı!') merak uyandırın ve karşılıklı iletişim halkası açın."
       },
       "refIds": [
         "sandbank2023",
@@ -904,7 +925,8 @@
           "sensory",
           "burnout"
         ]
-      }
+      },
+      "ageShort": "12 ay–6 yaş"
     },
     {
       "id": "etecom",
@@ -953,7 +975,8 @@
       "parentPitch": {
         "what": "Çocuğu doğrudan terapist odasında eğitmek yerine, sizin çocuğunuzla her gün kurduğunuz oyun ve iletişim biçimini güçlendirerek gelişimi 7/24 destekleyen Türkçe uyarlamalı bir ebeveyn programıdır.",
         "homeRole": "Haftalık oturumlarda öğrendiğiniz 1–2 basit etkileşim stratejisini (örneğin çocuğun temposuna uymak, sırayla ses/hareket taklidi yapmak) evde gün içine yayarsınız.",
-        "expectation": "Yaklaşık 6 aylık süreçte hem sizin çocuğunuzla iletişim kurma özgüveniniz hem de çocuğunuzun ortak dikkat, oyun ve iletişim girişimleri artar."
+        "expectation": "Yaklaşık 6 aylık süreçte hem sizin çocuğunuzla iletişim kurma özgüveniniz hem de çocuğunuzun ortak dikkat, oyun ve iletişim girişimleri artar.",
+        "homeExample": "Çocuğun yaptığı hareketi veya çıkardığı sesi aynen taklit edin, yüzünüzü onun göz hizasına indirin ve yönerge yağdırmak yerine onun başlattığı etkileşim turunu sıcak biçimde sürdürün."
       },
       "refIds": [
         "karaaslan2013",
@@ -990,7 +1013,8 @@
           "burnout",
           "sensory"
         ]
-      }
+      },
+      "ageShort": "0–6 yaş"
     },
     {
       "id": "pact",
@@ -1036,7 +1060,8 @@
       "parentPitch": {
         "what": "Çocuğunuzla evde oynadığınız kısa bir videoyu uzmanla birlikte izleyip, çocuğunuzun fark etmesi zor küçük iletişim sinyallerini nasıl yakalayacağınızı öğrendiğiniz bilimsel bir ebeveyn koçluğudur.",
         "homeRole": "Günde 20–30 dakikalık sakin bir oyun saatinde öğrendiğiniz senkronize iletişim adımlarını uygularsınız; terapistin saatlerce çocuğa eşlik etmesine gerek kalmaz.",
-        "expectation": "Uluslararası en uzun süreli takip çalışmalarında (Lancet) bu yaklaşımın çocuğun iletişim başlatma becerisinde yıllarca süren kalıcı fayda sağladığı gösterilmiştir."
+        "expectation": "Uluslararası en uzun süreli takip çalışmalarında (Lancet) bu yaklaşımın çocuğun iletişim başlatma becerisinde yıllarca süren kalıcı fayda sağladığı gösterilmiştir.",
+        "homeExample": "Haftada bir 3 dakikalık oyun videonuzu izleyin: çocuğun size baktığı veya minik bir iletişim girişimi yaptığı ama hızla geçtiğiniz 1 anı fark edin ve ertesi gün orada 5 saniye daha bekleyin."
       },
       "refIds": [
         "pickles2016",
@@ -1074,7 +1099,8 @@
         "flags": [
           "burnout"
         ]
-      }
+      },
+      "ageShort": "2–6 yaş"
     },
     {
       "id": "hanen",
@@ -1123,7 +1149,8 @@
       "parentPitch": {
         "what": "Yeni tanı almış küçük çocukların anne-babalarına, günlük yemek, banyo ve oyun rutinlerini çocuğun iletişim ve konuşma fırsatına dönüştürmeyi öğreten pratik bir grup programıdır.",
         "homeRole": "Sürekli soru sormak ya da komut vermek yerine 'Gözlemle–Bekle–Dinle' kuralıyla çocuğun başlattığı küçük işaretleri yakalayıp karşılık verirsiniz.",
-        "expectation": "12 haftalık programda özellikle diğer ailelerle dayanışma güçlenir ve evde çocukla iletişim kurma stresi belirgin azalır; uzun dönem için diğer eğitsel desteklerle birleştirilir."
+        "expectation": "12 haftalık programda özellikle diğer ailelerle dayanışma güçlenir ve evde çocukla iletişim kurma stresi belirgin azalır; uzun dönem için diğer eğitsel desteklerle birleştirilir.",
+        "homeExample": "OWL kuralını uygulayın — İzle (Observe), Bekle (Wait), Dinle (Listen): soru sormak yerine çocuğun ilgilendiği şeye tek net kelimeyle yorum yapın ('Büyük top zıpladı!')."
       },
       "refIds": [
         "carter2011",
@@ -1158,7 +1185,8 @@
         "flags": [
           "burnout"
         ]
-      }
+      },
+      "ageShort": "12 ay–5 yaş"
     }
   ],
   "redFlags": [
@@ -1397,7 +1425,8 @@
         }
       ],
       "rationale": "12–24 ay penceresinde kesin tanının olgunlaşmasını beklemek en kritik nöroplastisite fırsatını kaçırmak demektir. Sandbank ve ark. (2023 BMJ) ve NICE CG170, özellikle 2 yaş altında ebeveyn aracılı NDBI (ESDM/JASPER) veya ETEÇOM gibi ilişki temelli müdahalelerle ortak dikkat ve oyun katılımının hemen desteklenmesini önerir. Türkiye'de ETEÇOM ve P-ESDM ilkeleri düşük maliyetle anında başlatılabilir.",
-      "parentScript": "Kesin etiket için aylarca beklemeyeceğiz. Bugünden itibaren günde 20–30 dakikalık ekransız oyun dilimlerinde çocuğunuzun baktığı şeye katılıp ortak dikkat kurmaya başlayacağız; aynı anda resmi eğitim sürecini de paralel yürüteceğiz."
+      "parentScript": "Kesin etiket için aylarca beklemeyeceğiz. Bugünden itibaren günde 20–30 dakikalık ekransız oyun dilimlerinde çocuğunuzun baktığı şeye katılıp ortak dikkat kurmaya başlayacağız; aynı anda resmi eğitim sürecini de paralel yürüteceğiz.",
+      "category": "0-3"
     },
     {
       "id": "case-2",
@@ -1428,7 +1457,8 @@
         }
       ],
       "rationale": "ESCAP (2021) ve AAP (Hyman 2020) kılavuzları minimal sözel çocuklarda PECS ve ADİ/AAC'nin gecikmeden başlanmasını önerir. İletişim krizlerinin çoğu anlaşılamamaktan doğar; görsel iletişim sistemi konuşmayı köreltmez, aksine iletişim motivasyonunu ve pek çok çocukta sözel çıktıyı destekler. JASPER/PRT ile birleştirilmesi spontan iletişimi güçlendirir.",
-      "parentScript": "Resim kartları konuşmanın yerine geçmez, konuşmaya giden merdivenin ilk basamağıdır. Çocuğunuz kendini anlatabildiğinde hem öfke nöbetleri azalacak hem de ses ve kelime deneme isteği artacaktır."
+      "parentScript": "Resim kartları konuşmanın yerine geçmez, konuşmaya giden merdivenin ilk basamağıdır. Çocuğunuz kendini anlatabildiğinde hem öfke nöbetleri azalacak hem de ses ve kelime deneme isteği artacaktır.",
+      "category": "0-3"
     },
     {
       "id": "case-3",
@@ -1459,7 +1489,8 @@
         }
       ],
       "rationale": "TEACCH'in temel gücü öngörülebilirlik ve görsel yapılandırmadır (Boyd 2014; NICE CG170). Belirsizlik ve ani geçişler otizmli çocukta yoğun kaygı yaratır; resimli zaman çizelgesi, görsel zamanlayıcı ve net çalışma/oyun sınırları sınıf içinde hızlı ve ilaçsız iyileşme sağlar.",
-      "parentScript": "Bu tepki 'inatçılık' değil, sıradaki adımın belirsizliğinden doğan bir kaygıdır. Sınıfta ve evde resimli bir gün akışı ve 2 dakika önceden görsel geçiş uyarısı kullandığımızda geçişler çok daha sakinleşir."
+      "parentScript": "Bu tepki 'inatçılık' değil, sıradaki adımın belirsizliğinden doğan bir kaygıdır. Sınıfta ve evde resimli bir gün akışı ve 2 dakika önceden görsel geçiş uyarısı kullandığımızda geçişler çok daha sakinleşir.",
+      "category": "3-6"
     },
     {
       "id": "case-4",
@@ -1490,7 +1521,8 @@
         }
       ],
       "rationale": "Strain & Bovey (2011) ve NICE CG170, sözel becerisi iyi okul öncesi/okul çağı çocuklarda akran aracılı yapılandırılmış kaynaştırmanın (LEAP modeli) sosyal iletişim ve oyun kazanımında çok etkili olduğunu gösterir. Çocuğun tren ilgisini yasaklamak yerine 1–2 uyumlu akranla ortak tren oyunu kurmak PRT/LEAP ilkeleriyle uyumludur.",
-      "parentScript": "Çocuğunuzu akranlarının yanına sadece fiziksel olarak koymak yetmez; öğretmenin 1–2 uyumlu arkadaşla tren oyunu üzerinden sıra alma ve paylaşma köprüsü kurması sosyal becerileri doğal yoldan açar."
+      "parentScript": "Çocuğunuzu akranlarının yanına sadece fiziksel olarak koymak yetmez; öğretmenin 1–2 uyumlu arkadaşla tren oyunu üzerinden sıra alma ve paylaşma köprüsü kurması sosyal becerileri doğal yoldan açar.",
+      "category": "3-6"
     },
     {
       "id": "case-5",
@@ -1521,7 +1553,8 @@
         }
       ],
       "rationale": "Yargılayıcı tutum aileyi hekimden uzaklaştırıp denetimsiz merkezlere iter; 'zararsızdır' demek ise hem yanlış (HBOT ve kök hücre tıbbi risk taşır) hem etik dışıdır. Empatik doğrulama + net kanıt bilgisi (ESCAP 2021; NICE CG170) + somut kanıtlı eylem planı aile ittifakını korur.",
-      "parentScript": "Çocuğunuz için her yolu denemek istemenizi çok iyi anlıyorum; bu sizin harika bir ebeveyn olduğunuzu gösterir. Ancak kök hücre ve basınçlı oksijen bilimsel çalışmalarda otizmde fayda göstermedi ve tıbbi risk taşıyor. Evinizi ve enerjinizi kanıtı olmayan bir vaade değil, çocuğunuzun her gün gelişimini destekleyecek gerçek eğitime ayıralım."
+      "parentScript": "Çocuğunuz için her yolu denemek istemenizi çok iyi anlıyorum; bu sizin harika bir ebeveyn olduğunuzu gösterir. Ancak kök hücre ve basınçlı oksijen bilimsel çalışmalarda otizmde fayda göstermedi ve tıbbi risk taşıyor. Evinizi ve enerjinizi kanıtı olmayan bir vaade değil, çocuğunuzun her gün gelişimini destekleyecek gerçek eğitime ayıralım.",
+      "category": "family"
     },
     {
       "id": "case-6",
@@ -1552,7 +1585,8 @@
         }
       ],
       "rationale": "PACT (Pickles ve ark., 2016 Lancet) düşük terapist yoğunluğuyla (yılda ~18 kısa video geri bildirim seansı) 6 yıl sonrasına uzanan kalıcı iletişim kazanımı göstermiştir. ETEÇOM ve Türkiye'deki SHM Bireysel Sosyal Hizmet Danışmanlığı + yerel RAM eşleştirmesi uzak ilçelerdeki ailelerin yalnız kalmasını önler.",
-      "parentScript": "Her gün il merkezine gelmeniz şart değil. Evde çekeceğiniz 10 dakikalık oyun videolarını birlikte izleyerek sizin günlük etkileşiminizi güçlendireceğiz; ilçenizdeki RAM ve Sosyal Hizmet Merkezi danışmanlığını da sürece bağlayacağız."
+      "parentScript": "Her gün il merkezine gelmeniz şart değil. Evde çekeceğiniz 10 dakikalık oyun videolarını birlikte izleyerek sizin günlük etkileşiminizi güçlendireceğiz; ilçenizdeki RAM ve Sosyal Hizmet Merkezi danışmanlığını da sürece bağlayacağız.",
+      "category": "family"
     },
     {
       "id": "case-7",
@@ -1583,7 +1617,8 @@
         }
       ],
       "rationale": "DIR/Floortime (bireysel duyusal profil + çocuğun liderliği) ve ETEÇOM (ebeveyn duyarlılığı), aşırı yönlendirici döngüyü kırarak karşılıklı oyun keyfini ve duygusal düzenlemeyi yeniden inşa eder. Ebeveyn stresinin (PSI-SF) azalması, erken müdahalenin sürdürülebilirliğinin temel belirleyicisidir.",
-      "parentScript": "Önce evdeki 'öğretmen-öğrenci' gerginliğini bırakıp tekrar keyifli anne-çocuk oyununa döneceğiz. Çocuğunuzun hassas olduğu sesleri azaltıp onun seçtiği oyunla günde 20 dakika baskısız eşlik etmek hem bağınızı hem de iletişimini güçlendirecek."
+      "parentScript": "Önce evdeki 'öğretmen-öğrenci' gerginliğini bırakıp tekrar keyifli anne-çocuk oyununa döneceğiz. Çocuğunuzun hassas olduğu sesleri azaltıp onun seçtiği oyunla günde 20 dakika baskısız eşlik etmek hem bağınızı hem de iletişimini güçlendirecek.",
+      "category": "3-6"
     },
     {
       "id": "case-8",
@@ -1614,7 +1649,8 @@
         }
       ],
       "rationale": "II. Ulusal Otizm Eylem Planı (2023–2030) ve güncel ÇRS klinik pratiği; tıbbi/etiyolojik tetkikler sürerken eğitimin tek bir gün bile geciktirilmemesini, ÇÖZGER → RAM → Özel Eğitim zincirinin kurulmasını ve Sosyal Hizmet Merkezleri (SHM) üzerinden aileye bütüncül hak/danışmanlık desteğinin sağlanmasını öngörür.",
-      "parentScript": "Bugün önünüzde net bir yol haritası var: Bir yandan ÇÖZGER ve RAM üzerinden devlet destekli özel eğitimi başlatacağız, bir yandan Sosyal Hizmet Merkezi danışmanlığıyla haklarınızı öğreneceksiniz; ama en önemlisi, hiçbir raporu beklemeden bu akşamdan itibaren evde uygulayacağınız 3 basit iletişim adımıyla hemen başlıyoruz."
+      "parentScript": "Bugün önünüzde net bir yol haritası var: Bir yandan ÇÖZGER ve RAM üzerinden devlet destekli özel eğitimi başlatacağız, bir yandan Sosyal Hizmet Merkezi danışmanlığıyla haklarınızı öğreneceksiniz; ama en önemlisi, hiçbir raporu beklemeden bu akşamdan itibaren evde uygulayacağınız 3 basit iletişim adımıyla hemen başlıyoruz.",
+      "category": "0-3"
     },
     {
       "id": "case-9",
@@ -1645,7 +1681,8 @@
         }
       ],
       "rationale": "OSB'li kardeşlerde yineleme riski belirgin yüksektir (~%15–20). 12–18 ay döneminde tanı kesinleşmeden başlayan pre-emptif ebeveyn aracılı etkileşim destekleri (video geri bildirim, ETEÇOM/P-ESDM/Hanen ilkeleri) hem düşük yüklü hem güvenli hem de erken sosyal-iletişim yörüngesini iyileştirmede etkilidir.",
-      "parentScript": "Erken fark etmeniz çok büyük bir avantaj. Kesin bir tanı koymak için acele etmeyeceğiz ama beynin en esnek olduğu bu aylarda, sizin günlük oyun ve bakım anlarınızdaki etkileşimi güçlendirerek bebeğin sosyal ilgisini şimdiden destekleyeceğiz."
+      "parentScript": "Erken fark etmeniz çok büyük bir avantaj. Kesin bir tanı koymak için acele etmeyeceğiz ama beynin en esnek olduğu bu aylarda, sizin günlük oyun ve bakım anlarınızdaki etkileşimi güçlendirerek bebeğin sosyal ilgisini şimdiden destekleyeceğiz.",
+      "category": "0-3"
     },
     {
       "id": "case-10",
@@ -1676,7 +1713,72 @@
         }
       ],
       "rationale": "Akıcı konuşan okul çağı çocuklarında ihtiyaç PECS veya bebeklik protokolleri değil; çevresel öngörülebilirlik (TEACCH görsel akış + gürültülü teneffüs için sakin köşe), sosyal ipucu/akran desteği (Sosyal Öyküler, akran aracılı müdahale — NICE CG170) ve eşlik eden kaygı için uyarlanmış BDT'dir (Hirota & King, 2023 JAMA).",
-      "parentScript": "Çocuğunuzun akademik gücü yüksek; zorlandığı yer belirsiz teneffüs kuralları ve kalabalık gürültüsü. Öğretmeniyle sınıfta net bir görsel akış, teneffüste 1–2 arkadaşla yapılandırılmış oyun ve kaygısı için uyarlanmış bilişsel becerilerle okula uyumunu hızla rahatlatabiliriz."
+      "parentScript": "Çocuğunuzun akademik gücü yüksek; zorlandığı yer belirsiz teneffüs kuralları ve kalabalık gürültüsü. Öğretmeniyle sınıfta net bir görsel akış, teneffüste 1–2 arkadaşla yapılandırılmış oyun ve kaygısı için uyarlanmış bilişsel becerilerle okula uyumunu hızla rahatlatabiliriz.",
+      "category": "3-6"
+    },
+    {
+      "id": "case-11",
+      "age": "6 yaş",
+      "category": "3-6",
+      "title": "Vaka 11 — Okulda 'Uyumlu' Görünüp Evde Çöken 6 Yaşında Kız Çocuk (Sosyal Kamuflaj)",
+      "vignette": "6 yaşında, akıcı konuşan, akademik olarak başarılı bir kız çocuk; okulda öğretmenine göre 'sessiz ve kurallara uyan' bir öğrenci. Ancak eve döner dönmez şiddetli ağlama krizleri yaşıyor, teneffüslerde arkadaşlarının oyununa katılamıyor, deyimleri somut anlıyor ve yoğun hayvan ansiklopedisi ilgisi var. Aile 'okulda sorun yok, belki sadece naz yapıyor' diye kararsız.",
+      "question": "NICE CG128 ve ESCAP 2021 çerçevesinde bu çocukta en doğru değerlendirme ve destek stratejisi nedir?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Okulda davranış sorunu olmadığı için OSB olasılığını dışlayıp yalnızca aileye disiplin önermek",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "text": "Kız çocuklarda sık görülen sosyal kamuflaj (masking) ve duyusal-sosyal yorgunluğu değerlendirmek; yapılandırılmış tanısal değerlendirme + okulda öngörülebilir mola/görsel destek (TEACCH) + uyarlanmış sosyal iletişim/BDT desteği planlamak",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "Hemen haftada 35 saat klasik masa başı DTT başlatmak",
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": "Önce evdeki krizler için tek başına antipsikotik ilaç başlayıp psikososyal değerlendirmeyi ertelemek",
+          "correct": false
+        }
+      ],
+      "rationale": "NICE CG128, kız çocuklarında OSB'nin taklit ve sosyal kamuflaj (masking) nedeniyle okul ortamında gözden kaçabildiğini ve gün boyu biriken duyusal-sosyal yükün evde duygusal taşma (meltdown) olarak ortaya çıkabildiğini vurgular. Doğru yaklaşım kapsamlı tanısal değerlendirme, okulda duyusal/geçiş düzenlemeleri (TEACCH ilkeleri), sosyal beceri ve uyarlanmış BDT desteğidir.",
+      "parentScript": "Kızınız okulda arkadaşlarını gözlemleyip uyum sağlamaya çalışırken gün boyu çok fazla enerji harcıyor olabilir. Eve gelince boşalan bu yorgunluk 'naz' değil, kendini güvende hissettiği yerde taşan bir yüklenmedir. Hem okul ortamını rahatlatacak küçük düzenlemeler hem de sosyal ipuçları ve duygu düzenleme desteği planlayacağız."
+    },
+    {
+      "id": "case-12",
+      "age": "4,5 yaş",
+      "category": "family",
+      "title": "Vaka 12 — Ağır Uykusuzluk ve Kendine Vurma Krizleriyle Gelen 4,5 Yaş Çocukta İlaç Talebi",
+      "vignette": "4,5 yaşında, minimal sözel OSB'li bir erkek çocuk; son 2 aydır geceleri 02:00'ye kadar uyuyamıyor ve gündüz isteklerini anlatamadığında başını duvara vuruyor. Tükenmiş ebeveynler 'Hocam konuşmayı başlatacak ve otizmi çözecek güçlü bir ilaç yazın' talebiyle başvuruyor. Çocukta yeni başlayan kabızlık da mevcut.",
+      "question": "NICE CG170, ESCAP 2021 ve BAP 2018 kılavuzlarına göre ilk ve en doğru klinik yaklaşım hangisidir?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Çekirdek otizm belirtilerini ve konuşmayı hızlandırmak için hemen kombine antipsikotik + SSRI başlamak",
+          "correct": false
+        },
+        {
+          "id": "b",
+          "text": "Önce tıbbi nedenleri (kabızlık/ağrı) ve davranışın iletişim işlevini (FBA) değerlendirmek; PECS/görsel destek + uyku hijyeni kurmak; dirençli uykusuzlukta melatonin, ağır/dirençli zarar verici irritabilitede ise psikososyal destekle birlikte kanıtlı hedef-belirti farmakoterapisini değerlendirmek",
+          "correct": true
+        },
+        {
+          "id": "c",
+          "text": "GFCF diyet ve B12/magnezyum takviyesiyle 6 ay beklemek",
+          "correct": false
+        },
+        {
+          "id": "d",
+          "text": "İlaç kullanımını tamamen reddedip aileyi yalnızca 6 ay sonra kontrole çağırmak",
+          "correct": false
+        }
+      ],
+      "rationale": "NICE CG170, ESCAP (2021) ve BAP (2018) kılavuzlarında ortak temel ilke şudur: OSB'nin çekirdek belirtilerini tedavi eden onaylı bir ilaç yoktur. Zorlayıcı davranışta ilk adım ağrı/kabızlık gibi tıbbi nedenleri dışlamak, işlevsel davranış analizi (FBA) yapmak ve iletişim aracı (PECS/ADİ) ile uyku hijyeni kurmaktır. Yalnızca psikososyal/çevresel müdahale yetersiz kaldığında hedef belirtiye yönelik kanıtlı farmakoterapi (uykuda melatonin; ağır irritabilite/SIB'de yaş ve güvenlik izlemiyle risperidon/aripiprazol) düşünülür.",
+      "parentScript": "Otizmin kendisini ya da konuşmayı tek başına çözen bir ilaç yok; bu konuda dürüst olmak isterim. Ancak çocuğunuzun uykusuzluğu, kabızlık kaynaklı rahatsızlığı ve derdini anlatamadığı için yaşadığı öfke krizleri mutlaka ele alınabilir. Önce ağrısını ve iletişim tıkanıklığını çözüp uyku düzeni kuralım; gerekiyorsa yalnızca uyku ya da şiddetli krizleri hafifletmek için güvenli ve yakından izlenen tıbbi seçenekleri birlikte konuşuruz."
     }
   ],
   "pathway": [
@@ -1898,6 +2000,55 @@
       "idTag": "JCPP 2011 (Hanen MTW RKÇ)",
       "type": "Randomize Kontrollü Çalışma",
       "url": "https://pubmed.ncbi.nlm.nih.gov/?term=Carter+2011+Hanen+More+Than+Words+toddlers+autism"
+    },
+    {
+      "id": "nice2017_cg128",
+      "citation": "NICE (National Institute for Health and Care Excellence). (2017). Autism spectrum disorder in under 19s: recognition, referral and diagnosis (NICE Clinical Guideline CG128).",
+      "idTag": "NICE CG128",
+      "type": "Klinik Kılavuz (NICE)",
+      "url": "https://www.nice.org.uk/guidance/cg128"
+    },
+    {
+      "id": "lord2020",
+      "citation": "Lord C, Brugha TS, Charman T, Cusack J, Dumas G, Frazier T, et al. (2020). Autism spectrum disorder. Nature Reviews Disease Primers, 6(1):5.",
+      "idTag": "PMID: 31949163 · DOI: 10.1038/s41572-019-0138-4",
+      "type": "Temel Derleme (Nature)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31949163/"
+    },
+    {
+      "id": "howes2018",
+      "citation": "Howes OD, Rogdaki M, Findon JL, Wichers RH, Charman T, King BH, et al. (2018). Autism spectrum disorder: Consensus guidelines on assessment, treatment and research from the British Association for Psychopharmacology. J Psychopharmacol, 32(1):3–29.",
+      "idTag": "PMID: 29237331 · DOI: 10.1177/0269881117741766",
+      "type": "Klinik Kılavuz (BAP)",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/29237331/"
+    },
+    {
+      "id": "howlin2017",
+      "citation": "Howlin P, Magiati I. (2017). Autism spectrum disorder: outcomes in adulthood. Current Opinion in Psychiatry, 30(2):69–76.",
+      "idTag": "PMID: 28067726 · DOI: 10.1097/YCO.0000000000000308",
+      "type": "Prognostik Derleme",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28067726/"
+    },
+    {
+      "id": "steinhausen2016",
+      "citation": "Steinhausen HC, Mohr Jensen C, Lauritsen MB. (2016). A systematic review and meta-analysis of the long-term overall outcome of autism spectrum disorders in adolescence and adulthood. Acta Psychiatr Scand, 133(6):445–452.",
+      "idTag": "PMID: 26763353 · DOI: 10.1111/acps.12559",
+      "type": "Meta-Analiz",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26763353/"
+    },
+    {
+      "id": "iacapap2014",
+      "citation": "Fuentes J, Bakare M, Munir K, Aguayo P, Gaddour N, Öner Ö, Mercadante M. (2014). Autism Spectrum Disorder. IACAPAP e-Textbook of Child and Adolescent Mental Health, Chapter C.2.",
+      "idTag": "IACAPAP Chapter C.2",
+      "type": "Uluslararası Ders Kitabı",
+      "url": "https://www.iacapap.org/_Resources/Persistent/261d6507ffa885c4a64f1a40f240e75f45938e46/C.2-ASD-2014-v1.1.pdf"
+    },
+    {
+      "id": "fda_risp_arip",
+      "citation": "U.S. Food and Drug Administration (FDA). Prescribing Information: RISPERDAL (risperidone, NDA 020272, 2020) & ABILIFY (aripiprazole, NDA 021436, 2016) — Irritability Associated with Autistic Disorder.",
+      "idTag": "FDA NDA 020272 / 021436",
+      "type": "Düzenleyici Ruhsat (FDA)",
+      "url": "https://www.accessdata.fda.gov/drugsatfda_docs/label/2020/020272s085,020588s072,021444s058lbl.pdf"
     }
   ],
   "first90Days": [
@@ -2003,6 +2154,352 @@
     {
       "key": "rctRigor",
       "label": "RKÇ / Kör Kanıt Gücü"
+    }
+  ],
+  "assessmentTools": [
+    {
+      "id": "mchat",
+      "name": "M-CHAT-R/F",
+      "fullName": "Modified Checklist for Autism in Toddlers, Revised with Follow-Up",
+      "role": "screening",
+      "roleLabel": "1. Basamak Tarama",
+      "age": "16–30 ay",
+      "duration": "5–10 dk (+ izlem görüşmesi)",
+      "clinicalUse": "18 ve 24. ay sağlam çocuk izlemlerinde altın standart 1. basamak ebeveyn taraması; orta riskte takip görüşmesi (/F) yanlış pozitifliği belirgin azaltır.",
+      "turkeyNote": "Türkçe geçerlik/güvenirliği yapılmış, aile hekimliği ve ÇRS polikliniklerinde en yaygın ücretsiz tarama aracıdır.",
+      "refId": "iacapap2014"
+    },
+    {
+      "id": "csbs",
+      "name": "CSBS-DP (ITC)",
+      "fullName": "Communication and Symbolic Behavior Scales — Developmental Profile (Infant-Toddler Checklist)",
+      "role": "screening",
+      "roleLabel": "Erken Tarama",
+      "age": "6–24 ay",
+      "duration": "5–10 dk",
+      "clinicalUse": "16 aydan önce sosyal iletişim, jest, ortak dikkat ve sembolik oyun gecikmelerini yakalamaya yardımcı erken gelişimsel tarama.",
+      "turkeyNote": "Özellikle OSB'li kardeşi olan yüksek riskli 9–18 aylık bebeklerde erken yönlendirme eşiği için klinik değer taşır.",
+      "refId": "hyman2020"
+    },
+    {
+      "id": "stat",
+      "name": "STAT",
+      "fullName": "Screening Tool for Autism in Toddlers and Young Children",
+      "role": "screening",
+      "roleLabel": "2. Basamak Gözlemsel Tarama",
+      "age": "24–36 ay",
+      "duration": "20 dk",
+      "clinicalUse": "Oyun, istek bildirme, yönlendirme ve motor taklit içeren 12 etkileşimli maddeyle 2. basamak uzman gözlem taraması.",
+      "turkeyNote": "M-CHAT pozitif veya klinik şüpheli çocuklarda hızlı yapılandırılmış oyun gözlemi çerçevesi sunar.",
+      "refId": "hyman2020"
+    },
+    {
+      "id": "ritat",
+      "name": "RITA-T",
+      "fullName": "Rapid Interactive Screening Test for Autism in Toddlers",
+      "role": "screening",
+      "roleLabel": "2. Basamak Hızlı Tarama",
+      "age": "18–36 ay",
+      "duration": "10 dk",
+      "clinicalUse": "Ortak dikkat, sosyal referanslama ve tepki hızını değerlendiren, kısa süreli etkileşimli 2. basamak tarama testi.",
+      "turkeyNote": "Yoğun poliklinik akışında uzun bekleme listelerini triyajlamada uluslararası literatürde öne çıkmaktadır.",
+      "refId": "hirota2023"
+    },
+    {
+      "id": "scq",
+      "name": "SCQ",
+      "fullName": "Social Communication Questionnaire",
+      "role": "screening",
+      "roleLabel": "Tarama (Okul Öncesi/Çağ)",
+      "age": "4+ yaş (mental yaş ≥2)",
+      "duration": "10–15 dk",
+      "clinicalUse": "ADI-R tabanlı 40 maddelik ebeveyn ölçeği; okul öncesi ve okul çağında yaşam boyu veya güncel belirtileri tarar.",
+      "turkeyNote": "Türkçe geçerlik çalışması mevcuttur; 4 yaş üstü başvurularda hızlı ön tarama sağlar.",
+      "refId": "volkmar2014"
+    },
+    {
+      "id": "ados2",
+      "name": "ADOS-2",
+      "fullName": "Autism Diagnostic Observation Schedule, Second Edition",
+      "role": "diagnostic",
+      "roleLabel": "Altın Standart Tanısal Gözlem",
+      "age": "12 ay – erişkin (5 modül)",
+      "duration": "40–60 dk",
+      "clinicalUse": "Dil düzeyine göre seçilen yarı yapılandırılmış oyun/sohbet gözlemi (Toddler Modülü 12–30 ay dahil); klinik tanı kararını destekleyen uluslararası referans araç.",
+      "turkeyNote": "Sertifikalı klinisyen ve standart materyal gerektirir; araştırma ve üçüncü basamak ÇRS değerlendirmelerinde altın standarttır.",
+      "refId": "nice2017_cg128"
+    },
+    {
+      "id": "adir",
+      "name": "ADI-R",
+      "fullName": "Autism Diagnostic Interview — Revised",
+      "role": "diagnostic",
+      "roleLabel": "Altın Standart Ebeveyn Görüşmesi",
+      "age": "Mental yaş ≥2 yaş – erişkin",
+      "duration": "90–150 dk",
+      "clinicalUse": "Gelişimsel öyküyü, dil kazanımını, sosyal karşılıklılığı ve yineleyici davranışları sistematik sorgulayan yarı yapılandırılmış ebeveyn görüşmesi.",
+      "turkeyNote": "ADOS-2 ile birlikte kullanıldığında tanısal doğruluk en yüksektir; kapsamlı öykü alma pratiği için referanstır.",
+      "refId": "nice2017_cg128"
+    },
+    {
+      "id": "cars2",
+      "name": "CARS-2",
+      "fullName": "Childhood Autism Rating Scale, Second Edition",
+      "role": "diagnostic",
+      "roleLabel": "Klinik Derecelendirme",
+      "age": "2+ yaş",
+      "duration": "20–30 dk",
+      "clinicalUse": "15 alanda belirti şiddetini derecelendiren klinisyen gözlem ölçeği (ST standart ve HF yüksek işlevli formları).",
+      "turkeyNote": "Türkçe uyarlaması (ÇODÖ) mevcuttur; ÇRS kliniklerinde belirti şiddetini izlemede pratik bir araçtır.",
+      "refId": "volkmar2014"
+    },
+    {
+      "id": "srs2",
+      "name": "SRS-2",
+      "fullName": "Social Responsiveness Scale, Second Edition",
+      "role": "monitoring",
+      "roleLabel": "Şiddet & İzlem Ölçeği",
+      "age": "2,5 yaş – erişkin",
+      "duration": "15–20 dk",
+      "clinicalUse": "Sosyal farkındalık, sosyal biliş, iletişim, motivasyon ve kısıtlı ilgi alanlarını boyutsal olarak puanlayan ebeveyn/öğretmen ölçeği.",
+      "turkeyNote": "Kız çocuklarda kamuflaj veya hafif düzey sosyal güçlüklerin okul-ev kıyaslamasında ve müdahale izleminde yararlıdır.",
+      "refId": "hirota2023"
+    },
+    {
+      "id": "vineland",
+      "name": "Vineland-3 (VABS)",
+      "fullName": "Vineland Adaptive Behavior Scales",
+      "role": "monitoring",
+      "roleLabel": "Uyumsal İşlevsellik & İzlem",
+      "age": "Doğum – 90 yaş",
+      "duration": "20–45 dk",
+      "clinicalUse": "İletişim, günlük yaşam becerileri, sosyalleşme ve motor uyumsal işlevselliği ölçer; gerçek yaşam kazanımının temel göstergesidir.",
+      "turkeyNote": "ESDM, EIBI ve PACT RKÇ'lerinde temel sonuç ölçütüdür; destek gereksinimi ve BEP hedeflerini somutlaştırır.",
+      "refId": "volkmar2014"
+    },
+    {
+      "id": "boscc",
+      "name": "BOSCC",
+      "fullName": "Brief Observation of Social Communication Change",
+      "role": "monitoring",
+      "roleLabel": "Müdahale Değişim İzlemi",
+      "age": "Erken çocukluk – okul çağı",
+      "duration": "12 dk video kodlama",
+      "clinicalUse": "ADOS'un aksine kısa dönemli (ör. 3–6 aylık) erken müdahale yanıtını ve sosyal iletişim değişimini duyarlı biçimde ölçmek için geliştirilmiştir.",
+      "turkeyNote": "Klinik araştırmalarda kör değerlendirme ve NDBI/ebeveyn aracılı müdahale izleminde giderek standartlaşmaktadır.",
+      "refId": "lord2020"
+    },
+    {
+      "id": "abc",
+      "name": "ABC (Otizm Davranış Kontrol Listesi)",
+      "fullName": "Autism Behavior Checklist",
+      "role": "monitoring",
+      "roleLabel": "Tarama / Şiddet Takibi",
+      "age": "3+ yaş",
+      "duration": "10–15 dk",
+      "clinicalUse": "Duyusal, ilişki kurma, beden/nesne kullanımı, dil ve sosyal/öz-bakım alt ölçekleriyle davranış profilini hızlı özetler.",
+      "turkeyNote": "Türkiye'de geçerlik-güvenirliği yapılmış ve ÇRS polikliniklerinde sık kullanılan pratik bir ek değerlendirme aracıdır.",
+      "refId": "iacapap2014"
+    }
+  ],
+  "medicalEvalChecklist": [
+    {
+      "id": "med-1",
+      "tier": "Zorunlu / 1. Basamak",
+      "title": "Odyolojik (işitme) değerlendirme",
+      "detail": "Konuşma gecikmesi veya ismine tepkisizlik olan her çocukta sensörinöral/iletim tipi işitme kaybı mutlaka dışlanır (AACAP 2014, AAP 2020).",
+      "refId": "volkmar2014"
+    },
+    {
+      "id": "med-2",
+      "tier": "Zorunlu / 1. Basamak",
+      "title": "Kapsamlı fizik, nörolojik ve dismorfolojik muayene",
+      "detail": "Baş çevresi (makrosefali/mikrosefali), motor tonus, görme muayenesi ve tüberoskleroz açısından Wood lambası deri muayenesi (NICE CG128, AAP 2020).",
+      "refId": "hyman2020"
+    },
+    {
+      "id": "med-3",
+      "tier": "Zorunlu / 1. Basamak",
+      "title": "Dil ve konuşma değerlendirmesi",
+      "detail": "Alıcı/ifade edici dil, pragmatik iletişim ve söz öncesi iletişim (jest/ADİ ihtiyacı) ayrıntılı profil çıkarılır (AAP 2020).",
+      "refId": "hyman2020"
+    },
+    {
+      "id": "med-4",
+      "tier": "Zorunlu / 1. Basamak",
+      "title": "Gelişimsel / bilişsel ve uyumsal işlevsellik değerlendirmesi",
+      "detail": "Mullen/Bayley/WISC vb. bilişsel profil + Vineland uyumsal işlevsellik ölçümü müdahale yoğunluğu ve BEP için yol gösterir (AACAP 2014).",
+      "refId": "volkmar2014"
+    },
+    {
+      "id": "med-5",
+      "tier": "1. Basamak Genetik",
+      "title": "Kromozomal mikroarray (CMA) ve Frajil X (FMR1) testi",
+      "detail": "Tüm OSB tanılı çocuklarda etiyolojik genetik değerlendirme olarak aileye önerilir; kızlarda/seçilmiş olgularda MECP2, makrosefalide PTEN, ileri aşamada WES düşünülür.",
+      "refId": "volkmar2014"
+    },
+    {
+      "id": "med-6",
+      "tier": "Eş Tanı Taraması",
+      "title": "Uyku, gastrointestinal (kabızlık/beslenme seçiciliği) ve motor/ergoterapi değerlendirmesi",
+      "detail": "Çözülmemiş uyku bozukluğu ve ağrılı kabızlık davranış krizlerinin sık gözden kaçan tıbbi tetikleyicileridir (AAP 2020, NICE CG170).",
+      "refId": "hyman2020"
+    },
+    {
+      "id": "med-7",
+      "tier": "Klinik Endikasyonda",
+      "title": "EEG (rutin değil — nöbet şüphesi veya belirgin dil gerilemesinde)",
+      "detail": "Rutin EEG önerilmez; epileptik nöbet kuşkusu, dalma atakları veya açıklanamayan dil/beceri gerilemesinde (Landau-Kleffner vb.) istenir (AACAP 2014).",
+      "refId": "volkmar2014"
+    },
+    {
+      "id": "med-8",
+      "tier": "Klinik Endikasyonda",
+      "title": "Beyin MRG (rutin değil — fokal nörolojik bulgu / sendrom şüphesinde)",
+      "detail": "Rutin nörogörüntüleme önerilmez; fokal nörolojik bulgu, patolojik makrosefali/mikrosefali veya nörokütanöz sendrom kuşkusu varsa planlanır.",
+      "refId": "volkmar2014"
+    },
+    {
+      "id": "med-9",
+      "tier": "Klinik Endikasyonda",
+      "title": "Pika varsa kan kurşun düzeyi & demir/ferritin değerlendirmesi",
+      "detail": "Pika öyküsü veya çevresel maruziyet riskinde kan kurşun düzeyi; beslenme seçiciliği/uyku huzursuzluğunda ferritin ve temel nütrisyon taranır (AAP 2020).",
+      "refId": "hyman2020"
+    },
+    {
+      "id": "med-10",
+      "tier": "Klinik Endikasyonda",
+      "title": "Seçilmiş olgularda metabolik tarama",
+      "detail": "Rutin metabolik panel önerilmez; letarji, tekrarlayan kusma, erken nöbet, dismorfi veya açıklanamayan gerileme varsa pediatrik metabolizma ile planlanır.",
+      "refId": "hyman2020"
+    }
+  ],
+  "pharmacotherapyGuide": [
+    {
+      "id": "pharm-core",
+      "domain": "Çekirdek OSB Belirtileri",
+      "badge": "İlaç Endikasyonu Yok",
+      "severity": "harmful",
+      "agents": "Hiçbir ajan (sosyal iletişim ve kısıtlı ilgiler için onaylı ilaç yok)",
+      "clinicalRule": "NICE CG170, ESCAP 2021, AAP 2020 ve BAP 2018 uzlaşısı nettir: OSB'nin çekirdek belirtilerini iyileştiren kanıtlı bir farmakolojik tedavi yoktur. Birincil tedavi daima erken psiko-eğitsel ve davranışsal/gelişimsel müdahaledir.",
+      "monitoring": "Aileye 'konuşmayı açan ilaç' beklentisinin gerçekçi olmadığı empatiyle açıklanır.",
+      "refId": "nice2021"
+    },
+    {
+      "id": "pharm-irritability",
+      "domain": "Ağır İrritabilite, Agresyon ve Kendine Zarar Verme (SIB)",
+      "badge": "FDA Onaylı (Psikososyal Sonrası)",
+      "severity": "comorbidity-only",
+      "agents": "Risperidon (FDA ≥5 yaş) · Aripiprazol (FDA ≥6 yaş)",
+      "clinicalRule": "Önce tıbbi ağrı/kabızlık dışlanmalı ve işlevsel davranış analizi (FBA) + çevresel düzenleme uygulanmalıdır. Yalnızca çocuğa/çevreye ciddi zarar riski sürüyorsa düşük dozla ve kısa dönem hedefiyle düşünülür.",
+      "monitoring": "Kilo/VKİ, bel çevresi, açlık glukoz/lipid, prolaktin (risperidon), sedasyon ve ekstrapiramidal belirtiler düzenli izlenir.",
+      "refId": "fda_risp_arip"
+    },
+    {
+      "id": "pharm-sleep",
+      "domain": "Dirençli Uyku Başlatma / Sürdürme Bozukluğu",
+      "badge": "Uyku Hijyeni Sonrası",
+      "severity": "comorbidity-only",
+      "agents": "Melatonin (hızlı / uzatılmış salımlı)",
+      "clinicalRule": "İlk basamak davranışsal uyku hijyeni (ekran kesimi, sabit rutin, görsel uyku çizelgesi) ve demir eksikliği/reflü gibi tıbbi nedenlerin dışlanmasıdır. Yanıtsız kalıcı uykusuzlukta melatonin en güçlü kanıta sahip ajandır (BAP 2018, ESCAP 2021).",
+      "monitoring": "Uyku günlüğü ile uykuya dalma süresi, toplam uyku ve gündüz sedasyonu izlenir; periyodik tatil/gözden geçirme yapılır.",
+      "refId": "howes2018"
+    },
+    {
+      "id": "pharm-adhd",
+      "domain": "Eşlik Eden DEHB (Dikkat Eksikliği / Hiperaktivite)",
+      "badge": "Eş Tanı Tedavisi",
+      "severity": "comorbidity-only",
+      "agents": "Metilfenidat (1. basamak) · Atomoksetin · Guanfasin / Klonidin",
+      "clinicalRule": "OSB'de DEHB eş tanısı çok sıktır. Stimülan yanıtı tipik gelişen çocuklara göre bir miktar daha düşük, yan etki (iştah azalması, irritabilite, uykusuzluk) riski daha yüksek olabilir; 'düşük başla, yavaş çık' kuralı uygulanır (BAP 2018).",
+      "monitoring": "Boy/kilo, nabız/kan basıncı, uyku, iştah ve irritabilite artışı yakından izlenir.",
+      "refId": "howes2018"
+    },
+    {
+      "id": "pharm-anxiety",
+      "domain": "Eşlik Eden Anksiyete Bozuklukları / OKB",
+      "badge": "Uyarlanmış BDT Öncelikli",
+      "severity": "comorbidity-only",
+      "agents": "Uyarlanmış BDT (1. basamak) · Seçilmiş olgularda SSRI (fluoksetin / sertralin)",
+      "clinicalRule": "Sözel ve bilişsel düzeyi uygun çocuklarda uyarlanmış BDT ilk seçenektir (Hirota & King 2023). SSRI'lar çekirdek yineleyici davranışlar için önerilmez; ancak işlevselliği ağır bozan eşlik eden anksiyete/OKB'de davranışsal aktivasyon riski gözetilerek çok düşük dozdan başlanabilir.",
+      "monitoring": "Davranışsal aktivasyon (huzursuzluk, dürtüsellik, uykusuzluk) açısından ilk haftalarda sık kontrol.",
+      "refId": "fuentes2021"
+    },
+    {
+      "id": "pharm-epilepsy",
+      "domain": "Eşlik Eden Epilepsi / Katatoni / Tıbbi Aciller",
+      "badge": "Multidisipliner İzlem",
+      "severity": "comorbidity-only",
+      "agents": "Antiepileptikler (çocuk nörolojisi iş birliği) · Katatonide lorazepam/uzman protokolü",
+      "clinicalRule": "OSB'de epilepsi sıklığı artmıştır; çocuk nörolojisi ile ortak izlenir. Ergenlikte ani motor yavaşlama, donakalma veya konuşma kaybı geliştiğinde katatoni mutlaka akla gelmelidir (ESCAP 2021).",
+      "monitoring": "Nöbet günlüğü, EEG bulguları ve davranışsal yan etkiler (ör. levetirasetam irritabilitesi) nöroloji ile koordine edilir.",
+      "refId": "fuentes2021"
+    }
+  ],
+  "prognosticFactors": [
+    {
+      "id": "prog-1",
+      "modifiable": true,
+      "title": "Erken müdahaleye zamanında erişim",
+      "impact": "Olumlu yörünge anahtarı",
+      "detail": "Tanı veya klinik şüphe sonrası gecikmeden kanıta dayalı erken müdahale (özellikle NDBI ve ebeveyn aracılı yaklaşımlar) başlatılması dil, uyumsal işlevsellik ve sosyal katılımı anlamlı iyileştirir.",
+      "refId": "volkmar2014"
+    },
+    {
+      "id": "prog-2",
+      "modifiable": true,
+      "title": "5–6 yaşa kadar işlevsel iletişim kazanımı (sözel veya ADİ)",
+      "impact": "En güçlü erken göstergelerden biri",
+      "detail": "Uzunlamasına çalışmalarda 5–6 yaşa kadar işlevsel iletişim geliştirilmesi erişkin dönem bağımsızlığıyla güçlü biçimde ilişkilidir; söz öncesi çocuklarda PECS/ADİ bu pencereyi açar.",
+      "refId": "howlin2017"
+    },
+    {
+      "id": "prog-3",
+      "modifiable": true,
+      "title": "Erken ortak dikkat (joint attention) kapasitesi",
+      "impact": "Dil gelişiminin öncüsü",
+      "detail": "Erken çocuklukta ortak dikkat ve karşılıklı oyun başlatma, sonraki ifade edici dil kazanımının temel yordayıcısıdır (JASPER ve ESDM'nin ana hedefi).",
+      "refId": "lord2020"
+    },
+    {
+      "id": "prog-4",
+      "modifiable": true,
+      "title": "Eşlik eden psikiyatrik, uyku ve davranış sorunlarının yönetimi",
+      "impact": "İşlevselliği doğrudan korur",
+      "detail": "Tedavi edilmemiş DEHB, anksiyete, şiddetli uyku bozukluğu ve kendine zarar verici davranışlar hem okul uyumunu hem aile yaşam kalitesini belirgin bozar.",
+      "refId": "howlin2017"
+    },
+    {
+      "id": "prog-5",
+      "modifiable": true,
+      "title": "Aile desteği, ebeveyn iyilik hali ve toplumsal kaynaştırma",
+      "impact": "Sürdürülebilirlik belirleyicisi",
+      "detail": "Yüksek aile/toplum desteği ve erişkin destek hizmetlerine süreklilik, bilişsel düzeyden bağımsız olarak yaşam kalitesini ve toplumsal katılımı artırır.",
+      "refId": "howlin2017"
+    },
+    {
+      "id": "prog-6",
+      "modifiable": false,
+      "title": "Başlangıç bilişsel (IQ) ve uyumsal işlevsellik düzeyi",
+      "impact": "Temel bireysel belirleyici",
+      "detail": "Zihinsel yetersizlik eşlik ettiğinde uzun dönem destek gereksinimi artar; ancak erken müdahale ve görsel/uyumsal yapılandırma ile bağımsızlık düzeyi her profilde yükseltilebilir.",
+      "refId": "howlin2017"
+    },
+    {
+      "id": "prog-7",
+      "modifiable": false,
+      "title": "Eşlik eden genetik sendrom veya epilepsi",
+      "impact": "Yakın tıbbi izlem gerektirir",
+      "detail": "Altta yatan genetik sendromlar (Frajil X, TSC vb.) ve dirençli epilepsi, nörolojik ve pediatrik koordinasyonun erken kurulmasını zorunlu kılar.",
+      "refId": "steinhausen2016"
+    },
+    {
+      "id": "prog-8",
+      "modifiable": false,
+      "title": "Erken gelişimsel gerileme veya ergenlikte katatoni riski",
+      "impact": "Kırmızı bayrak izlem alanı",
+      "detail": "Kazanılmış dil/sosyal becerilerde gerileme veya ergenlikte motor/işlevsel çöküş görüldüğünde tıbbi, nörolojik ve psikiyatrik yeniden değerlendirme geciktirilmemelidir.",
+      "refId": "fuentes2021"
     }
   ]
 }
