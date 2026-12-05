@@ -200,15 +200,32 @@ function applyTheme(t) {
   document.documentElement.setAttribute("data-theme", STATE.theme);
   $("theme-icon").textContent = STATE.theme === "dark" ? "☀" : "☾";
   $("theme-label").textContent = STATE.theme === "dark" ? "Açık Mod" : "Karanlık Mod";
+  const mt = $("meta-theme-color");
+  if (mt) mt.setAttribute("content", STATE.theme === "dark" ? "#0b1117" : "#f7f5f0");
   saveState();
+}
+
+function syncBodyModalLock() {
+  document.body.classList.toggle("modal-open", Boolean(MODAL_MODEL_ID || CMDK_OPEN));
+}
+
+function centerHorizontalItem(el) {
+  if (!el || typeof el.scrollIntoView !== "function") return;
+  try {
+    el.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+  } catch {}
 }
 
 function switchTab(tab, updateHash = true) {
   const valid = ["map", "wizard", "compare", "cases", "redflags", "pathway"];
   if (!valid.includes(tab)) tab = "map";
-  document.querySelectorAll(".nav-btn").forEach((b) =>
-    b.classList.toggle("active", b.dataset.tab === tab)
-  );
+  let activeBtn = null;
+  document.querySelectorAll(".nav-btn").forEach((b) => {
+    const isAct = b.dataset.tab === tab;
+    b.classList.toggle("active", isAct);
+    if (isAct) activeBtn = b;
+  });
+  centerHorizontalItem(activeBtn);
   valid.forEach((v) => $(`view-${v}`).classList.toggle("hidden", v !== tab));
   if (tab === "wizard") renderWizardResults();
   if (tab === "compare") renderCompareView();
@@ -930,6 +947,7 @@ function openModelModal(modelId, initialTab = "clinician") {
 
   setModalTab(initialTab);
   $("model-modal").classList.remove("hidden");
+  syncBodyModalLock();
 }
 
 function setModalTab(tab) {
@@ -943,6 +961,7 @@ function setModalTab(tab) {
 function closeModelModal() {
   $("model-modal").classList.add("hidden");
   MODAL_MODEL_ID = null;
+  syncBodyModalLock();
 }
 
 /* ==================== TAB 3: COMPARE MATRIX + MULTI-MODEL SVG RADAR ==================== */
@@ -1177,6 +1196,10 @@ function renderCasesView() {
       const idx = visibleCases.findIndex((x) => x.id === ACTIVE_CASE_ID);
       ACTIVE_CASE_ID = visibleCases[(idx + 1) % visibleCases.length].id;
       renderCasesView();
+      if (window.innerWidth <= 860) {
+        centerHorizontalItem($("cases-sidebar")?.querySelector(".case-nav-item.active"));
+        $("case-stage")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     });
   }
 }
@@ -1280,9 +1303,13 @@ function renderRedFlagsAndPharm() {
 
 function setPathwaySubtab(sub) {
   PATHWAY_SUBTAB = sub;
-  document.querySelectorAll("#pathway-subtabs .subtab-btn").forEach((b) =>
-    b.classList.toggle("active", b.dataset.sub === sub)
-  );
+  let activeSub = null;
+  document.querySelectorAll("#pathway-subtabs .subtab-btn").forEach((b) => {
+    const isAct = b.dataset.sub === sub;
+    b.classList.toggle("active", isAct);
+    if (isAct) activeSub = b;
+  });
+  centerHorizontalItem(activeSub);
   ["pathway", "visuals", "medeval", "tools", "bib"].forEach((s) =>
     $(`subpanel-${s}`).classList.toggle("hidden", s !== sub)
   );
@@ -1616,6 +1643,7 @@ function openCmdk() {
   CMDK_OPEN = true;
   CMDK_INDEX = 0;
   $("cmdk-modal").classList.remove("hidden");
+  syncBodyModalLock();
   $("cmdk-input").value = "";
   renderCmdkResults();
   setTimeout(() => $("cmdk-input").focus(), 20);
@@ -1624,6 +1652,7 @@ function openCmdk() {
 function closeCmdk() {
   CMDK_OPEN = false;
   $("cmdk-modal").classList.add("hidden");
+  syncBodyModalLock();
 }
 
 function executeCmdkHit(idx) {
@@ -1886,6 +1915,10 @@ function bindEvents() {
     if (item) {
       ACTIVE_CASE_ID = item.dataset.caseId;
       renderCasesView();
+      if (window.innerWidth <= 860) {
+        centerHorizontalItem($("cases-sidebar")?.querySelector(".case-nav-item.active"));
+        $("case-stage")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
     }
   });
   $("btn-reset-cases").addEventListener("click", () => {
@@ -2055,6 +2088,19 @@ function bindEvents() {
       closeModelModal();
     }
   });
+
+  // Floating back-to-top button for long clinical pages
+  const backTopBtn = $("btn-back-top");
+  if (backTopBtn) {
+    const syncBackTop = () => {
+      backTopBtn.classList.toggle("hidden", window.scrollY < 360);
+    };
+    window.addEventListener("scroll", syncBackTop, { passive: true });
+    backTopBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+    syncBackTop();
+  }
 }
 
 init();

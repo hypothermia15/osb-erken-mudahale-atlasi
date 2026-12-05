@@ -216,6 +216,7 @@ export function buildPathwayFlowSvg() {
           <span class="muted">İlgili adımın detay kartına atlamak için herhangi bir kutuya tıklayın</span>
         </div>
       </div>
+      <p class="mobile-scroll-hint" aria-hidden="true">↔ Sevk akışını yatay kaydırarak inceleyin</p>
       <div class="diagram-scroll">
         <svg class="clinical-svg" viewBox="0 0 1122 146" role="img" aria-label="Türkiye 6 adımlı erken müdahale yönlendirme akışı">
           ${boxes}
@@ -236,6 +237,7 @@ export function buildDecisionTreeSvg() {
           <strong>Çekirdek Belirti ≠ Eş Tanı — Ne Zaman Müdahale, Ne Zaman İlaç?</strong>
         </div>
       </div>
+      <p class="mobile-scroll-hint" aria-hidden="true">↔ Karar ağacını yatay kaydırarak inceleyin</p>
       <div class="diagram-scroll">
         <svg class="clinical-svg" viewBox="0 0 1060 326" role="img" aria-label="OSB çekirdek belirti ve eş tanı klinik karar ağacı">
           <!-- Root Node -->
