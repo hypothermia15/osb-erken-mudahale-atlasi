@@ -136,7 +136,7 @@ function detectInitialTheme() {
       const raw = localStorage.getItem(k);
       if (raw) {
         const p = JSON.parse(raw);
-        if (p.theme === "dark" || p.theme === "light") return p.theme;
+        if (p.theme === "dark" || p.theme === "sepia" || p.theme === "light") return p.theme;
       }
     } catch {}
   }
@@ -149,16 +149,17 @@ function detectInitialTheme() {
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
-    if (!raw) return { theme: detectInitialTheme(), caseAnswers: {}, d90Done: {}, medEvalDone: {} };
+    if (!raw) return { theme: detectInitialTheme(), fontScale: 1, caseAnswers: {}, d90Done: {}, medEvalDone: {} };
     const p = JSON.parse(raw);
     return {
       theme: p.theme || detectInitialTheme(),
+      fontScale: Number(p.fontScale) || 1,
       caseAnswers: p.caseAnswers || {},
       d90Done: p.d90Done || {},
       medEvalDone: p.medEvalDone || {},
     };
   } catch {
-    return { theme: detectInitialTheme(), caseAnswers: {}, d90Done: {}, medEvalDone: {} };
+    return { theme: detectInitialTheme(), fontScale: 1, caseAnswers: {}, d90Done: {}, medEvalDone: {} };
   }
 }
 
@@ -195,13 +196,34 @@ let WIZARD = {
   flags: new Set(),
 };
 
+const THEME_ORDER = ["light", "sepia", "dark"];
+const THEME_META = {
+  light: { ico: "☀", lbl: "Açık", color: "#f7f5f0" },
+  sepia: { ico: "◐", lbl: "Sepya", color: "#f3ead8" },
+  dark: { ico: "☾", lbl: "Koyu", color: "#0b1117" },
+};
+const FONT_SCALES = [1, 1.1, 1.2];
+
 function applyTheme(t) {
-  STATE.theme = t === "dark" ? "dark" : "light";
+  STATE.theme = THEME_ORDER.includes(t) ? t : "light";
+  const m = THEME_META[STATE.theme];
   document.documentElement.setAttribute("data-theme", STATE.theme);
-  $("theme-icon").textContent = STATE.theme === "dark" ? "☀" : "☾";
-  $("theme-label").textContent = STATE.theme === "dark" ? "Açık Mod" : "Karanlık Mod";
+  $("theme-icon").textContent = m.ico;
+  $("theme-label").textContent = m.lbl;
   const mt = $("meta-theme-color");
-  if (mt) mt.setAttribute("content", STATE.theme === "dark" ? "#0b1117" : "#f7f5f0");
+  if (mt) mt.setAttribute("content", m.color);
+  saveState();
+}
+
+function applyFontScale(scale) {
+  const val = FONT_SCALES.includes(Number(scale)) ? Number(scale) : 1;
+  STATE.fontScale = val;
+  document.documentElement.style.setProperty("--font-scale", String(val));
+  const btn = $("font-toggle");
+  if (btn) {
+    btn.classList.toggle("scaled", val > 1);
+    btn.title = `Yazı boyutu: %${Math.round(val * 100)}`;
+  }
   saveState();
 }
 
@@ -1763,9 +1785,18 @@ function bindEvents() {
     e.preventDefault();
     switchTab("map");
   });
-  $("theme-toggle").addEventListener("click", () =>
-    applyTheme(STATE.theme === "dark" ? "light" : "dark")
-  );
+  $("theme-toggle").addEventListener("click", () => {
+    const idx = THEME_ORDER.indexOf(STATE.theme);
+    applyTheme(THEME_ORDER[(idx + 1) % THEME_ORDER.length]);
+  });
+  const ftBtn = $("font-toggle");
+  if (ftBtn) {
+    ftBtn.addEventListener("click", () => {
+      const idx = FONT_SCALES.indexOf(Number(STATE.fontScale) || 1);
+      applyFontScale(FONT_SCALES[(idx + 1) % FONT_SCALES.length]);
+    });
+  }
+  applyFontScale(STATE.fontScale || 1);
   $("cmdk-open").addEventListener("click", openCmdk);
   const heroVis = $("btn-hero-visuals");
   if (heroVis) {
