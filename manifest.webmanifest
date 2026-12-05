@@ -1,0 +1,19 @@
+{
+  "name": "OSB Erken Müdahale Atlası — 13 Model, Kanıt Matrisi & Klinik Eşleştirme",
+  "short_name": "OSB Atlası",
+  "description": "Otizm Spektrum Bozukluğunda 13 kanıta dayalı erken müdahale modeli, 7 boyutlu kanıt radarı, BEP hedef sihirbazı ve 12 vaka.",
+  "lang": "tr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f7f5f0",
+  "theme_color": "#0f6b64",
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

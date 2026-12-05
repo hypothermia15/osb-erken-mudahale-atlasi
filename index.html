@@ -8,6 +8,7 @@
   <meta name="description" content="Otizm Spektrum Bozukluğunda 13 erken müdahale modelini yaş ekseni, sıralanabilir 7 boyutlu kanıt ısı haritası, SVG radar kıyaslaması, klinik eşleştirme ve BEP hedef sihirbazıyla sunan; 12 vaka, 17 kırmızı bayrak, yazdırılabilir TEACCH/PECS görsel destek kartları ve Türkiye yol haritası içeren interaktif ÇRS atlası." />
   <link rel="canonical" href="https://hypothermia15.github.io/osb-erken-mudahale-atlasi/" />
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="manifest.webmanifest" />
   <meta property="og:title" content="OSB Erken Müdahale Atlası — 13 Model, Kanıt Matrisi &amp; Klinik Eşleştirme" />
   <meta property="og:description" content="13 kanıta dayalı erken müdahale modeli, 7 boyutlu kanıt radarı, 12 haftalık BEP sihirbazı, 17 kırmızı bayrak ve yazdırılabilir TEACCH/PECS görsel destek kartları." />
   <meta property="og:type" content="website" />
@@ -97,6 +98,7 @@
             <button class="btn btn-primary" id="btn-hero-wizard">Hangi Model Uygun? Sihirbazı Aç →</button>
             <button class="btn btn-secondary" id="btn-hero-cases">12 Poliklinik Vakasıyla Pratik Yap</button>
             <button class="btn btn-secondary" id="btn-hero-visuals">Görsel Kart Stüdyosu (TEACCH/PECS)</button>
+            <a class="btn btn-secondary" href="https://hypothermia15.github.io/crs-soru-bankasi/#pano/osb-11" target="_blank" rel="noopener">🧠 ÇRS Soru Bankası (OSB Panosu) ↗</a>
           </div>
         </div>
         <div class="hero-right-stack">
@@ -602,7 +604,12 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <strong>OSB Erken Müdahale Atlası v3.4</strong> — Doç. Dr. Miraç Barış Usta (<a href="https://github.com/hypothermia15" target="_blank" rel="noopener noreferrer">hypothermia15</a>)
+        <strong>OSB Erken Müdahale Atlası v3.5</strong> — Doç. Dr. Miraç Barış Usta (<a href="https://github.com/hypothermia15" target="_blank" rel="noopener noreferrer">hypothermia15</a>)
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0">
+        <a class="btn btn-secondary btn-sm" href="https://hypothermia15.github.io/crs-soru-bankasi/#pano/osb-1" target="_blank" rel="noopener">🧠 ÇRS Soru Bankası · OSB Modülü ↗</a>
+        <a class="btn btn-secondary btn-sm" href="https://hypothermia15.github.io/olcek-puanlama/" target="_blank" rel="noopener">📊 Ölçek Puanlama (M-CHAT / CARS) ↗</a>
+        <a class="btn btn-secondary btn-sm" href="https://hypothermia15.github.io/ruhsal-gelisim-atlasi/" target="_blank" rel="noopener">🧭 Ruhsal Gelişim Atlası (CDC 0–5 Yaş) ↗</a>
       </div>
       <p class="disclaimer">
         Bu etkileşimli atlas çocuk ve ergen psikiyatrisi asistanları, hekimler ve sağlık profesyonelleri için <strong>eğitim ve klinik karar destek referansı</strong> olarak hazırlanmıştır; bireysel klinik değerlendirmenin yerine geçmez. Kanıt düzeyleri Project AIM (Sandbank ve ark., 2023 BMJ), NICE CG128/CG170, ESCAP (2021), BAP (2018) ve AAP (2020) kılavuzları temel alınarak özetlenmiştir. Tüm illüstrasyonlar, akış şemaları ve görsel destek piktogramları telifsiz/özgün olarak üretilmiştir.
@@ -611,5 +618,6 @@
   </footer>
 
   <script type="module" src="js/app.js?v=3.5"></script>
+  <script>if ('serviceWorker' in navigator && location.protocol.startsWith('http')) { navigator.serviceWorker.register('./sw.js').catch(function () {}); }</script>
 </body>
 </html>
