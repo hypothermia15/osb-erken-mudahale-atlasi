@@ -467,7 +467,7 @@ function renderMapAndCards() {
           </div>
           <div class="tl-track">
             <div class="tl-bar" style="left:${left}%;width:${width}%;background:${spec.color}">
-              ${esc(barText)}
+              <span class="tl-bar-full">${esc(barText)}</span><span class="tl-bar-short">${esc(m.ageShort || barText)}</span>
             </div>
           </div>
         </div>
